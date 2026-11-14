@@ -12,9 +12,11 @@ namespace Geprek.World
         {
             if (painting == null) return;
             // Coordinates are in the 1673 x 940 reference, measured from its upper left.
+            // Kotak mengikuti objek pulau pada latar hasil render Blender (BlenderSource/scripts/rooms.py):
+            // tempat sampah, prep, meja saji, cuci piring, kasir, lemari ayam.
             Rect[] crops = {
-                new(153,352,66,102), new(397,356,129,105), new(690,354,144,108),
-                new(945,349,153,112), new(1248,346,149,116), new(1495,392,86,117)
+                new(135,362,72,102), new(393,368,136,100), new(680,348,156,120),
+                new(930,343,182,125), new(1248,348,164,122), new(1493,338,92,128)
             };
             float scaleX = painting.texture.width / 1673f, scaleY = painting.texture.height / 940f;
             for (int i = 0; i < crops.Length; i++)

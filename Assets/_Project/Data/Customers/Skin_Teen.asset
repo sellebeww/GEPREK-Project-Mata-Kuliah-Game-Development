@@ -23,3 +23,7 @@ MonoBehaviour:
   - {fileID: 1889224515, guid: 95f61246d96044e4094f1c5d6016ceb5, type: 3}
   - {fileID: 209537029, guid: 95f61246d96044e4094f1c5d6016ceb5, type: 3}
   - {fileID: -120465818, guid: 95f61246d96044e4094f1c5d6016ceb5, type: 3}
+  seatedRight: {fileID: 0}
+  orderingRight: {fileID: 0}
+  portrait: {fileID: 0}
+  illustrated: 0

@@ -27,3 +27,7 @@ MonoBehaviour:
   - {fileID: -155690789, guid: 27d739c9db2cf41b7ac4c0e51646fec2, type: 3}
   - {fileID: -286817988, guid: 27d739c9db2cf41b7ac4c0e51646fec2, type: 3}
   - {fileID: 350339254, guid: 27d739c9db2cf41b7ac4c0e51646fec2, type: 3}
+  seatedRight: {fileID: 0}
+  orderingRight: {fileID: 0}
+  portrait: {fileID: 0}
+  illustrated: 0

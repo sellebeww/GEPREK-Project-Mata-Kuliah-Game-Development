@@ -17,7 +17,7 @@ P = 2.0          # satu periode tekstur, dalam unit dunia
 PX = 256
 
 
-def tile_scene(name, build, sun_rot=(30, 0, -35), levels=22, ss=3, ycopy=True, vuniform=False):
+def tile_scene(name, build, sun_rot=(30, 0, -35), levels=22, ss=3, ycopy=True, vuniform=False, mottle=0.0, grain=0.0):
     common.SMOOTH = False
     reset()
     bpy.ops.object.light_add(type="SUN", rotation=tuple(math.radians(v) for v in sun_rot))
@@ -48,6 +48,23 @@ def tile_scene(name, build, sun_rot=(30, 0, -35), levels=22, ss=3, ycopy=True, v
     a[..., 3] = 1.0
     if vuniform:  # panel vertikal: semua baris sama -> tidak ada garis sambungan
         a[..., :3] = a[..., :3].mean(0, keepdims=True)
+    if mottle:  # bercak halus periodik (frekuensi bulat -> tetap menyambung)
+        r = np.random.RandomState(4)
+        yy, xx = np.mgrid[0:PX, 0:PX] / PX * 2 * np.pi
+        m = np.zeros((PX, PX))
+        for _ in range(7):
+            fx, fy = r.randint(1, 3), r.randint(1, 3)
+            m += np.sin(fx * xx + fy * yy + r.uniform(0, 6.28)) * r.uniform(0.4, 1)
+        a[..., :3] *= (1 + mottle * m / 4)[..., None]
+    if grain:  # serat kayu: garis tipis memanjang searah x, periodik
+        r = np.random.RandomState(8)
+        xs = np.arange(PX) / PX * 2 * np.pi
+        gr = np.zeros((PX, PX))
+        for row in range(PX):
+            for _ in range(3):
+                gr[row] += np.sin(r.randint(1, 9) * xs + r.uniform(0, 6.28)) * r.uniform(0.3, 1)
+        gr = gr / 3 + r.uniform(-1, 1, (PX, 1)) * 0.5
+        a[..., :3] *= (1 + grain * gr)[..., None]
     rgb = a[..., :3]
     g = rgb.mean(-1, keepdims=True)
     rgb = np.clip(g + (rgb - g) * 1.25, 0, 1)          # saturasi
@@ -67,9 +84,9 @@ def jitter(c, amt, rnd):
 # --- 1. Ruko ruang makan: tegel semen bermotif (ubin 0.5 m) ----------------
 def ruko_tegel(ox, oy):
     rnd = random.Random(7)
-    cream = (0.86, 0.78, 0.60)
-    teal = (0.07, 0.42, 0.44)
-    terra = (0.74, 0.30, 0.18)
+    cream = (0.84, 0.78, 0.64)
+    teal = (0.12, 0.36, 0.37)
+    terra = (0.66, 0.34, 0.22)
     grout = mat("grout", (0.36, 0.30, 0.24), 0.9)
     n = 4
     t = P / n
@@ -169,7 +186,41 @@ def resto_wall(ox, oy):
     box("g", (ox, oy, -0.02), (P + 0.6, P * 3, 0.02), mat("g", (0.03, 0.06, 0.05), 1), 0)
 
 
+# --- 7. Warung: papan kayu jati muda, disusun selang-seling ------------------
+def warung_plank(ox, oy):
+    rnd = random.Random(21)
+    rows = 12
+    h = P / rows
+    layouts = [[(0.0, 1.3), (1.3, 2.0)], [(0.0, 0.7), (0.7, 2.0)], [(0.0, 1.0), (1.0, 2.0)]]
+    for r in range(rows):
+        for a0, a1 in layouts[(r * 5) % 3]:
+            m = mat("p", jitter((0.52, 0.32, 0.17), 0.07, rnd), 0.55)
+            cx = ox - P / 2 + (a0 + a1) / 2
+            box("p", (cx, oy - P / 2 + h * (r + .5), 0), (a1 - a0 - 0.008, h - 0.006, 0.03), m, 0.002)
+    box("g", (ox, oy, -0.02), (P + 0.1, P + 0.1, 0.02), mat("g", (0.16, 0.08, 0.04), 1), 0)
+
+
+# --- 8. Warung dapur: ubin putih kusam 0.25 ----------------------------------
+def warung_kitchen(ox, oy):
+    rnd = random.Random(2)
+    n = 8
+    t = P / n
+    for i in range(n):
+        for j in range(n):
+            m = mat("t", jitter((0.86, 0.84, 0.78), 0.035, rnd), 0.5)
+            box("t", (ox - P / 2 + t * (i + .5), oy - P / 2 + t * (j + .5), 0), (t - 0.012, t - 0.012, 0.025), m, 0.003)
+    box("g", (ox, oy, -0.02), (P + 0.1, P + 0.1, 0.02), mat("g", (0.55, 0.52, 0.46), 1), 0)
+
+
+# --- 9. Warung dinding: plester krem bercak -----------------------------------
+def warung_wall(ox, oy):
+    box("w", (ox, oy, 0), (P + 0.05, P + 0.05, 0.02), mat("w", (0.80, 0.70, 0.52), 0.9), 0)
+
+
 JOBS = {
+    "floor_warung_plank": warung_plank,
+    "floor_warung_kitchen": warung_kitchen,
+    "wall_warung_plaster": warung_wall,
     "floor_ruko_tegel": ruko_tegel,
     "floor_ruko_kitchen": ruko_kitchen,
     "floor_resto_parquet": resto_parquet,
@@ -181,4 +232,6 @@ JOBS = {
 if __name__ == "__main__":
     wanted = args() or list(JOBS)
     for k in wanted:
-        tile_scene(k, JOBS[k], ycopy=(k != "wall_resto_panel"), vuniform=(k == "wall_resto_panel"))
+        tile_scene(k, JOBS[k], ycopy=(k != "wall_resto_panel"), vuniform=(k == "wall_resto_panel"),
+                   mottle=0.0,
+                   grain=0.045 if k == "floor_warung_plank" else 0.0)
