@@ -10,6 +10,7 @@ milik ibunya, pindah ke ruko, lalu membuka restoran dengan cabang.
 - **Desain referensi & cutscene baru:** [panduan dan hasil uji](Docs/REFERENCE_WORLD.md)
 - **Audit & perbaikan 9 Oktober 2026:** [hasil, perubahan, dan checklist Play Mode](Docs/AUDIT_20261009.md)
 - **CLI dan MCP resmi Unity:** [konfigurasi dan pemeriksaan koneksi](Docs/UNITY_TOOLING.md)
+- **Polish visual lewat Blender (latar 3D, layar muat):** [apa yang berubah, alur ekspor, batasan](Docs/POLISH_BLENDER.md)
 
 ---
 

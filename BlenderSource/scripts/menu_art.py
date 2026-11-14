@@ -86,7 +86,9 @@ def blob(name, loc, size, m, subdiv=3, noise=0.0, rot=(0, 0, 0)):
 def build():
     sc = bpy.context.scene
     # ---------- meja kayu
-    R.ground("table", -4, 4, -3, 3, R.tex_mat("tb", "floor_warung_plank", 1.1, 0.45), 1.1)
+    R.ground("table", -4, 4, -3, 3, pmat("tb", (0, 0, 0), 0.5, bump=0.4, noise_scale=7, ramp=((0.10, 0.05, 0.025), (0.26, 0.13, 0.06))), 1.1)
+    for i in range(-6, 7):
+        box("plank", (i * 0.34, 0, 0.001), (0.006, 6, 0.004), pmat("pg", (0.03, 0.015, 0.008), 0.9), 0)
     # ---------- tampah anyaman
     weave = bpy.data.materials.new("weave")
     weave.use_nodes = True
@@ -110,26 +112,39 @@ def build():
     leaf.scale = (1.0, 0.92, 1.0)
     # ---------- nasi
     rice = blob("rice", (0.10, 0.10, 0.075), (0.115, 0.105, 0.085), pmat("rice", (0.95, 0.94, 0.88), 0.55, bump=0.5, noise_scale=90, sss=0.4), 4, 0.004)
-    # ---------- ayam krispi (dua potong geprek)
-    crisp = pmat("crisp", (0, 0, 0), 0.42, bump=0.9, noise_scale=55, ramp=((0.40, 0.16, 0.04), (0.88, 0.55, 0.16)))
-    ch1 = blob("ch1", (-0.075, -0.015, 0.075), (0.19, 0.13, 0.055), crisp, 4, 0.02, (0, 0, math.radians(-14)))
-    ch2 = blob("ch2", (-0.01, -0.12, 0.062), (0.15, 0.10, 0.045), crisp, 4, 0.018, (0, 0, math.radians(18)))
-    blob("meat", (-0.07, -0.018, 0.112), (0.075, 0.05, 0.012), pmat("meat", (0.92, 0.80, 0.62), 0.5, bump=0.3, noise_scale=70), 3, 0.0, (0, 0, math.radians(-14)))
-    # ---------- sambal di atas ayam
-    red = pmat("sambal", (0.72, 0.05, 0.03), 0.22, bump=0.25, noise_scale=120)
-    dred = pmat("sambal2", (0.45, 0.03, 0.02), 0.3)
-    for i in range(170):
+    # ---------- ayam krispi (geprek = digeprek pipih, kulit renyah bergerigi)
+    crisp = pmat("crisp", (0, 0, 0), 0.38, bump=1.6, noise_scale=70, ramp=((0.28, 0.10, 0.02), (0.80, 0.46, 0.12)))
+    crumb = pmat("crumb", (0, 0, 0), 0.45, bump=1.2, noise_scale=90, ramp=((0.45, 0.20, 0.05), (0.90, 0.60, 0.20)))
+    def piece(cx, cy, sx, sy, rot, n):
+        blob("pbase", (cx, cy, 0.062), (sx, sy, 0.032), crisp, 4, 0.016, (0, 0, rot))
+        for i in range(n):
+            a = rnd.uniform(0, 6.283); r = math.sqrt(rnd.random()) * 0.72
+            x, y = cx + r * sx * math.cos(a + rot), cy + r * sy * math.sin(a + rot)
+            k = rnd.uniform(0.18, 0.40)
+            blob("pc", (x, y, 0.082 + rnd.uniform(0, 0.012)), (sx * k * 0.34, sy * k * 0.34, 0.011), crumb if rnd.random() < 0.6 else crisp, 3, 0.012, (rnd.uniform(-.3, .3), rnd.uniform(-.3, .3), rnd.uniform(0, 6.28)))
+    piece(-0.075, -0.015, 0.20, 0.135, math.radians(-14), 16)
+    piece(-0.01, -0.125, 0.15, 0.10, math.radians(18), 11)
+    # ---------- sambal: lapisan minyak merah tua + biji/serpihan kecil
+    base = pmat("sbase", (0.55, 0.04, 0.02), 0.22, bump=0.5, noise_scale=70)
+    blob("sbase", (-0.05, -0.04, 0.105), (0.16, 0.095, 0.026), base, 5, 0.01, (0, 0, math.radians(-10)))
+    blob("sbase2", (-0.10, -0.02, 0.118), (0.09, 0.06, 0.02), base, 5, 0.01, (0, 0, math.radians(20)))
+    red = pmat("sambal", (0.72, 0.06, 0.03), 0.5, bump=0.6, noise_scale=160)
+    dred = pmat("sambal2", (0.40, 0.03, 0.015), 0.2)
+    seed = pmat("seed", (0.95, 0.80, 0.35), 0.4)
+    for i in range(150):
         a = rnd.uniform(0, 6.283)
-        r = math.sqrt(rnd.random()) * 0.19
-        x, y = -0.05 + r * math.cos(a) * 0.95, -0.06 + r * math.sin(a) * 0.62
-        zc = 0.098 + 0.04 * max(0, 1 - (r / 0.19) ** 2)
-        s = rnd.uniform(0.008, 0.017)
-        blob("s", (x, y, zc), (s * 1.3, s, s * 0.8), red if rnd.random() < 0.8 else dred, 1, 0.0, (rnd.random(), rnd.random(), rnd.random()))
-    for i in range(7):  # irisan cabai merah-hijau
-        a = rnd.uniform(0, 6.283); r = rnd.uniform(0.03, 0.17)
-        x, y = -0.05 + r * math.cos(a), -0.06 + r * math.sin(a) * 0.65
-        col = (0.78, 0.07, 0.04) if i % 3 else (0.35, 0.65, 0.12)
-        cyl("ch", (x, y, 0.135), 0.018, 0.012, pmat("chl", col, 0.3), 0.003, rot=(rnd.uniform(-.4, .4), rnd.uniform(-.4, .4), 0), verts=12)
+        r = math.sqrt(rnd.random()) * 0.17
+        x, y = -0.05 + r * math.cos(a), -0.05 + r * math.sin(a) * 0.62
+        zc = 0.122 + 0.016 * max(0, 1 - (r / 0.17) ** 2)
+        s_ = rnd.uniform(0.004, 0.008)
+        pick = rnd.random()
+        m = red if pick < 0.55 else (dred if pick < 0.9 else seed)
+        blob("s", (x, y, zc), (s_ * rnd.uniform(1.0, 2.2), s_ * rnd.uniform(0.7, 1.3), s_ * 0.6), m, 1, 0.0, (rnd.random(), rnd.random(), rnd.random()))
+    for i in range(6):  # irisan cabai
+        a = rnd.uniform(0, 6.283); r = rnd.uniform(0.03, 0.15)
+        x, y = -0.05 + r * math.cos(a), -0.05 + r * math.sin(a) * 0.62
+        col = (0.80, 0.07, 0.04) if i % 3 else (0.30, 0.60, 0.10)
+        cyl("ch", (x, y, 0.128), 0.014, 0.008, pmat("chl", col, 0.25), 0.002, rot=(rnd.uniform(-.3, .3), rnd.uniform(-.3, .3), 0), verts=14)
     # ---------- timun & kemangi
     for i, (x, y, tilt) in enumerate(((0.19, -0.02, 0.5), (0.24, 0.07, 0.35), (0.21, 0.17, 0.6))):
         cyl("cu", (x, y, 0.07), 0.052, 0.008, pmat("cu1", (0.10, 0.36, 0.12), 0.35), 0.003, rot=(0.0, tilt, rnd.uniform(0, 3)), verts=32)
@@ -139,7 +154,10 @@ def build():
     # ---------- cobek batu + ulekan (belakang kanan)
     stone = pmat("stone", (0.17, 0.17, 0.18), 0.75, bump=0.7, noise_scale=30, ramp=((0.10, 0.10, 0.11), (0.28, 0.27, 0.27)))
     blob("cobek", (0.62, 0.50, 0.115), (0.26, 0.24, 0.12), stone, 4, 0.01)
-    blob("cobek_in", (0.62, 0.50, 0.19), (0.205, 0.19, 0.045), red, 4, 0.006)
+    blob("cobek_in", (0.62, 0.50, 0.165), (0.205, 0.19, 0.04), pmat("cin", (0.55, 0.05, 0.03), 0.3, bump=0.5, noise_scale=120), 4, 0.006)
+    bpy.ops.mesh.primitive_torus_add(location=(0.62, 0.50, 0.19), major_radius=0.215, minor_radius=0.03, major_segments=48, minor_segments=12)
+    bpy.context.active_object.data.materials.append(stone)
+    bpy.context.active_object.scale = (1.0, 0.93, 1.0)
     peste = cyl("pestle", (0.74, 0.42, 0.25), 0.045, 0.40, stone, 0.01, rot=(math.radians(-24), math.radians(32), 0), verts=24)
     # ---------- keranjang cabai/bawang (kanan)
     cyl("bk", (0.98, 0.05, 0.07), 0.20, 0.14, weave, 0.01, verts=32)
@@ -181,18 +199,18 @@ def build():
 def lights():
     bpy.ops.object.light_add(type="AREA", location=(-0.9, -0.7, 1.15))
     k = bpy.context.active_object
-    k.data.energy = 260
+    k.data.energy = 95
     k.data.size = 1.0
     k.data.color = (1.0, 0.80, 0.55)
     k.rotation_euler = (math.radians(58), 0, math.radians(-38))
     bpy.ops.object.light_add(type="POINT", location=(1.0, 1.0, 0.7))
     r = bpy.context.active_object
-    r.data.energy = 90
+    r.data.energy = 45
     r.data.color = (1.0, 0.55, 0.25)
     r.data.shadow_soft_size = 0.4
     bpy.ops.object.light_add(type="AREA", location=(0.5, -1.2, 0.5))
     f = bpy.context.active_object
-    f.data.energy = 25
+    f.data.energy = 10
     f.data.size = 1.2
     f.data.color = (1.0, 0.9, 0.75)
     f.rotation_euler = (math.radians(80), 0, math.radians(15))
@@ -200,17 +218,17 @@ def lights():
     bpy.context.scene.world = w
     w.use_nodes = True
     w.node_tree.nodes["Background"].inputs["Color"].default_value = (0.20, 0.10, 0.06, 1)
-    w.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.5
+    w.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.22
 
 
 def camera_dof():
-    bpy.ops.object.camera_add(location=(0.52, -1.02, 0.72))
+    bpy.ops.object.camera_add(location=(0.62, -0.92, 0.60))
     c = bpy.context.active_object
-    c.data.lens = 48
+    c.data.lens = 40
     c.data.sensor_width = 36
-    c.data.shift_x = -0.16
+    c.data.shift_x = -0.17
     c.data.shift_y = -0.02
-    tgt = Vector((0.12, 0.02, 0.07))
+    tgt = Vector((0.16, 0.05, 0.06))
     c.rotation_euler = (tgt - c.location).to_track_quat("-Z", "Y").to_euler()
     c.data.dof.use_dof = True
     c.data.dof.focus_distance = (tgt - c.location).length
@@ -226,9 +244,10 @@ if __name__ == "__main__":
     camera_dof()
     sc.render.film_transparent = False
     sc.view_settings.view_transform = "AgX"
+    sc.view_settings.exposure = -0.4
     try:
         sc.eevee.use_raytracing = True
-        sc.eevee.taa_render_samples = 96
+        sc.eevee.taa_render_samples = 64
     except Exception as e:
         print("RT", e)
     tmp = os.path.join(OUT, "_menu_raw.png")

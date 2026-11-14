@@ -58,6 +58,7 @@ namespace Geprek.UI
             BuildPopupLayer();
             BuildCutsceneLayer();
             HideAllModals();
+            BuildLoading();   // terakhir: harus di atas semua panel
         }
 
         void OnEnable()
@@ -155,6 +156,7 @@ namespace Geprek.UI
             TickPopups(Time.unscaledDeltaTime);
             TickDayLayer(Time.unscaledDeltaTime);
             TickCutscene(Time.unscaledDeltaTime);
+            TickLoading(Time.unscaledDeltaTime);
 
             var input = GeprekInput.Instance;
             if (input != null && input.PausePressed) OnEscape();

@@ -83,3 +83,7 @@ crashlytics-build.properties
 
 # Dokumen sumber lokal
 Docs/GDD*.pdf
+
+# Blender: pratinjau & cache Python (bukan aset)
+BlenderSource/renders/_preview/
+__pycache__/
