@@ -367,11 +367,11 @@ namespace Geprek.EditorTools
         {
             var group = Go($"Meja{number}", dining, new Vector3(x, L.tableY[row], 0f)).transform;
 
-            var table = Sr("Table", group, House(number % 2 == 1 ? spec.tableA : spec.tableB), Vector3.zero);
+            var table = Sr("Table", group, Furn(number % 2 == 1 ? spec.tableA : spec.tableB), Vector3.zero);
             table.transform.localScale = new Vector3(spec.furnitureScale, spec.furnitureScale, 1f);
 
-            var stoolL = Sr("StoolL", group, House(spec.stoolA), new Vector3(-0.66f, 0.12f, 0f));
-            var stoolR = Sr("StoolR", group, House(spec.stoolB), new Vector3(0.66f, 0.12f, 0f));
+            var stoolL = Sr("StoolL", group, Furn(spec.stoolA), new Vector3(-0.66f, 0.12f, 0f));
+            var stoolR = Sr("StoolR", group, Furn(spec.stoolB), new Vector3(0.66f, 0.12f, 0f));
             stoolL.transform.localScale = stoolR.transform.localScale =
                 new Vector3(spec.furnitureScale * 0.8f, spec.furnitureScale * 0.8f, 1f);
 

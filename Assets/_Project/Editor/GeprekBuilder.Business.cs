@@ -24,6 +24,12 @@ namespace Geprek.EditorTools
 
         public string diningFloor = "floor_wood";
         public string kitchenFloor = "floor_tile";
+        public string wallTexture = "wall_plaster";
+
+        // Teks zona di lantai (BAHAN/MASAK/SAMBAL) bertabrakan dengan papan nama stasiun di
+        // tempat usaha yang lebih besar, jadi hanya dipakai bila diminta.
+        public bool zoneLabels = true;
+        public float zoneTint = 1f;
 
         public int baseFryers = 1;
         public int upgradeFryers = 1;
@@ -137,15 +143,15 @@ namespace Geprek.EditorTools
             const float overscan = 2.2f;
             float w = spec.max.x - spec.min.x + overscan * 2f;
 
-            Tiled("FloorDining", floors, Ui(spec.diningFloor),
+            Tiled("FloorDining", floors, Surface(spec.diningFloor),
                   new Vector3(0f, (spec.min.y - overscan + L.kitchenFloorBottom) * 0.5f, 0f),
                   new Vector2(w, L.kitchenFloorBottom - spec.min.y + overscan), FloorOrder);
 
-            Tiled("FloorKitchen", floors, Ui(spec.kitchenFloor),
+            Tiled("FloorKitchen", floors, Surface(spec.kitchenFloor),
                   new Vector3(0f, (L.kitchenFloorBottom + L.wallBandY) * 0.5f, 0f),
                   new Vector2(w, L.wallBandY - L.kitchenFloorBottom), FloorOrder + 1);
 
-            Tiled("WallBack", floors, Ui("wall_plaster"),
+            Tiled("WallBack", floors, Surface(spec.wallTexture),
                   new Vector3(0f, (L.wallBandY + spec.max.y + overscan) * 0.5f, 0f),
                   new Vector2(w, spec.max.y - L.wallBandY + overscan), WallOrder);
 
@@ -158,15 +164,18 @@ namespace Geprek.EditorTools
                 var band = Sr($"Zona_{ZoneStyle[z].name}", floors, Ui("bar_fill"),
                               new Vector3((x0 + x1) * 0.5f, (L.kitchenFloorBottom + top) * 0.5f, 0f), FloorOrder + 2);
                 band.transform.localScale = new Vector3(x1 - x0, top - L.kitchenFloorBottom, 1f);
-                band.color = ZoneStyle[z].tint;
+                var tint = ZoneStyle[z].tint;
+                tint.a *= spec.zoneTint;
+                band.color = tint;
 
                 // y=+0.12 (bukan +0.30) supaya tidak bertabrakan dengan papan nama
                 // stasiun di lantai pulau (meja saji/kasir/sampah), yang duduk di
                 // islandY-0.40 = kitchenFloorBottom+0.30 persis.
-                WorldLabel.Create(floors, ZoneStyle[z].name,
-                                  new Vector3(x0 + 0.35f, L.kitchenFloorBottom + 0.12f, 0f),
-                                  0.042f, new Color(0.30f, 0.21f, 0.14f, 0.95f),
-                                  FloorOrder + 3, TextAnchor.MiddleLeft);
+                if (spec.zoneLabels)
+                    WorldLabel.Create(floors, ZoneStyle[z].name,
+                                      new Vector3(x0 + 0.35f, L.kitchenFloorBottom + 0.12f, 0f),
+                                      0.042f, new Color(0.30f, 0.21f, 0.14f, 0.95f),
+                                      FloorOrder + 3, TextAnchor.MiddleLeft);
             }
 
             var divider = Sr("ZoneLine", floors, Ui("bar_bg"), new Vector3(0f, L.kitchenFloorBottom, 0f), FloorOrder + 4);

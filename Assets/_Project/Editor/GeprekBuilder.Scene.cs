@@ -256,11 +256,12 @@ namespace Geprek.EditorTools
         {
             id = LocationId.Ruko, displayName = "Ruko Geprek",
             min = new Vector2(-10.6f, -5.0f), max = new Vector2(10.6f, 4.3f), cameraSize = 5.35f,
-            diningFloor = "floor_terrazzo", kitchenFloor = "floor_tile",
+            diningFloor = "floor_ruko_tegel", kitchenFloor = "floor_ruko_kitchen",
+            wallTexture = "wall_ruko_brick", zoneLabels = false, zoneTint = 0.5f,
             baseFryers = 2, upgradeFryers = 1, cobeks = 2, plates = 1,
             tablesPerRow = new[] { 4, 4 }, upgradeSeats = 2,
-            tableA = "table_modern", tableB = "table_round_modern",
-            stoolA = "chair_teal_a", stoolB = "chair_teal_b",
+            tableA = "table_ruko_square", tableB = "table_ruko_round",
+            stoolA = "chair_ruko_L", stoolB = "chair_ruko_R",
             furnitureScale = 0.95f, stationScale = 0.88f, modernDecor = true
         };
 
@@ -269,11 +270,12 @@ namespace Geprek.EditorTools
         {
             id = LocationId.Restaurant, displayName = "Restoran Geprek",
             min = new Vector2(-13.2f, -5.8f), max = new Vector2(13.2f, 4.6f), cameraSize = 6.3f,
-            diningFloor = "floor_terrazzo", kitchenFloor = "floor_tile",
+            diningFloor = "floor_resto_parquet", kitchenFloor = "floor_resto_kitchen",
+            wallTexture = "wall_resto_panel", zoneLabels = false, zoneTint = 0.5f,
             baseFryers = 3, upgradeFryers = 1, cobeks = 2, plates = 2,
             tablesPerRow = new[] { 6, 6 }, upgradeSeats = 2,
-            tableA = "table_marble", tableB = "table_round_modern",
-            stoolA = "chair_cream", stoolB = "booth_red",
+            tableA = "table_resto_square", tableB = "table_resto_round",
+            stoolA = "chair_resto_L", stoolB = "booth_resto_R",
             furnitureScale = 1f, stationScale = 0.9f, modernDecor = true
         };
 
