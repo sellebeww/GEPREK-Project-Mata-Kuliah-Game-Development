@@ -1,8 +1,13 @@
 # GEPREK!
 
-Game 2D top-down **time management + business simulation** berdasarkan Game Design Document (GDD).
-Pemain berperan sebagai mahasiswa bisnis yang membangun usaha ayam geprek dari warung
-milik ibunya, pindah ke ruko, lalu membuka restoran dengan cabang.
+Game 2D top-down **time management + business simulation** bergaya pixel art.
+Dosen kewirausahaan memberi tugas: bangun bisnis yang benar-benar jalan. Kamu
+membuka lagi warung ayam geprek milik Ibu yang sudah lama tutup, pindah ke ruko,
+lalu membuka restoran dengan cabang, dalam tiga arc berisi lima hari.
+
+**Tim:** Gading, Naufal, Vassel, Farrell (proyek mata kuliah Game Development).
+
+![Warung](Screenshots/Tahap4/arc1.png)
 
 - **Engine:** Unity 6000.5.9f1, URP 2D, Input System baru
 - **Scene utama:** `Assets/_Project/Scenes/Main.unity`
@@ -16,12 +21,18 @@ milik ibunya, pindah ke ruko, lalu membuka restoran dengan cabang.
 
 ## Cara menjalankan
 
-1. Buka project di Unity Hub.
+**Dari Unity**
+
+1. Pasang Unity 6000.5.9f1 lewat Unity Hub, lalu buka folder proyek ini.
 2. Buka `Assets/_Project/Scenes/Main.unity`.
 3. Tekan Play.
 
-Scene ini satu-satunya yang terdaftar di Build Settings, jadi build standalone langsung
-masuk ke menu utama.
+**Membuat build**
+
+`File > Build Profiles`, pilih platform (macOS, Windows, atau Android), lalu Build.
+Scene `Main.unity` satu-satunya yang terdaftar, jadi build langsung masuk ke menu
+utama. Build macOS terakhir diuji berjalan pada 7 Desember 2026 (±170 MB, keluaran
+di `Builds/`, folder ini diabaikan git).
 
 > **Catatan pengembangan:** jangan me-minimize jendela Unity saat Play — Unity berhenti
 > menjalankan frame dan game terlihat seperti membeku.
@@ -101,9 +112,10 @@ Ketiganya adalah peta terpisah yang dibangun dari satu pembangun yang sama
 
 **Waktu & suasana**
 - Satu hari operasional = 200 detik nyata, ditampilkan sebagai jam 09:00–17:00.
-- Warna layar bergeser pelan dari pagi yang sejuk → siang terang → sore menghangat.
+- Warna layar bergeser pelan dari pagi yang sejuk → siang terang → sore keemasan,
+  dan biru temaram saat malam di rumah.
 - **Jam sibuk** di tengah hari: pelanggan datang lebih rapat, kesabaran sedikit turun.
-  Rentangnya ditandai di bilah jam supaya bisa diantisipasi.
+  Rentangnya ditandai di bilah jam, musik ikut lebih cepat, dan warna layar berdenyut hangat.
 
 **Pelanggan**
 - 9 tipe dengan kesabaran, bayaran, dan bobot kemunculan berbeda.
@@ -126,6 +138,11 @@ Ketiganya adalah peta terpisah yang dibangun dari satu pembangun yang sama
 - 7 upgrade: kecepatan jalan, kompor, ulekan, penggorengan tambahan, meja tambahan,
   kenyamanan, dan branding.
 - 8 resep: 2 gratis, 4 dibeli di toko, 2 hadiah dari Ibu.
+- Biaya harian: bahan 30% omzet, sewa (Warung gratis, Ruko Rp35.000, Restoran Rp80.000),
+  gaji, dan biaya cabang.
+- Uang boleh minus. Kalau masih minus saat pulang, usaha bangkrut dan arc diulang dari
+  Hari 1 dengan kondisi awal arc.
+- Gagal laporan arc: arc diulang, dan dosen memberi keringanan target tiap kali gagal.
 
 **Media sosial (malam)**
 | Pilihan | Biaya | Efek besok |
@@ -159,15 +176,20 @@ Ketiganya adalah peta terpisah yang dibangun dari satu pembangun yang sama
 - Getaran kamera saat ayam gosong, sentakan skala saat porsi lengkap.
 
 **Audio berlapis**
-- Musik: menu, siang, malam.
+- Musik: menu, siang (lebih cepat saat jam sibuk), malam.
 - Ambience: dengung dapur (tetap), gumam pelanggan (kerasnya mengikuti keramaian),
   suara jalanan saat malam di rumah.
-- 15 efek suara untuk memasak, melayani, uang, upgrade, dan notifikasi.
+- 19 efek suara, termasuk bel pesanan, denting bintang di laporan, suara gosong, dan
+  peringatan sebelum ayam gosong atau pelanggan pergi.
+- Volume musik dan efek diatur terpisah di Pengaturan atau layar jeda, dan tersimpan.
 
 **Lain-lain**
 - Simpan otomatis ke JSON di `Application.persistentDataPath/geprek_save.json`, dengan cadangan `.bak`.
 - Save saat jam operasional melanjutkan dari awal shift (checkpoint), bukan posisi pelanggan/masakan saat itu. Save sesudah laporan melanjutkan di rumah dengan hasil hari tetap tersimpan.
-- Kontrol sentuh (joystick + tombol) dan keyboard, sesuai target platform di GDD.
+- Kontrol sentuh (joystick + tombol) dan keyboard. Tombol sentuh meredup saat keyboard dipakai.
+- Menu utama: Mulai Baru, Lanjutkan, Pengaturan (volume, layar penuh), Credits, Keluar.
+- Arc 1 punya petunjuk bertahap yang muncul sekali saat pertama dibutuhkan.
+- Setelah arc 3: cutscene penutup dan layar tamat dengan opsi Main Lagi.
 
 ---
 
@@ -263,8 +285,10 @@ menjalankan ulang build.
   alpha dinormalkan, warna tepi dirambatkan keluar.
 - **Audio dibuat prosedural** (sintesis sederhana), bukan rekaman. Cukup untuk prototipe;
   timpa file di `Audio/SFX` dan `Audio/BGM` dengan nama sama kalau mau diganti.
-- **Kontrol keyboard/joystick belum diuji lewat input sungguhan** — pengujian otomatis
-  menggerakkan pemain lewat kode. Rasa kontrolnya sebaiknya dicek dengan bermain normal.
+- **Kontrol** sudah diuji lewat input simulasi (gerak keyboard, tombol dan joystick sentuh);
+  rasa kontrol di perangkat sungguhan sebaiknya dicek dengan bermain normal.
+- **Angka ekonomi** berasal dari simulasi (`Tools/balance_sim.py`) dan perlu dicocokkan
+  dengan bermain sungguhan.
 - **Cabang bersifat pasif**: menghasilkan setoran harian, bukan peta yang bisa dimasuki.
 - **Foto keluarga** sebagai penanda kenangan baru muncul di lokasi ber-`modernDecor`
   (ruko dan restoran); versi di rumah belum berpindah mengikuti arc.

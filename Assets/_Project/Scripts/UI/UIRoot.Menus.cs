@@ -62,7 +62,7 @@ namespace Geprek.UI
 
             var card = UIFactory.Panel("MenuCard", _menuPanel, new Color(0.12f, 0.075f, 0.045f, 0.90f));
             UIFactory.Anchor(card.rectTransform, new Vector2(0.055f, 0.53f), new Vector2(0f, 0.5f),
-                             Vector2.zero, new Vector2(430f, 568f));
+                             Vector2.zero, new Vector2(430f, 620f));
 
             var badge = UIFactory.Panel("Badge", card.transform, UIStyle.Gold);
             UIFactory.Anchor(badge.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f),
@@ -103,10 +103,20 @@ namespace Geprek.UI
             UIFactory.Anchor(_continueButton.image.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
                              new Vector2(0f, -348f), new Vector2(362f, 58f));
 
+            var settings = UIFactory.Button("Settings", card.transform, "Pengaturan", UIStyle.Wood, UIStyle.Cream,
+                                            () => SetPanel(_settingsPanel, true));
+            UIFactory.Anchor(settings.image.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
+                             new Vector2(-92f, -418f), new Vector2(176f, 48f));
+
+            var credits = UIFactory.Button("Credits", card.transform, "Credits", UIStyle.Wood, UIStyle.Cream,
+                                           () => SetPanel(_creditsPanel, true));
+            UIFactory.Anchor(credits.image.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
+                             new Vector2(92f, -418f), new Vector2(176f, 48f));
+
             var quit = UIFactory.Button("Quit", card.transform, "Keluar", new Color(0.26f, 0.19f, 0.13f),
                                         UIStyle.Cream, QuitGame);
             UIFactory.Anchor(quit.image.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
-                             new Vector2(0f, -418f), new Vector2(362f, 44f));
+                             new Vector2(0f, -478f), new Vector2(362f, 44f));
 
             var controls = UIFactory.Label("Controls", card.transform,
                 "WASD / PANAH   Gerak     •     E / SPASI   Interaksi\nTahan untuk geprek  •  Kontrol sentuh tersedia", UIStyle.FontCaption,
@@ -120,6 +130,51 @@ namespace Geprek.UI
                              new Vector2(0f, 12f), new Vector2(700f, 24f));
 
             BuildNewGameConfirmation();
+            BuildSettings();
+            BuildCredits();
+        }
+
+        RectTransform _settingsPanel, _creditsPanel;
+        Text _fullscreenLabel;
+
+        void BuildSettings()
+        {
+            _settingsPanel = NewPanel("Settings");
+            var content = Dialog(_settingsPanel, "Pengaturan", new Vector2(520f, 380f), out _);
+            BuildVolumeRow(content, "Musik", -20f, () => Audio.AudioManager.Instance?.MusicVolume ?? 0f,
+                           v => { if (Audio.AudioManager.Instance != null) Audio.AudioManager.Instance.MusicVolume = v; });
+            BuildVolumeRow(content, "Efek", -76f, () => Audio.AudioManager.Instance?.SfxVolume ?? 0f,
+                           v => { if (Audio.AudioManager.Instance != null) Audio.AudioManager.Instance.SfxVolume = v; });
+
+            var full = UIFactory.Button("Fullscreen", content, "", UIStyle.Sky, Color.white, () =>
+            {
+                Screen.fullScreen = !Screen.fullScreen;
+                _fullscreenLabel.text = !Screen.fullScreen ? "Layar penuh: aktif" : "Layar penuh: mati";
+            });
+            _fullscreenLabel = full.GetComponentInChildren<Text>();
+            _fullscreenLabel.text = Screen.fullScreen ? "Layar penuh: aktif" : "Layar penuh: mati";
+            UIFactory.Anchor(full.image.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -140f), new Vector2(340f, 48f));
+            full.gameObject.SetActive(!Application.isMobilePlatform);
+
+            var close = UIFactory.Button("Close", content, "Tutup", UIStyle.Leaf, Color.white, () => SetPanel(_settingsPanel, false));
+            UIFactory.Anchor(close.image.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 14f), new Vector2(240f, 50f));
+        }
+
+        void BuildCredits()
+        {
+            _creditsPanel = NewPanel("Credits");
+            var content = Dialog(_creditsPanel, "Credits", new Vector2(640f, 470f), out _);
+            var body = UIFactory.Label("Body", content,
+                "<b>GEPREK!</b>\nProyek mata kuliah Game Development\n\n" +
+                "<b>Tim</b>\nGading  ·  Naufal  ·  Vassel  ·  Farrell\n\n" +
+                "<b>Gambar</b>\nSheet karakter, perabot, dan makanan milik tim.\n" +
+                "Lantai, dinding, latar menu, dan kelas digambar lewat kode oleh tim.\n\n" +
+                "<b>Suara</b>\nSemua musik dan efek disintesis sendiri oleh tim.\n\n" +
+                "Dibuat dengan Unity 6.",
+                UIStyle.FontBody, UIStyle.Ink, TextAnchor.UpperCenter);
+            UIFactory.Anchor(body.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -8f), new Vector2(580f, 320f));
+            var close = UIFactory.Button("Close", content, "Tutup", UIStyle.Leaf, Color.white, () => SetPanel(_creditsPanel, false));
+            UIFactory.Anchor(close.image.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 14f), new Vector2(240f, 50f));
         }
 
         RectTransform _newGameConfirmation;
@@ -484,8 +539,10 @@ namespace Geprek.UI
             _overBody = UIFactory.Label("Body", content, "", UIStyle.FontBody, UIStyle.Ink, TextAnchor.UpperCenter);
             UIFactory.Anchor(_overBody.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -64f), new Vector2(560f, 250f));
 
-            var menu = UIFactory.Button("Menu", content, "Kembali ke Menu", UIStyle.Leaf, Color.white, () => Game.BackToMenu(), UIStyle.FontHeading);
-            UIFactory.Anchor(menu.image.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 14f), new Vector2(320f, 58f));
+            var again = UIFactory.Button("Again", content, "Main Lagi", UIStyle.Chili, UIStyle.Cream, () => Game.NewGame(), UIStyle.FontHeading);
+            UIFactory.Anchor(again.image.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-150f, 14f), new Vector2(280f, 58f));
+            var menu = UIFactory.Button("Menu", content, "Ke Menu", UIStyle.Leaf, Color.white, () => Game.BackToMenu(), UIStyle.FontHeading);
+            UIFactory.Anchor(menu.image.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(150f, 14f), new Vector2(280f, 58f));
         }
 
         void RefreshGameOver()

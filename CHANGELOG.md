@@ -1,5 +1,19 @@
 # Changelog
 
+## Tahap 8: Finalisasi (7 Desember 2026)
+
+- Menu utama: tombol Pengaturan (volume musik dan efek, layar penuh) dan Credits
+  (tim dan asal aset). Kartu menu dibuat lebih tinggi supaya muat.
+- Layar tamat: tombol **Main Lagi** di samping **Ke Menu**.
+- Nama produk `GEPREK!`, perusahaan `Tim Geprek` (sebelumnya `TUGAS AKHIR` /
+  `DefaultCompany`).
+- Performa: Restoran ramai (12 meja, 19 pelanggan, 3 karyawan) stabil 60 FPS,
+  main thread sekitar 2,6 ms per frame, 242 draw call.
+- Build macOS berhasil (176 MB) dan berjalan tanpa error di log pemain.
+- README diperbarui: deskripsi, tim, cara menjalankan dan membuat build, sistem
+  terbaru, batasan.
+- Efek samping build: pemangkasan shader URP diperbarui otomatis.
+
 ## Tahap 7: Balancing (7 Desember 2026)
 
 Detail dan tabel lengkap: [BALANCE.md](BALANCE.md). Simulasi: `Tools/balance_sim.py`.
