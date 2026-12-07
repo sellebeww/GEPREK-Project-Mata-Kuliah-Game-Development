@@ -1,5 +1,23 @@
 # Changelog
 
+## Polish UI dan visual lanjutan (7 Desember 2026)
+
+- Semua tombol punya kedalaman (bayangan bawah), teks berbayang, membesar saat
+  disorot, dan mengecil saat ditekan (`ButtonFeel`).
+- Menu utama disusun ulang dengan jarak lega: badge, logo yang bergerak pelan,
+  tagline dua baris, garis emas pendek, tombol berjarak rapi, kartu berbingkai
+  emas dengan bayangan. Petunjuk kontrol dan nama tim pindah ke bilah bawah.
+  Tombol Lanjutkan menampilkan posisi save ("Arc 2 Hari 3" atau "Tamat").
+- Tombol **Menu** bergaris tiga di kanan atas HUD, menggantikan ikon jeda.
+  Panel Menu: Lanjut Main, Buku Resep, Pengaturan, Simpan, Simpan & Keluar.
+  Volume pindah ke Pengaturan.
+- Briefing hari ditata ulang: cerita singkat, kartu "Target hari ini", satu
+  baris status, dan kotak Tips terpisah. Jam sibuk dibulatkan ke 15 menit.
+- Dunia: genangan cahaya lampu di atas tiap meja (warna per tingkat), bayangan
+  di bawah meja, bayangan lembut di bawah meja dapur, vinyet tipis di tepi layar
+  saat bermain.
+- Label nama juru masak dan pramusaji tidak lagi bertumpuk.
+
 ## Tahap 8: Finalisasi (7 Desember 2026)
 
 - Menu utama: tombol Pengaturan (volume musik dan efek, layar penuh) dan Credits

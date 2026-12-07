@@ -161,6 +161,8 @@ namespace Geprek.UI
             TickCutscene(Time.unscaledDeltaTime);
             TickLoading(Time.unscaledDeltaTime);
             TickTouchMode(Time.unscaledDeltaTime);
+            if (_menuTitle != null && _menuPanel != null && _menuPanel.gameObject.activeInHierarchy)
+                _menuTitle.localScale = Vector3.one * (1f + 0.018f * Mathf.Sin(Time.unscaledTime * 2.2f));
 
             var input = GeprekInput.Instance;
             if (input != null && input.PausePressed) OnEscape();

@@ -110,7 +110,7 @@ namespace Geprek.Progression
             plate = plateStation;
             idleSpot = idle;
             if (_nameplate == null)
-                _nameplate = WorldLabel.Create(transform, member.displayName, new(0,1.42f,0), .034f,
+                _nameplate = WorldLabel.Create(transform, member.displayName, new(0, member.role == StaffRole.Server ? 1.66f : 1.42f, 0), .034f,
                     new Color(1,.91f,.66f), 1100).GetComponent<TextMesh>();
         }
 

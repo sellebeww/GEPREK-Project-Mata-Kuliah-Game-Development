@@ -22,6 +22,7 @@ namespace Geprek.UI
         const int MaxObjectiveRows = 2;
 
         Image _ambient;
+        RawImage _vignette;
         float _dayT;
 
         static readonly (float t, Color c)[] AmbientKeys =
@@ -40,6 +41,16 @@ namespace Geprek.UI
             UIFactory.Stretch(_ambient.rectTransform);
             _ambient.raycastTarget = false;
             _ambient.rectTransform.SetAsFirstSibling();
+            var vignette = Resources.Load<Texture2D>("Art/vignette");
+            if (vignette != null)
+            {
+                var rect = UIFactory.Rect("Vignette", _screen);
+                UIFactory.Stretch(rect);
+                _vignette = rect.gameObject.AddComponent<RawImage>();
+                _vignette.texture = vignette;
+                _vignette.raycastTarget = false;
+                rect.SetAsFirstSibling();
+            }
             BuildObjectiveBox();
             BuildRushBanner();
         }
@@ -65,6 +76,9 @@ namespace Geprek.UI
             }
             else if (Game.State == GameState.NightHome) target = NightAmbient;
             _ambient.color = Color.Lerp(_ambient.color, target, Mathf.Clamp01(dt * 2.5f));
+            if (_vignette != null)
+                _vignette.enabled = Game.State is GameState.DayOperating or GameState.DayClosing or GameState.Paused
+                    or GameState.NightHome or GameState.DayBriefing or GameState.DayReport;
         }
 
         /// <summary>Kotak target harian, tepat di bawah jam. Sengaja ringkas supaya tidak menutupi dapur.</summary>

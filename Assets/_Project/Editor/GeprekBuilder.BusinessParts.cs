@@ -367,6 +367,13 @@ namespace Geprek.EditorTools
             stoolL.transform.localScale = stoolR.transform.localScale =
                 new Vector3(spec.furnitureScale * 0.8f, spec.furnitureScale * 0.8f, 1f);
 
+            var pool = Sr("CahayaLampu", group, Ui("glow"), new Vector3(0f, 0.35f, 0f), FloorOrder + 8);
+            pool.transform.localScale = new Vector3(3.4f, 2.4f, 1f);
+            pool.color = spec.lightTint;
+            var ground = Sr("Bayangan", group, Ui("shadow_blob"), new Vector3(0f, 0.06f, 0f), FloorOrder + 9);
+            ground.transform.localScale = new Vector3(1.9f, 0.8f, 1f);
+            ground.color = new Color(1f, 1f, 1f, 0.42f);
+
             var tissue = Sr("Tisu", group, House("tissue_box"), new Vector3(0.26f, 0.52f, 0f));
             tissue.transform.localScale = new Vector3(0.28f, 0.28f, 1f);
 
@@ -393,12 +400,14 @@ namespace Geprek.EditorTools
 
             var so = new SerializedObject(seat);
             var visuals = so.FindProperty("visuals");
-            visuals.arraySize = 5;
+            visuals.arraySize = 7;
             visuals.GetArrayElementAtIndex(0).objectReferenceValue = table.gameObject;
             visuals.GetArrayElementAtIndex(1).objectReferenceValue = stoolL.gameObject;
             visuals.GetArrayElementAtIndex(2).objectReferenceValue = stoolR.gameObject;
             visuals.GetArrayElementAtIndex(3).objectReferenceValue = tissue.gameObject;
             visuals.GetArrayElementAtIndex(4).objectReferenceValue = numberPlate.gameObject;
+            visuals.GetArrayElementAtIndex(5).objectReferenceValue = pool.gameObject;
+            visuals.GetArrayElementAtIndex(6).objectReferenceValue = ground.gameObject;
             so.ApplyModifiedPropertiesWithoutUndo();
 
             return seat;

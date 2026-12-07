@@ -13,9 +13,10 @@ namespace Geprek.Utils
             (amount < 0 ? "-Rp" : "Rp") + System.Math.Abs((long)amount).ToString("N0", Id);
 
         /// <summary>Progres hari (0..1) menjadi jam dinding "HH:MM".</summary>
-        public static string ToGameClock(float t01, int openHour, int closeHour)
+        public static string ToGameClock(float t01, int openHour, int closeHour, int roundMinutes = 0)
         {
             float hours = Mathf.Lerp(openHour, closeHour, Mathf.Clamp01(t01));
+            if (roundMinutes > 0) hours = Mathf.Round(hours * 60f / roundMinutes) * roundMinutes / 60f;
             int h = Mathf.FloorToInt(hours);
             int m = Mathf.FloorToInt((hours - h) * 60f);
             return $"{h:00}:{m:00}";

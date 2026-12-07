@@ -57,35 +57,36 @@ namespace Geprek.UI
             footer.rectTransform.anchorMin = Vector2.zero;
             footer.rectTransform.anchorMax = new Vector2(1f, 0f);
             footer.rectTransform.pivot = Vector2.zero;
-            footer.rectTransform.sizeDelta = new Vector2(0f, 48f);
+            footer.rectTransform.sizeDelta = new Vector2(0f, 58f);
             footer.raycastTarget = false;
 
-            var card = UIFactory.Panel("MenuCard", _menuPanel, new Color(0.12f, 0.075f, 0.045f, 0.90f));
-            UIFactory.Anchor(card.rectTransform, new Vector2(0.055f, 0.53f), new Vector2(0f, 0.5f),
-                             Vector2.zero, new Vector2(430f, 620f));
+            var border = UIFactory.Panel("MenuBorder", _menuPanel, new Color(0.97f, 0.76f, 0.24f, 0.55f));
+            UIFactory.Anchor(border.rectTransform, new Vector2(0.06f, 0.54f), new Vector2(0f, 0.5f), new Vector2(-3f, 0f), new Vector2(446f, 646f));
+            var card = UIFactory.Panel("MenuCard", _menuPanel, new Color(0.13f, 0.08f, 0.05f, 0.97f));
+            UIFactory.Anchor(card.rectTransform, new Vector2(0.06f, 0.54f), new Vector2(0f, 0.5f), Vector2.zero, new Vector2(440f, 640f));
+            var cardShadow = border.gameObject.AddComponent<Shadow>();
+            cardShadow.effectColor = new Color(0f, 0f, 0f, 0.35f);
+            cardShadow.effectDistance = new Vector2(6f, -8f);
 
             var badge = UIFactory.Panel("Badge", card.transform, UIStyle.Gold);
-            UIFactory.Anchor(badge.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f),
-                             new Vector2(32f, -30f), new Vector2(252f, 29f));
-            var badgeText = UIFactory.Label("Text", badge.transform, "DARI WARUNG, JADI CERITA", UIStyle.FontCaption,
+            UIFactory.Anchor(badge.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -40f), new Vector2(280f, 32f));
+            var badgeText = UIFactory.Label("Text", badge.transform, "DARI WARUNG, JADI CERITA", UIStyle.FontSmall,
                                             UIStyle.Ink, TextAnchor.MiddleCenter, FontStyle.Bold);
             UIFactory.Stretch(badgeText.rectTransform);
 
-            var title = UIFactory.Label("Title", card.transform, "GEPREK!", UIStyle.FontDisplay, UIStyle.Gold,
-                                         TextAnchor.MiddleLeft, FontStyle.Bold);
-            UIFactory.Anchor(title.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f),
-                             new Vector2(28f, -66f), new Vector2(378f, 94f));
-            UIFactory.Outline(title, UIStyle.ChiliDark, new Vector2(2f, -3f));
+            var title = UIFactory.Label("Title", card.transform, "GEPREK!", UIStyle.FontDisplay + 6, UIStyle.Gold,
+                                         TextAnchor.MiddleCenter, FontStyle.Bold);
+            UIFactory.Anchor(title.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -90f), new Vector2(400f, 104f));
+            UIFactory.Outline(title, UIStyle.ChiliDark, new Vector2(3f, -4f));
+            _menuTitle = title.rectTransform;
 
-            var sub = UIFactory.Label("Sub", card.transform,
-                "Racik sambal. Layani pelanggan.\nBesarkan warung ibu dengan caramu.",
-                UIStyle.FontBody, UIStyle.Cream, TextAnchor.UpperLeft);
-            UIFactory.Anchor(sub.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f),
-                             new Vector2(34f, -171f), new Vector2(362f, 66f));
+            var sub = UIFactory.Label("Sub", card.transform, "Racik sambal, layani pelanggan,\nbesarkan warung Ibu.",
+                                      UIStyle.FontLead, UIStyle.Cream, TextAnchor.MiddleCenter);
+            sub.lineSpacing = 1.25f;
+            UIFactory.Anchor(sub.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -206f), new Vector2(380f, 70f));
 
-            var rule = UIFactory.Raw("GoldRule", card.transform, new Color(0.97f, 0.76f, 0.24f, 0.45f));
-            UIFactory.Anchor(rule.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f),
-                             new Vector2(34f, -247f), new Vector2(362f, 2f));
+            var rule = UIFactory.Raw("GoldRule", card.transform, new Color(0.97f, 0.76f, 0.24f, 0.5f));
+            UIFactory.Anchor(rule.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -300f), new Vector2(120f, 3f));
             rule.raycastTarget = false;
 
             var newBtn = UIFactory.Button("NewGame", card.transform, "Mulai Baru", UIStyle.Chili, UIStyle.Cream, () =>
@@ -93,48 +94,38 @@ namespace Geprek.UI
                 if (Game.HasSave) SetPanel(_newGameConfirmation, true);
                 else Game.NewGame();
             }, UIStyle.FontHeading);
-            UIFactory.Anchor(newBtn.image.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
-                             new Vector2(0f, -274f), new Vector2(362f, 62f));
+            UIFactory.Anchor(newBtn.image.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -330f), new Vector2(360f, 64f));
 
-            _continueButton = UIFactory.Button("Continue", card.transform, "Lanjutkan", UIStyle.Wood, UIStyle.Cream, () =>
-            {
-                Game.ContinueGame();
-            }, UIStyle.FontLead);
-            UIFactory.Anchor(_continueButton.image.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
-                             new Vector2(0f, -348f), new Vector2(362f, 58f));
+            _continueButton = UIFactory.Button("Continue", card.transform, "Lanjutkan", UIStyle.Wood, UIStyle.Cream,
+                                               () => Game.ContinueGame(), UIStyle.FontLead);
+            UIFactory.Anchor(_continueButton.image.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -412f), new Vector2(360f, 58f));
 
-            var settings = UIFactory.Button("Settings", card.transform, "Pengaturan", UIStyle.Wood, UIStyle.Cream,
+            var settings = UIFactory.Button("Settings", card.transform, "Pengaturan", new Color(0.36f, 0.25f, 0.17f), UIStyle.Cream,
                                             () => SetPanel(_settingsPanel, true));
-            UIFactory.Anchor(settings.image.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
-                             new Vector2(-92f, -418f), new Vector2(176f, 48f));
+            UIFactory.Anchor(settings.image.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(-93f, -488f), new Vector2(174f, 50f));
 
-            var credits = UIFactory.Button("Credits", card.transform, "Credits", UIStyle.Wood, UIStyle.Cream,
+            var credits = UIFactory.Button("Credits", card.transform, "Credits", new Color(0.36f, 0.25f, 0.17f), UIStyle.Cream,
                                            () => SetPanel(_creditsPanel, true));
-            UIFactory.Anchor(credits.image.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
-                             new Vector2(92f, -418f), new Vector2(176f, 48f));
+            UIFactory.Anchor(credits.image.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(93f, -488f), new Vector2(174f, 50f));
 
-            var quit = UIFactory.Button("Quit", card.transform, "Keluar", new Color(0.26f, 0.19f, 0.13f),
-                                        UIStyle.Cream, QuitGame);
-            UIFactory.Anchor(quit.image.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
-                             new Vector2(0f, -478f), new Vector2(362f, 44f));
+            var quit = UIFactory.Button("Quit", card.transform, "Keluar", new Color(0.22f, 0.15f, 0.10f), new Color(0.85f, 0.78f, 0.66f), QuitGame);
+            UIFactory.Anchor(quit.image.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -560f), new Vector2(360f, 44f));
 
-            var controls = UIFactory.Label("Controls", card.transform,
-                "WASD / PANAH   Gerak     •     E / SPASI   Interaksi\nTahan untuk geprek  •  Kontrol sentuh tersedia", UIStyle.FontCaption,
-                new Color(0.83f, 0.76f, 0.64f), TextAnchor.MiddleCenter);
-            UIFactory.Anchor(controls.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
-                             new Vector2(0f, 22f), new Vector2(382f, 54f));
+            var controls = UIFactory.Label("Controls", _menuPanel,
+                "WASD / Panah  gerak      E / Spasi  interaksi, tahan untuk geprek      Esc  menu",
+                UIStyle.FontSmall, new Color(0.88f, 0.80f, 0.66f), TextAnchor.MiddleLeft);
+            UIFactory.Anchor(controls.rectTransform, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(32f, 16f), new Vector2(760f, 26f));
 
-            var credit = UIFactory.Label("Credit", _menuPanel, "Gading · Naufal · Vassel · Farrell",
-                                         UIStyle.FontCaption, UIStyle.Cream, TextAnchor.MiddleCenter);
-            UIFactory.Anchor(credit.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
-                             new Vector2(0f, 12f), new Vector2(700f, 24f));
+            var credit = UIFactory.Label("Credit", _menuPanel, "Gading  ·  Naufal  ·  Vassel  ·  Farrell",
+                                         UIStyle.FontSmall, UIStyle.Cream, TextAnchor.MiddleRight);
+            UIFactory.Anchor(credit.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-32f, 16f), new Vector2(460f, 26f));
 
             BuildNewGameConfirmation();
             BuildSettings();
             BuildCredits();
         }
 
-        RectTransform _settingsPanel, _creditsPanel;
+        RectTransform _settingsPanel, _creditsPanel, _menuTitle;
         Text _fullscreenLabel;
 
         void BuildSettings()
@@ -208,6 +199,12 @@ namespace Geprek.UI
             _continueButton.interactable = has;
             var img = _continueButton.image;
             if (img != null) img.color = has ? UIStyle.Wood : new Color(0.35f, 0.31f, 0.28f);
+            var saved = has ? Geprek.Save.SaveSystem.Load() : null;
+            var label = _continueButton.GetComponentInChildren<Text>();
+            if (label != null)
+                label.text = saved == null ? "Lanjutkan"
+                    : saved.storyCompleted ? "Lanjutkan  ·  Tamat"
+                    : $"Lanjutkan  ·  Arc {saved.arcNumber} Hari {Mathf.Min(saved.dayInArc, 5)}";
         }
 
         static void QuitGame()
@@ -221,16 +218,34 @@ namespace Geprek.UI
 
         // ---------------------------------------------------------------- briefing
 
+        Text _briefTargets, _briefStatus, _briefTip;
+        Image _briefTipBox;
+
         void BuildBriefing()
         {
             _briefPanel = NewPanel("Briefing");
-            var content = Dialog(_briefPanel, "Hari Baru", new Vector2(680f, 548f), out _briefTitle);
+            var content = Dialog(_briefPanel, "Hari Baru", new Vector2(720f, 610f), out _briefTitle);
 
-            _briefBody = UIFactory.Label("Body", content, "", UIStyle.FontBody, UIStyle.Ink, TextAnchor.UpperLeft);
-            _briefBody.resizeTextForBestFit = true;
-            _briefBody.resizeTextMinSize = UIStyle.FontCaption;
-            _briefBody.resizeTextMaxSize = UIStyle.FontBody;
-            UIFactory.Anchor(_briefBody.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -8f), new Vector2(600f, 290f));
+            _briefBody = UIFactory.Label("Story", content, "", UIStyle.FontBody, UIStyle.Ink, TextAnchor.UpperLeft);
+            _briefBody.lineSpacing = 1.15f;
+            UIFactory.Anchor(_briefBody.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -4f), new Vector2(640f, 74f));
+
+            var card = UIFactory.Panel("TargetCard", content, new Color(0.94f, 0.88f, 0.76f));
+            UIFactory.Anchor(card.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -88f), new Vector2(656f, 150f));
+            _briefTargets = UIFactory.Label("Targets", card.transform, "", UIStyle.FontBody, UIStyle.Ink, TextAnchor.UpperLeft);
+            _briefTargets.lineSpacing = 1.15f;
+            _briefTargets.resizeTextForBestFit = true;
+            _briefTargets.resizeTextMinSize = UIStyle.FontSmall;
+            _briefTargets.resizeTextMaxSize = UIStyle.FontBody;
+            UIFactory.Stretch(_briefTargets.rectTransform, 16f);
+
+            _briefStatus = UIFactory.Label("Status", content, "", UIStyle.FontSmall, UIStyle.InkSoft, TextAnchor.MiddleCenter);
+            UIFactory.Anchor(_briefStatus.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -250f), new Vector2(656f, 52f));
+
+            _briefTipBox = UIFactory.Panel("TipBox", content, new Color(0.86f, 0.93f, 0.80f));
+            UIFactory.Anchor(_briefTipBox.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -312f), new Vector2(656f, 58f));
+            _briefTip = UIFactory.Label("Tip", _briefTipBox.transform, "", UIStyle.FontSmall, new Color(0.18f, 0.40f, 0.22f), TextAnchor.MiddleLeft);
+            UIFactory.Stretch(_briefTip.rectTransform, 14f);
 
             var open = UIFactory.Button("Open", content, "Buka Warung", UIStyle.Leaf, Color.white, () =>
             {
@@ -239,10 +254,10 @@ namespace Geprek.UI
             UIFactory.Anchor(open.image.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 14f), new Vector2(300f, 58f));
 
             var shop = UIFactory.Button("Shop", content, "Toko & Upgrade", UIStyle.Wood, UIStyle.Cream, OpenShop);
-            UIFactory.Anchor(shop.image.rectTransform, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(0f, 84f), new Vector2(300f, 48f));
+            UIFactory.Anchor(shop.image.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-162f, 88f), new Vector2(300f, 48f));
 
             var book = UIFactory.Button("Book", content, "Buku Resep", UIStyle.Sky, Color.white, OpenRecipeBook);
-            UIFactory.Anchor(book.image.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(0f, 84f), new Vector2(300f, 48f));
+            UIFactory.Anchor(book.image.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(162f, 88f), new Vector2(300f, 48f));
         }
 
         static readonly string[] Arc1Tips =
@@ -269,26 +284,25 @@ namespace Geprek.UI
             foreach (var o in plan.objectives) extra.Append($"• {o.Describe()}\n");
             if (plan.hasLunchRush)
             {
-                string from = MathUtil.ToGameClock(plan.rushStart, game.Config.openHour, game.Config.closeHour);
-                string to = MathUtil.ToGameClock(plan.rushEnd, game.Config.openHour, game.Config.closeHour);
+                string from = MathUtil.ToGameClock(plan.rushStart, game.Config.openHour, game.Config.closeHour, 15);
+                string to = MathUtil.ToGameClock(plan.rushEnd, game.Config.openHour, game.Config.closeHour, 15);
                 extra.Append($"• Bersiap saat <color=#C2452F><b>jam sibuk {from}–{to}</b></color>\n");
             }
 
-            string tip = game.Progress.arcNumber == 1 && game.Progress.dayInArc - 1 < Arc1Tips.Length
-                ? $"\n\n<color=#2F6E3A><b>Tips:</b> {Arc1Tips[game.Progress.dayInArc - 1]}</color>"
-                : "";
+            bool hasTip = game.Progress.arcNumber == 1 && game.Progress.dayInArc - 1 < Arc1Tips.Length;
+            _briefTipBox.gameObject.SetActive(hasTip);
+            if (hasTip) _briefTip.text = $"<b>Tips</b>   {Arc1Tips[game.Progress.dayInArc - 1]}";
+
             string bankrupt = game.WentBankrupt
-                ? $"<color=#B03A2E><b>Bangkrut!</b> Uangmu minus, jadi {arc.title} diulang dari Hari 1 dengan modal awal arc.</color>\n\n"
+                ? $"<color=#B03A2E><b>Bangkrut!</b> Uangmu minus, jadi arc diulang dari Hari 1 dengan modal awal arc.</color>\n"
                 : "";
-            _briefBody.text = bankrupt +
-                $"<b>{plan.title}</b>\n{plan.briefing}\n\n" +
-                $"<b>Target omzet hari ini:</b> {MathUtil.ToRupiah(plan.targetRevenue)}\n" +
-                (extra.Length > 0 ? $"<b>Target tambahan:</b>\n{extra}" : "") +
-                $"<b>Perkiraan pelanggan:</b> {plan.totalCustomers} orang\n" +
-                $"<b>Uang sekarang:</b> {MathUtil.ToRupiah(game.Progress.money)}\n" +
-                $"<b>Reputasi:</b> {repPercent}%   ·   <b>Level masak:</b> {game.Progress.level}\n\n" +
-                $"<i>Target arc: {MathUtil.ToRupiah(game.ArcRevenueTarget)} " +
-                $"(terkumpul {MathUtil.ToRupiah(game.Progress.arcStats.revenue)})</i>" + tip;
+            _briefBody.text = bankrupt + $"<b>{plan.title}</b>   {plan.briefing}";
+            _briefTargets.text =
+                $"<b>TARGET HARI INI</b>\n" +
+                $"Omzet  <b>{MathUtil.ToRupiah(plan.targetRevenue)}</b>\n" + extra.ToString().TrimEnd();
+            _briefStatus.text =
+                $"Uang {MathUtil.ToRupiah(game.Progress.money)}   ·   Reputasi {repPercent}%   ·   Level masak {game.Progress.level}   ·   ±{plan.totalCustomers} pelanggan\n" +
+                $"<i>Arc: {MathUtil.ToRupiah(game.Progress.arcStats.revenue)} dari target {MathUtil.ToRupiah(game.ArcRevenueTarget)}</i>";
         }
 
         // ---------------------------------------------------------------- jeda
@@ -296,37 +310,29 @@ namespace Geprek.UI
         void BuildPause()
         {
             _pausePanel = NewPanel("Pause");
-            var content = Dialog(_pausePanel, "Jeda", new Vector2(520f, 500f), out _);
+            var content = Dialog(_pausePanel, "Menu", new Vector2(480f, 520f), out _);
 
-            var resume = UIFactory.Button("Resume", content, "Lanjut Main", UIStyle.Leaf, Color.white, () =>
+            void Row(string name, string caption, Color bg, Color fg, float y, float h, System.Action action, int font)
             {
-                Game.Resume();
-            }, UIStyle.FontHeading);
-            UIFactory.Anchor(resume.image.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -10f), new Vector2(340f, 56f));
+                var b = UIFactory.Button(name, content, caption, bg, fg, () => action(), font);
+                UIFactory.Anchor(b.image.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, y), new Vector2(340f, h));
+            }
 
-            var book = UIFactory.Button("Book", content, "Buku Resep", UIStyle.Sky, Color.white, OpenRecipeBook);
-            UIFactory.Anchor(book.image.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -76f), new Vector2(340f, 48f));
-
-            var save = UIFactory.Button("Save", content, "Simpan Sekarang", UIStyle.Wood, UIStyle.Cream, () =>
+            Row("Resume", "Lanjut Main", UIStyle.Leaf, Color.white, -14f, 60f, () => Game.Resume(), UIStyle.FontHeading);
+            Row("Book", "Buku Resep", UIStyle.Sky, Color.white, -92f, 52f, OpenRecipeBook, UIStyle.FontLead);
+            Row("Settings", "Pengaturan", UIStyle.Wood, UIStyle.Cream, -160f, 52f, () => SetPanel(_settingsPanel, true), UIStyle.FontLead);
+            Row("Save", "Simpan Sekarang", UIStyle.Wood, UIStyle.Cream, -228f, 52f, () =>
             {
                 bool saved = Game.SaveNow();
                 ShowToast(saved ? "Tersimpan. Hari aktif diulang dari awal saat lanjut." : "Gagal menyimpan. Coba lagi.",
                     saved ? icons.check : icons.alert);
-            });
-            UIFactory.Anchor(save.image.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -134f), new Vector2(340f, 48f));
-
-            var menu = UIFactory.Button("Menu", content, "Simpan & Keluar ke Menu", new Color(0.55f, 0.28f, 0.24f), UIStyle.Cream, () =>
+            }, UIStyle.FontLead);
+            Row("Menu", "Simpan & Keluar ke Menu", new Color(0.55f, 0.28f, 0.24f), UIStyle.Cream, -308f, 52f, () =>
             {
                 if (!Game.SaveNow()) { ShowToast("Gagal menyimpan. Coba lagi.", icons.alert); return; }
                 Game.Resume();
                 Game.BackToMenu();
-            });
-            UIFactory.Anchor(menu.image.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -192f), new Vector2(340f, 48f));
-
-            BuildVolumeRow(content, "Musik", -256f, () => Audio.AudioManager.Instance?.MusicVolume ?? 0f,
-                           v => { if (Audio.AudioManager.Instance != null) Audio.AudioManager.Instance.MusicVolume = v; });
-            BuildVolumeRow(content, "Efek", -308f, () => Audio.AudioManager.Instance?.SfxVolume ?? 0f,
-                           v => { if (Audio.AudioManager.Instance != null) Audio.AudioManager.Instance.SfxVolume = v; });
+            }, UIStyle.FontLead);
 
             _pauseHint = UIFactory.Label("Hint", content, "Tekan Esc untuk menutup.", UIStyle.FontSmall, UIStyle.InkSoft, TextAnchor.MiddleCenter);
             UIFactory.Anchor(_pauseHint.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 12f), new Vector2(400f, 24f));

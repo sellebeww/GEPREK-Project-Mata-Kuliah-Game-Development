@@ -81,13 +81,24 @@ namespace Geprek.UI
 
             // kanan: antrean, buku resep, jeda
             var right = UIFactory.Rect("TopRight", _hud);
-            UIFactory.Anchor(right, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-16f, -14f), new Vector2(360f, 44f));
+            UIFactory.Anchor(right, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-16f, -14f), new Vector2(420f, 44f));
 
             var queuePill = Pill(right, "Queue", icons.customer, "0 duduk", UIStyle.Panel, UIStyle.Ink, out _queueText, 205f, pillH);
-            UIFactory.Anchor(queuePill, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-104f, 0f), new Vector2(205f, pillH));
+            UIFactory.Anchor(queuePill, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-180f, 0f), new Vector2(205f, pillH));
 
-            IconButton(right, "BookBtn", icons.recipeBook, new Vector2(-52f, 0f), OpenRecipeBook);
-            IconButton(right, "PauseBtn", icons.pause, Vector2.zero, () => Game?.Pause());
+            IconButton(right, "BookBtn", icons.recipeBook, new Vector2(-124f, 0f), OpenRecipeBook);
+
+            var menuBtn = UIFactory.Button("MenuBtn", right, "Menu", UIStyle.Chili, UIStyle.Cream, () => Game?.Pause(), UIStyle.FontLead);
+            UIFactory.Anchor(menuBtn.image.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f), Vector2.zero, new Vector2(112f, 42f));
+            var menuLabel = menuBtn.GetComponentInChildren<Text>();
+            menuLabel.alignment = TextAnchor.MiddleRight;
+            UIFactory.Stretch(menuLabel.rectTransform, 14f);
+            for (int i = 0; i < 3; i++)
+            {
+                var bar = UIFactory.Raw("Line" + i, menuBtn.transform, UIStyle.Cream);
+                bar.raycastTarget = false;
+                UIFactory.Anchor(bar.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(14f, 7f - i * 7f), new Vector2(20f, 3f));
+            }
         }
 
         /// <summary>Tombol kotak kecil berisi satu ikon, dipakai di bar atas.</summary>

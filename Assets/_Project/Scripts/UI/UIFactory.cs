@@ -182,6 +182,13 @@ namespace Geprek.UI
 
             var label = Label("Label", img.transform, caption, fontSize, fg, TextAnchor.MiddleCenter, FontStyle.Bold);
             Stretch(label.rectTransform, 6f);
+            var depth = img.gameObject.AddComponent<Shadow>();
+            depth.effectColor = new Color(0.12f, 0.07f, 0.04f, 0.45f);
+            depth.effectDistance = new Vector2(0f, -4f);
+            var textShadow = label.gameObject.AddComponent<Shadow>();
+            textShadow.effectColor = new Color(0f, 0f, 0f, 0.22f);
+            textShadow.effectDistance = new Vector2(0f, -1.5f);
+            img.gameObject.AddComponent<UI.ButtonFeel>();
 
             btn.onClick.AddListener(() => Audio.AudioManager.Play(Core.SfxId.Click));
             if (onClick != null) btn.onClick.AddListener(() => onClick());

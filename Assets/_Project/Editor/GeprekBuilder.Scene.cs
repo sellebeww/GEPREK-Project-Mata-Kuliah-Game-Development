@@ -260,7 +260,7 @@ namespace Geprek.EditorTools
         {
             id = LocationId.Ruko, displayName = "Ruko Geprek",
             min = new Vector2(-10.6f, -5.0f), max = new Vector2(10.6f, 4.3f), cameraSize = 5.35f,
-            tiles = "ruko",
+            tiles = "ruko", lightTint = new Color(1f, 0.94f, 0.8f, 0.12f),
             baseFryers = 2, upgradeFryers = 1, cobeks = 2, plates = 1,
             tablesPerRow = new[] { 4, 4 }, upgradeSeats = 2,
             tableA = "table_modern", tableB = "table_round_modern",
@@ -273,7 +273,7 @@ namespace Geprek.EditorTools
         {
             id = LocationId.Restaurant, displayName = "Restoran Geprek",
             min = new Vector2(-13.2f, -5.8f), max = new Vector2(13.2f, 4.6f), cameraSize = 6.3f,
-            tiles = "resto",
+            tiles = "resto", lightTint = new Color(1f, 0.84f, 0.52f, 0.2f),
             baseFryers = 3, upgradeFryers = 1, cobeks = 2, plates = 2,
             tablesPerRow = new[] { 6, 6 }, upgradeSeats = 2,
             tableA = "table_marble", tableB = "table_marble",

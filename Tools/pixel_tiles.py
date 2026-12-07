@@ -621,6 +621,25 @@ def menu(rng):
     OUT = keep
 
 
+def overlays():
+    strip = Canvas(16, 16, (0, 0, 0, 0))
+    for y, a in enumerate((92, 78, 66, 56, 46, 38, 30, 24, 18, 13, 9, 6, 4, 2, 1, 0)):
+        strip.rect(0, y, 16, y + 1, (20, 12, 8, a))
+    strip.save("shadow_strip")
+
+    global SCALE
+    old, SCALE = SCALE, 4
+    w, h = 160, 90
+    vig = Canvas(w, h, (0, 0, 0, 0))
+    for y in range(h):
+        for x in range(w):
+            dx, dy = (x - w / 2 + 0.5) / (w / 2), (y - h / 2 + 0.5) / (h / 2)
+            d = max(0.0, (dx * dx * 0.85 + dy * dy) ** 0.5 - 0.62)
+            vig.set(x, y, (18, 10, 6, min(150, int(d * d * 520))))
+    save_resource(vig, "vignette")
+    SCALE = old
+
+
 if __name__ == "__main__":
     seed = int(sys.argv[1]) if len(sys.argv) > 1 else 7
     warung(random.Random(seed))
@@ -629,4 +648,5 @@ if __name__ == "__main__":
     home(random.Random(seed + 3))
     menu(random.Random(seed + 4))
     campus(random.Random(seed + 5))
+    overlays()
     print("tiles ->", os.path.normpath(OUT))

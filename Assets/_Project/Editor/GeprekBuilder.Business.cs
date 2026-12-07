@@ -23,6 +23,7 @@ namespace Geprek.EditorTools
         public float cameraSize = 4.4f;
 
         public string tiles = "warung";
+        public Color lightTint = new(1f, 0.82f, 0.5f, 0.16f);
 
         public int baseFryers = 1;
         public int upgradeFryers = 1;
@@ -149,6 +150,8 @@ namespace Geprek.EditorTools
 
             Tiled("CounterTop", floors, Tile(spec.tiles + "_counter"),
                   new Vector3(0f, L.counterStripY, 0f), new Vector2(w, 0.9375f), FloorOrder + 5);
+            Tiled("CounterShadow", floors, Tile("shadow_strip"),
+                  new Vector3(0f, L.counterStripY - 0.469f - 0.25f, 0f), new Vector2(w, 0.5f), FloorOrder + 4);
 
             return edges;
         }

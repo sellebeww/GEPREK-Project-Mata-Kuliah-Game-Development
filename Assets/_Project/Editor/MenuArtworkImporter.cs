@@ -12,7 +12,7 @@ namespace Geprek.EditorTools
             importer.textureType = TextureImporterType.Default;
             importer.mipmapEnabled = false;
             importer.wrapMode = TextureWrapMode.Clamp;
-            importer.filterMode = FilterMode.Point;
+            importer.filterMode = assetPath.Contains("vignette") ? FilterMode.Bilinear : FilterMode.Point;
             importer.maxTextureSize = 2048;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
         }
