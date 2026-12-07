@@ -6,10 +6,9 @@ milik ibunya, pindah ke ruko, lalu membuka restoran dengan cabang.
 
 - **Engine:** Unity 6000.5.9f1, URP 2D, Input System baru
 - **Scene utama:** `Assets/_Project/Scenes/Main.unity`
-- **Dokumen sumber:** `Arahan.md`
-- **Desain referensi & cutscene baru:** [panduan dan hasil uji](Docs/REFERENCE_WORLD.md)
-- **Audit & perbaikan 9 Oktober 2026:** [hasil, perubahan, dan checklist Play Mode](Docs/AUDIT_20261009.md)
-- **CLI dan MCP resmi Unity:** [konfigurasi dan pemeriksaan koneksi](Docs/UNITY_TOOLING.md)
+- **Audit terbaru:** [AUDIT.md](AUDIT.md)
+- **Panduan art:** [ART_GUIDE.md](ART_GUIDE.md)
+- **Riwayat perubahan:** [CHANGELOG.md](CHANGELOG.md)
 - **Polish visual lewat Blender (latar 3D, layar muat):** [apa yang berubah, alur ekspor, batasan](Docs/POLISH_BLENDER.md)
 
 ---
@@ -173,7 +172,7 @@ Ketiganya adalah peta terpisah yang dibangun dari satu pembangun yang sama
 
 ## Tangkapan layar
 
-Ada di folder `Screenshots/`.
+Ada di folder `Screenshots/Audit20261207/` (kondisi sebelum polish).
 
 ---
 
@@ -223,13 +222,17 @@ bayaran, kurva XP, target harian, jam sibuk, tiga lokasi arc, gaji karyawan, set
 cabang, dan efek diskon. Jalankan dengan:
 
 ```
-unity cmd eval_file --file Tools/verify_logic.cs
+unity command eval_file --file Tools/verify_logic.cs
 ```
 
 ## Menyetel keseimbangan
 
 - `Assets/_Project/Data/Config/GameConfig.asset` — panjang hari, kesabaran dasar, ambang
-  penilaian, modal awal, kurva XP, biaya promosi.
+  penilaian, jendela goreng PAS, modal awal, kurva XP, medsos (promosi, diskon, vlogger),
+  hadiah Ayah, gaji dan biaya karyawan, serta biaya dan setoran cabang.
+- `Assets/_Project/Data/Recipes`, `Ingredients`, `Upgrades`, `Customers` — harga menu,
+  lama masak tiap bahan, biaya upgrade, kesabaran dan bayaran tiap tipe pelanggan.
+- `Assets/_Project/Data/Levels/Arc_*.asset` — target omzet dan kepuasan laporan arc.
 - `Assets/_Project/Data/Levels/Day_A*_*.asset` — target omzet, target tambahan, jumlah
   pelanggan, kecepatan kedatangan, dan rentang jam sibuk per hari.
 - Ukuran dan isi tiap lokasi ada di `BusinessSpec` (`GeprekBuilder.Scene.cs`).

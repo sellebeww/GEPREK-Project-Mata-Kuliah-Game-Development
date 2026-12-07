@@ -56,9 +56,51 @@ namespace Geprek.Data
         [Tooltip("Tambahan reputasi tiap kali promosi medsos berhasil.")]
         public float promoReputationGain = 0.12f;
 
+        public int vloggerCost = 40000;
+        public float postReputationGain = 0.03f;
+        public float promoCustomerBonus = 0.12f;
+        public float discountCustomerBonus = 0.25f;
+        [Tooltip("Pengali harga jual saat diskon diumumkan.")]
+        public float discountPriceScale = 0.82f;
+
         [Header("Reputasi")]
         [Tooltip("Reputasi dipakai sebagai pengali jumlah pelanggan harian.")]
         public float reputationToCustomerBonus = 0.5f;
+
+        [Header("Masak")]
+        [Tooltip("Bagian awal jendela matang yang dihitung PAS.")]
+        [Range(0.2f, 0.8f)] public float perfectFryWindow = 0.45f;
+
+        [Header("Keluarga")]
+        [Tooltip("Modal dari Ayah, sekali per arc.")]
+        public int fatherGift = 25000;
+
+        [Header("Karyawan")]
+        public int staffSalary = 15000;
+        public int staffMaxCount = 4;
+        public int staffMaxLevel = 5;
+        public int staffHireBase = 90000;
+        public float staffHireGrowth = 1.55f;
+        public int staffUpgradeBase = 45000;
+        public float staffUpgradeGrowth = 1.7f;
+
+        [Header("Cabang")]
+        public int branchOpenBase = 260000;
+        public float branchOpenGrowth = 1.75f;
+        public int branchBaseIncome = 32000;
+        public int branchMaxLevel = 4;
+        public int branchMaxStaff = 4;
+        public int branchUpgradeBase = 120000;
+        public float branchUpgradeGrowth = 1.8f;
+        public int branchStaffCostBase = 25000;
+        public int branchCostPerLevel = 8000;
+        public int branchCostPerStaff = 6000;
+
+        public static int ScaledCost(int baseCost, float growth, int steps) =>
+            Mathf.RoundToInt(baseCost * Mathf.Pow(growth, steps) / 5000f) * 5000;
+
+        public int StaffHireCost(int hired) => ScaledCost(staffHireBase, staffHireGrowth, hired);
+        public int BranchOpenCost(int opened) => ScaledCost(branchOpenBase, branchOpenGrowth, opened);
 
         public int XpForLevel(int level)
         {

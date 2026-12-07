@@ -51,11 +51,5 @@ namespace Geprek.Data
             ObjectiveKind.PerfectOrders  => s.perfect >= amount,
             _ => false
         };
-
-        /// <summary>
-        /// Target "jangan sampai" hanya bisa dinilai setelah hari selesai; sebelum itu
-        /// statusnya masih bisa berubah, jadi tidak ditandai lulus lebih awal.
-        /// </summary>
-        public bool IsFailable => kind == ObjectiveKind.MaxAbandon;
     }
 }

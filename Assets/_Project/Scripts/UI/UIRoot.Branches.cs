@@ -13,7 +13,6 @@ namespace Geprek.UI
 
         const int MaxBranches = 4;
 
-        static int OpenBranchCost(int current) => Mathf.RoundToInt(260000 * Mathf.Pow(1.75f, current) / 5000f) * 5000;
 
         static readonly string[] BranchNames =
         { "Cabang Kampus", "Cabang Pasar", "Cabang Stasiun", "Cabang Mall" };
@@ -65,31 +64,31 @@ namespace Geprek.UI
 
             foreach (var b in list)
             {
-                string body = $"Tingkat {b.level}/{BranchInfo.MaxLevel}  ·  {b.staffAssigned} karyawan\n" +
-                              $"Setoran {MathUtil.ToRupiah(b.DailyIncome(game.Progress.reputation))}/hari  ·  " +
-                              $"biaya {MathUtil.ToRupiah(b.DailyCost)}/hari";
+                string body = $"Tingkat {b.level}/{game.Config.branchMaxLevel}  ·  {b.staffAssigned} karyawan\n" +
+                              $"Setoran {MathUtil.ToRupiah(b.DailyIncome(game.Config, game.Progress.reputation))}/hari  ·  " +
+                              $"biaya {MathUtil.ToRupiah(b.DailyCost(game.Config))}/hari";
                 Card(_branchList, icons.branches, b.name, body, out var slot, 96f);
 
                 var row = UIFactory.Rect("Actions", slot);
                 UIFactory.Stretch(row);
                 UIFactory.Row(row, 6f, null, TextAnchor.MiddleRight);
 
-                bool canLevel = b.level < BranchInfo.MaxLevel;
-                var up = UIFactory.Button("Up", row, canLevel ? MathUtil.ToRupiah(b.UpgradeCost) : "Maks",
+                bool canLevel = b.level < game.Config.branchMaxLevel;
+                var up = UIFactory.Button("Up", row, canLevel ? MathUtil.ToRupiah(b.UpgradeCost(game.Config)) : "Maks",
                                           canLevel ? UIStyle.Leaf : new Color(0.62f, 0.58f, 0.55f), Color.white,
                                           () => UpgradeBranch(game, b));
                 UIFactory.Size(up.gameObject, 104f, 42f);
-                up.interactable = canLevel && game.Progress.money >= b.UpgradeCost;
+                up.interactable = canLevel && game.Progress.money >= b.UpgradeCost(game.Config);
 
                 var add = UIFactory.Button("Staff", row, "+Staf", UIStyle.Sky, Color.white,
                                            () => AddBranchStaff(game, b));
                 UIFactory.Size(add.gameObject, 76f, 42f);
-                add.interactable = b.staffAssigned < 4 && game.Progress.money >= b.StaffCost;
+                add.interactable = b.staffAssigned < game.Config.branchMaxStaff && game.Progress.money >= b.StaffCost(game.Config);
             }
 
             if (list.Count < MaxBranches)
             {
-                int cost = OpenBranchCost(list.Count);
+                int cost = game.Config.BranchOpenCost(list.Count);
                 string name = BranchNames[Mathf.Min(list.Count, BranchNames.Length - 1)];
                 Card(_branchList, icons.restaurant, $"Buka {name}",
                      "Cabang baru dengan satu karyawan.\nSetorannya bertambah seiring tingkat dan reputasi.",
@@ -107,8 +106,8 @@ namespace Geprek.UI
                 EmptyNote(_branchList, $"Sudah mencapai batas {MaxBranches} cabang.");
             }
 
-            int income = game.Progress.BranchIncome();
-            int cost2 = game.Progress.BranchCost();
+            int income = game.Progress.BranchIncome(game.Config);
+            int cost2 = game.Progress.BranchCost(game.Config);
             _branchSummary.text = list.Count == 0
                 ? "<i>Belum ada cabang.</i>"
                 : $"<b>Total per hari:</b> setoran {MathUtil.ToRupiah(income)} · biaya {MathUtil.ToRupiah(cost2)} · " +
@@ -140,7 +139,7 @@ namespace Geprek.UI
 
         void UpgradeBranch(GameManager game, BranchInfo branch)
         {
-            if (!game.TrySpend(branch.UpgradeCost))
+            if (!game.TrySpend(branch.UpgradeCost(game.Config)))
             {
                 Audio.AudioManager.Play(SfxId.Error);
                 ShowToast("Uang tidak cukup.", icons.alert);
@@ -154,7 +153,7 @@ namespace Geprek.UI
 
         void AddBranchStaff(GameManager game, BranchInfo branch)
         {
-            if (!game.TrySpend(branch.StaffCost))
+            if (!game.TrySpend(branch.StaffCost(game.Config)))
             {
                 Audio.AudioManager.Play(SfxId.Error);
                 ShowToast("Uang tidak cukup.", icons.alert);

@@ -8,10 +8,8 @@ namespace Geprek.UI
 {
     public partial class UIRoot
     {
-        const int MaxStaff = 4;
 
         /// <summary>Biaya merekrut karyawan berikutnya, naik tiap kali menambah orang.</summary>
-        static int HireCost(int current) => Mathf.RoundToInt(90000 * Mathf.Pow(1.55f, current) / 5000f) * 5000;
 
         /// <summary>Isi tab karyawan di dalam toko.</summary>
         void FillStaffShop(GameManager game)
@@ -34,24 +32,24 @@ namespace Geprek.UI
                 UIFactory.Stretch(box);
                 UIFactory.Row(box, 6f, null, TextAnchor.MiddleRight);
 
-                var up = UIFactory.Button("Up", box, MathUtil.ToRupiah(m.UpgradeCost), UIStyle.Leaf, Color.white,
+                var up = UIFactory.Button("Up", box, MathUtil.ToRupiah(m.UpgradeCost(game.Config)), UIStyle.Leaf, Color.white,
                                           () => UpgradeStaff(game, m));
                 UIFactory.Size(up.gameObject, 104f, 44f);
-                up.interactable = game.Progress.money >= m.UpgradeCost && m.level < 5;
+                up.interactable = game.Progress.money >= m.UpgradeCost(game.Config) && m.level < game.Config.staffMaxLevel;
 
                 var fire = UIFactory.Button("Fire", box, "Lepas", new Color(0.62f, 0.32f, 0.28f), Color.white,
                                             () => FireStaff(game, m));
                 UIFactory.Size(fire.gameObject, 76f, 44f);
             }
 
-            if (staff.Count >= MaxStaff)
+            if (staff.Count >= game.Config.staffMaxCount)
             {
-                EmptyNote(_shopList, $"Sudah mencapai batas {MaxStaff} karyawan.");
+                EmptyNote(_shopList, $"Sudah mencapai batas {game.Config.staffMaxCount} karyawan.");
                 return;
             }
 
             // pilihan rekrut
-            int cost = HireCost(staff.Count);
+            int cost = game.Config.StaffHireCost(staff.Count);
             AddHireCard(game, StaffRole.Cook, "Juru Masak",
                         "Memasak ayam dan meracik porsi lengkap sesuai pesanan pelanggan.", cost);
             AddHireCard(game, StaffRole.Server, "Pramusaji",
@@ -83,8 +81,8 @@ namespace Geprek.UI
 
         void HireStaff(GameManager game, StaffRole role, int cost)
         {
-            if (game.Progress.arcNumber < 2 || game.Progress.staff.Count >= MaxStaff) return;
-            cost = HireCost(game.Progress.staff.Count);
+            if (game.Progress.arcNumber < 2 || game.Progress.staff.Count >= game.Config.staffMaxCount) return;
+            cost = game.Config.StaffHireCost(game.Progress.staff.Count);
             if (!game.TrySpend(cost))
             {
                 Audio.AudioManager.Play(SfxId.Error);
@@ -98,7 +96,7 @@ namespace Geprek.UI
                 displayName = NextStaffName(game),
                 role = role,
                 level = 1,
-                salary = 15000
+                salary = game.Config.staffSalary
             };
             game.Progress.staff.Add(member);
 
@@ -111,8 +109,8 @@ namespace Geprek.UI
 
         void UpgradeStaff(GameManager game, StaffMember member)
         {
-            if (!game.Progress.staff.Contains(member) || member.level >= 5) return;
-            int cost = member.UpgradeCost;
+            if (!game.Progress.staff.Contains(member) || member.level >= game.Config.staffMaxLevel) return;
+            int cost = member.UpgradeCost(game.Config);
             if (!game.TrySpend(cost))
             {
                 Audio.AudioManager.Play(SfxId.Error);

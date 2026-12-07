@@ -1,4 +1,5 @@
 using System;
+using Geprek.Data;
 using UnityEngine;
 
 namespace Geprek.Progression
@@ -16,21 +17,18 @@ namespace Geprek.Progression
         public int level = 1;
         public int staffAssigned = 1;
 
-        public const int BaseIncome = 32000;
-        public const int MaxLevel = 4;
-
-        public int UpgradeCost => Mathf.RoundToInt(120000 * Mathf.Pow(1.8f, level - 1) / 5000f) * 5000;
-        public int StaffCost => 25000 * (staffAssigned + 1);
+        public int UpgradeCost(GameConfig cfg) => GameConfig.ScaledCost(cfg.branchUpgradeBase, cfg.branchUpgradeGrowth, level - 1);
+        public int StaffCost(GameConfig cfg) => cfg.branchStaffCostBase * (staffAssigned + 1);
 
         /// <summary>Pemasukan harian cabang ini.</summary>
-        public int DailyIncome(float reputation)
+        public int DailyIncome(GameConfig cfg, float reputation)
         {
             float staffFactor = 0.6f + 0.25f * staffAssigned;
             float repFactor = 0.7f + reputation * 0.8f;
-            return Mathf.RoundToInt(BaseIncome * level * staffFactor * repFactor / 1000f) * 1000;
+            return Mathf.RoundToInt(cfg.branchBaseIncome * level * staffFactor * repFactor / 1000f) * 1000;
         }
 
         /// <summary>Biaya operasional harian cabang, dipotong bersama gaji.</summary>
-        public int DailyCost => 8000 * level + 6000 * staffAssigned;
+        public int DailyCost(GameConfig cfg) => cfg.branchCostPerLevel * level + cfg.branchCostPerStaff * staffAssigned;
     }
 }

@@ -47,19 +47,19 @@ namespace Geprek.UI
             for (int i = _socialList.childCount - 1; i >= 0; i--) Destroy(_socialList.GetChild(i).gameObject);
 
             AddSocialCard(SocialAction.PostFood, "Posting Foto Makanan",
-                          "Unggah foto ayam geprek hari ini. Reputasi +3%.", 0, icons.social);
+                          $"Unggah foto ayam geprek hari ini. Reputasi +{SocialMediaSystem.Pct(game.Config.postReputationGain)}%.", 0, icons.social);
 
             AddSocialCard(SocialAction.Promotion, "Promosi Berbayar",
-                          $"Pelanggan besok +12%, reputasi naik sedikit.",
+                          $"Pelanggan besok +{SocialMediaSystem.Pct(game.Config.promoCustomerBonus)}%, reputasi naik sedikit.",
                           game.Config.promoCost, icons.promo);
 
             AddSocialCard(SocialAction.Discount, "Umumkan Diskon",
-                          "Pelanggan besok +25%, tapi harga jual turun 18%.",
+                          $"Pelanggan besok +{SocialMediaSystem.Pct(game.Config.discountCustomerBonus)}%, tapi harga jual turun {SocialMediaSystem.Pct(1f - game.Config.discountPriceScale)}%.",
                           0, icons.growth);
 
             AddSocialCard(SocialAction.InviteVlogger, "Undang Food Vlogger",
                           "Vlogger mampir besok. Layanan sempurna: reputasi melonjak, gagal: turun.",
-                          SocialMediaSystem.VloggerCost, icons.star);
+                          game.Config.vloggerCost, icons.star);
 
             var p = game.Progress;
             var parts = new System.Collections.Generic.List<string>();

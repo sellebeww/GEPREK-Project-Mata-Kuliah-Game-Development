@@ -28,7 +28,6 @@ namespace Geprek.Stations
         bool _highlighted;
 
         public Transform Transform => transform;
-        public string StationName => stationName;
 
         protected virtual void Awake()
         {

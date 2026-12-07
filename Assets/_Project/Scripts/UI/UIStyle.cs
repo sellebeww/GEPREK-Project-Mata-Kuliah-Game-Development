@@ -10,7 +10,6 @@ namespace Geprek.UI
         public static readonly Color InkSoft = new(0.36f, 0.30f, 0.26f);
         public static readonly Color Cream = new(0.98f, 0.95f, 0.88f);
         public static readonly Color Panel = new(0.99f, 0.96f, 0.90f, 1f);
-        public static readonly Color PanelDark = new(0.20f, 0.15f, 0.13f, 0.95f);
         public static readonly Color Wood = new(0.55f, 0.36f, 0.22f);
         public static readonly Color Chili = new(0.85f, 0.26f, 0.22f);
         public static readonly Color ChiliDark = new(0.68f, 0.18f, 0.15f);
@@ -18,7 +17,6 @@ namespace Geprek.UI
         public static readonly Color Gold = new(0.97f, 0.76f, 0.24f);
         public static readonly Color Sky = new(0.30f, 0.56f, 0.80f);
         public static readonly Color Dim = new(0f, 0f, 0f, 0.62f);
-        public static readonly Color NightTint = new(0.16f, 0.18f, 0.38f, 0.42f);
 
         // skala tipografi baku: pakai konstanta ini, jangan angka mentah
         public const int FontDisplay = 76;  // logo menu utama

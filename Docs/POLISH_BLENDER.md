@@ -81,7 +81,7 @@ lantai builder), jadi tekstur dan perabot builder berfungsi sebagai cadangan.
 
 Pelanggan melewati status duduk, pesan, tunggu, makan, bayar, pergi (dan marah di Restoran);
 karyawan menggoreng, menggeprek, menyiapkan, meracik, mengantar, dan menjaga kasir.
-Screenshot ada di `Screenshots/Polish/`.
+Screenshot lama sudah dihapus di pembersihan Tahap 2; pembanding terbaru ada di `Screenshots/Audit20261207/`.
 
 ## Batasan yang diketahui
 

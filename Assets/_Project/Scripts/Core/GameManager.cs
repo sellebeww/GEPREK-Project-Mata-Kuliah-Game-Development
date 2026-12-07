@@ -100,12 +100,6 @@ namespace Geprek.Core
             GameEvents.RaiseState(prev, next);
         }
 
-        public void TogglePause()
-        {
-            if (State == GameState.Paused) Resume();
-            else Pause();
-        }
-
         public void Pause()
         {
             if (State == GameState.Paused) return;
@@ -264,14 +258,14 @@ namespace Geprek.Core
             spawner?.ClearAll();
 
             // cabang menyetor hasil harian sebelum biaya dihitung
-            Today.branchIncome = Progress.BranchIncome();
+            Today.branchIncome = Progress.BranchIncome(Config);
             if (Today.branchIncome > 0)
             {
                 Today.revenue += Today.branchIncome;
                 AddMoney(Today.branchIncome, silent: true);
             }
 
-            Today.expenses = Config.dailyIngredientCost + Progress.TotalSalary() + Progress.BranchCost();
+            Today.expenses = Config.dailyIngredientCost + Progress.TotalSalary() + Progress.BranchCost(Config);
             AddMoney(-Today.expenses, silent: true);
             Today.stars = EvaluateStars();
 

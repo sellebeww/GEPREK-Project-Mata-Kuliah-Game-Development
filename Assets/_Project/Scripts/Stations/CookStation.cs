@@ -27,8 +27,7 @@ namespace Geprek.Stations
         [SerializeField] Color burntColor = new(0.45f, 0.35f, 0.3f);
 
         [Header("Penilaian")]
-        [Tooltip("Bagian awal masa aman yang dihitung sebagai hasil sempurna.")]
-        [Range(0.2f, 0.8f)] [SerializeField] float perfectWindow = 0.45f;
+        float PerfectWindow => Game != null ? Game.Config.perfectFryWindow : 0.45f;
         [Tooltip("Pengali kualitas kalau pengambilan sudah lewat jendela sempurna.")]
         [SerializeField] float goodQualityScale = 0.82f;
 
@@ -97,7 +96,7 @@ namespace Geprek.Stations
             float left = 1f - Mathf.Clamp01(_timer / grace);
             ShowProgress(left);
 
-            bool inPerfect = _timer <= grace * perfectWindow;
+            bool inPerfect = _timer <= grace * PerfectWindow;
             if (progressBar != null) progressBar.SetColor(inPerfect ? perfectColor : readyColor);
 
             // uap makin jarang saat mendekati gosong, diganti asap tipis
@@ -192,7 +191,7 @@ namespace Geprek.Stations
             if (_phase == Phase.Ready)
             {
                 float grace = Mathf.Max(0.5f, _input.burnGrace);
-                bool perfect = _timer <= grace * perfectWindow;
+                bool perfect = _timer <= grace * PerfectWindow;
 
                 float quality = perfect ? baseQuality : baseQuality * goodQualityScale;
                 carry.TryTake(CarriedItem.FromItem(_input.cookResult, quality));

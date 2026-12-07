@@ -22,7 +22,6 @@ namespace Geprek.EditorTools
             SetField(nightManager, "motherIcon", Ico("customer"));
             SetField(nightManager, "fatherIcon", Ico("staff"));
             SetField(nightManager, "phoneIcon", Ico("social"));
-            SetField(nightManager, "fatherGift", 25000);
 
             BuildHomeStations(root, nightManager);
             return root.gameObject;

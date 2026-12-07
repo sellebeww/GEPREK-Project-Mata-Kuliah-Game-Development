@@ -1,5 +1,6 @@
 using System;
 using Geprek.Core;
+using Geprek.Data;
 using UnityEngine;
 
 namespace Geprek.Progression
@@ -22,10 +23,7 @@ namespace Geprek.Progression
         /// <summary>Pengali kecepatan kerja. Naik seiring level.</summary>
         public float Speed => 1f + (level - 1) * 0.18f;
 
-        /// <summary>Peluang mengerjakan tugas lebih rapi, dipakai peran Cook.</summary>
-        public float Efficiency => Mathf.Clamp01(0.55f + (level - 1) * 0.12f);
-
-        public int UpgradeCost => Mathf.RoundToInt(45000 * Mathf.Pow(1.7f, level - 1) / 5000f) * 5000;
+        public int UpgradeCost(GameConfig cfg) => GameConfig.ScaledCost(cfg.staffUpgradeBase, cfg.staffUpgradeGrowth, level - 1);
 
         public string RoleName => role switch
         {

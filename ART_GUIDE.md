@@ -14,13 +14,10 @@ ikuti elemen terdekat di tabel bawah.
 | `ArtSource/Aset/CustomerTiers/Aset Miskin.png` | Lembar tile: lantai semen, dinding plester-hijau-keramik, meja, lampu, ventilasi, pagar, pot | Kepingan Warung |
 | `ArtSource/Aset/CustomerTiers/Aset Menengah.png` | Lembar tile versi menengah | Kepingan Ruko |
 | `ArtSource/Aset/CustomerTiers/Aset Kaya.png` | Lembar tile marmer krem/hitam, lis emas, lampu kaca | Kepingan Restoran |
-| `Referensi Dapur 1.png` | 24 perabot: meja, kursi plastik, tanaman, lampu, kipas, papan kapur, rak bumbu, tenda, keset cabai | Dekorasi |
-| `Referensi Dapur 2.png` | 24 peralatan dan makanan: penggorengan, rice cooker, wadah sambal, cobek, etalase, piring geprek, kotak, minuman | Stasiun dan ikon menu |
+| `ArtSource/Aset/Referensi/Referensi Dapur 1.png` | 24 perabot: meja, kursi plastik, tanaman, lampu, kipas, papan kapur, rak bumbu, tenda, keset cabai | Dekorasi |
+| `ArtSource/Aset/Referensi/Referensi Dapur 2.png` | 24 peralatan dan makanan: penggorengan, rice cooker, wadah sambal, cobek, etalase, piring geprek, kotak, minuman | Stasiun dan ikon menu |
 | `Assets/_Project/Art/Sprites/Character 1.png`, `Character 2.png` | Sheet karakter 8 arah per baris | Pemain, pelanggan, keluarga, staf |
 | `ArtSource/Aset/WarungPhase2/*` | Balon pesanan, wajah mood, bingkai kesabaran, papan menu | UI dunia |
-
-Enam salinan mockup di root repo (`Miskin (1).png` dan seterusnya) identik dengan
-yang ada di `ArtSource/Aset/CustomerTiers/`.
 
 ## Gaya dasar
 

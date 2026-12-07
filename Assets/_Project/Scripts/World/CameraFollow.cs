@@ -20,8 +20,6 @@ namespace Geprek.World
 
         void Awake() => _cam = GetComponent<Camera>();
 
-        public void SetTarget(Transform t) => target = t;
-
         Vector3? _focusPoint;
 
         /// <summary>

@@ -129,10 +129,10 @@ Check("kasir memberi bonus harga", uji.CashierPriceBonus() > 0f, uji.CashierPric
 Check("hitung karyawan per peran", uji.StaffCount(Geprek.Core.StaffRole.Cook) == 1, "");
 
 var cab = new Geprek.Progression.BranchInfo{ level = 2, staffAssigned = 2 };
-int setoranRendah = cab.DailyIncome(0.1f);
-int setoranTinggi = cab.DailyIncome(0.9f);
+int setoranRendah = cab.DailyIncome(cfg, 0.1f);
+int setoranTinggi = cab.DailyIncome(cfg, 0.9f);
 Check("setoran cabang naik bersama reputasi", setoranTinggi > setoranRendah, setoranRendah + " -> " + setoranTinggi);
-Check("cabang punya biaya harian", cab.DailyCost > 0, cab.DailyCost.ToString());
+Check("cabang punya biaya harian", cab.DailyCost(cfg) > 0, cab.DailyCost(cfg).ToString());
 
 // --- rencana medsos (Phase 6) ---
 uji.tomorrowCustomerBonus = 0.25f; uji.tomorrowPriceScale = 0.82f; uji.vloggerTomorrow = true;

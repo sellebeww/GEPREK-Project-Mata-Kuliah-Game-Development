@@ -32,7 +32,6 @@ namespace Geprek.Progression
             "Kalau antre terlalu panjang, tambah kursi dulu sebelum tambah menu."
         };
         [Tooltip("Uang saku dari ayah, sekali per arc.")]
-        [SerializeField] int fatherGift = 25000;
 
         /// <summary>UI berlangganan ini untuk menampilkan dialog.</summary>
         public event Action<string, string, Sprite> DialogueRequested;   // pembicara, isi, ikon
@@ -137,13 +136,13 @@ namespace Geprek.Progression
             if (game == null) return;
 
             string key = $"arc{game.Progress.arcNumber}";
-            if (!_giftsThisArc.Contains(key) && fatherGift > 0)
+            if (!_giftsThisArc.Contains(key) && game.Config.fatherGift > 0)
             {
                 _giftsThisArc.Add(key);
-                game.AddMoney(fatherGift);
+                game.AddMoney(game.Config.fatherGift);
                 Audio.AudioManager.Play(SfxId.Coin);
                 DialogueRequested?.Invoke("Ayah",
-                    $"Ini modal tambahan dari Ayah, {Utils.MathUtil.ToRupiah(fatherGift)}. Pakai yang benar ya.", fatherIcon);
+                    $"Ini modal tambahan dari Ayah, {Utils.MathUtil.ToRupiah(game.Config.fatherGift)}. Pakai yang benar ya.", fatherIcon);
                 return;
             }
 
@@ -163,7 +162,5 @@ namespace Geprek.Progression
             if (!string.IsNullOrEmpty(message))
                 DialogueRequested?.Invoke("Handphone", message, phoneIcon);
         }
-
-        public Sprite PhoneIcon => phoneIcon;
     }
 }

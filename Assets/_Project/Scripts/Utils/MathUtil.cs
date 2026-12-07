@@ -8,14 +8,6 @@ namespace Geprek.Utils
     {
         static readonly CultureInfo Id = CultureInfo.GetCultureInfo("id-ID");
 
-        /// <summary>Format detik menjadi "mm:ss".</summary>
-        public static string ToClock(float seconds)
-        {
-            if (seconds < 0f) seconds = 0f;
-            int total = Mathf.FloorToInt(seconds);
-            return $"{total / 60:00}:{total % 60:00}";
-        }
-
         /// <summary>Format rupiah singkat: 12500 -> "Rp12.500".</summary>
         public static string ToRupiah(int amount) => "Rp" + amount.ToString("N0", Id);
 

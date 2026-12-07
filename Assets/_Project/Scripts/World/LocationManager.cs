@@ -84,12 +84,5 @@ namespace Geprek.World
                 cameraFollow.SnapToTarget();
             }
         }
-
-        public Transform SpawnOf(LocationId id)
-        {
-            for (int i = 0; i < locations.Count; i++)
-                if (locations[i] != null && locations[i].id == id) return locations[i].playerSpawn;
-            return null;
-        }
     }
 }

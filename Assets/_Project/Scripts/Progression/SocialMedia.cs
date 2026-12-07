@@ -7,23 +7,6 @@ namespace Geprek.Progression
     public enum SocialAction { PostFood, Promotion, Discount, InviteVlogger }
 
     /// <summary>
-    /// Satu pilihan di layar media sosial: biaya, dampak, dan apakah masih bisa dipakai
-    /// malam ini. Dipakai UI untuk menggambar tombolnya tanpa tahu isi aturannya.
-    /// </summary>
-    public class SocialOption
-    {
-        public SocialAction action;
-        public string title;
-        public string detail;
-        public int cost;
-        public bool used;
-        public Sprite icon;
-
-        public bool Affordable(int money) => money >= cost;
-        public bool Available(int money) => !used && Affordable(money);
-    }
-
-    /// <summary>
     /// Aktivitas media sosial di malam hari. Efeknya tidak langsung terasa:
     /// semuanya baru berlaku pada hari berikutnya, jadi pemain harus merencanakan.
     /// </summary>
@@ -55,29 +38,29 @@ namespace Geprek.Progression
             switch (action)
             {
                 case SocialAction.PostFood:
-                    p.AddReputation(0.03f);
+                    p.AddReputation(cfg.postReputationGain);
                     Mark(action);
                     success = true;
-                    return "Foto ayam geprekmu diunggah. Beberapa orang menandai temannya.\n\nReputasi +3%";
+                    return $"Foto ayam geprekmu diunggah. Beberapa orang menandai temannya.\n\nReputasi +{Pct(cfg.postReputationGain)}%";
 
                 case SocialAction.Promotion:
                     if (!game.TrySpend(cfg.promoCost))
                         return "Uang belum cukup untuk pasang promosi berbayar.";
-                    p.tomorrowCustomerBonus += 0.12f;
+                    p.tomorrowCustomerBonus += cfg.promoCustomerBonus;
                     p.AddReputation(cfg.promoReputationGain * 0.5f);
                     Mark(action);
                     success = true;
-                    return $"Promosi berbayar dipasang.\n\nPelanggan besok +12%, reputasi naik sedikit.\n(-{Utils.MathUtil.ToRupiah(cfg.promoCost)})";
+                    return $"Promosi berbayar dipasang.\n\nPelanggan besok +{Pct(cfg.promoCustomerBonus)}%, reputasi naik sedikit.\n(-{Utils.MathUtil.ToRupiah(cfg.promoCost)})";
 
                 case SocialAction.Discount:
-                    p.tomorrowCustomerBonus += 0.25f;
-                    p.tomorrowPriceScale = 0.82f;
+                    p.tomorrowCustomerBonus += cfg.discountCustomerBonus;
+                    p.tomorrowPriceScale = cfg.discountPriceScale;
                     Mark(action);
                     success = true;
-                    return "Diskon diumumkan.\n\nPelanggan besok +25%, tapi harga jual turun 18%.";
+                    return $"Diskon diumumkan.\n\nPelanggan besok +{Pct(cfg.discountCustomerBonus)}%, tapi harga jual turun {Pct(1f - cfg.discountPriceScale)}%.";
 
                 case SocialAction.InviteVlogger:
-                    if (!game.TrySpend(VloggerCost))
+                    if (!game.TrySpend(cfg.vloggerCost))
                         return "Belum cukup uang untuk mengundang food vlogger.";
                     p.vloggerTomorrow = true;
                     Mark(action);
@@ -88,7 +71,7 @@ namespace Geprek.Progression
             return "";
         }
 
-        public const int VloggerCost = 40000;
+        public static int Pct(float v) => Mathf.RoundToInt(v * 100f);
 
         void Mark(SocialAction a)
         {

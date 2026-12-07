@@ -138,17 +138,17 @@ namespace Geprek.Progression
         }
 
         /// <summary>Total pemasukan harian dari semua cabang.</summary>
-        public int BranchIncome()
+        public int BranchIncome(GameConfig cfg)
         {
             int total = 0;
-            for (int i = 0; i < branches.Count; i++) total += branches[i].DailyIncome(reputation);
+            for (int i = 0; i < branches.Count; i++) total += branches[i].DailyIncome(cfg, reputation);
             return total;
         }
 
-        public int BranchCost()
+        public int BranchCost(GameConfig cfg)
         {
             int total = 0;
-            for (int i = 0; i < branches.Count; i++) total += branches[i].DailyCost;
+            for (int i = 0; i < branches.Count; i++) total += branches[i].DailyCost(cfg);
             return total;
         }
 

@@ -34,12 +34,6 @@ namespace Geprek.World
                 _renderer.sortingOrder = _backing.sortingOrder + 1;
         }
 
-        public void SetText(string value)
-        {
-            if (textMesh == null) textMesh = GetComponent<TextMesh>();
-            if (textMesh != null) textMesh.text = value;
-        }
-
         /// <summary>Siapkan TextMesh dengan font bawaan Unity dan urutan gambar yang benar.</summary>
         public static WorldLabel Create(Transform parent, string text, Vector3 localPosition,
                                         float characterSize, Color color, int sortingOrder,
