@@ -59,7 +59,7 @@ Detail dan tabel lengkap: [BALANCE.md](BALANCE.md). Simulasi: `Tools/balance_sim
   peringatan sebelum gosong serta sebelum pelanggan pergi.
 - `AudioManager.Play` menerima nada opsional.
 - Volume musik dan SFX sudah terpisah dan tersimpan di PlayerPrefs sejak
-  sebelumnya (catatan di `AUDIT.md` keliru); kini ditulis ke disk setiap kali
+  sebelumnya; kini ditulis ke disk setiap kali
   diubah.
 - Daftar SFX lengkap: klik, ambil, taruh, desis goreng, geprek, piring, saji,
   koin, error, naik level, upgrade, notifikasi, pelanggan marah, tutup hari,
