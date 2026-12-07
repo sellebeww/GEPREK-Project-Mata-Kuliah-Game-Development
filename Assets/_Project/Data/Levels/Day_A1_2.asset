@@ -15,7 +15,7 @@ MonoBehaviour:
   dayInArc: 2
   title: Mulai Dikenal
   briefing: Beberapa tetangga mulai penasaran. Layani tanpa ada yang kabur.
-  targetRevenue: 80000
+  targetRevenue: 140000
   totalCustomers: 9
   spawnIntervalStart: 10
   spawnIntervalEnd: 7

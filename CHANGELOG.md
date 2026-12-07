@@ -1,5 +1,22 @@
 # Changelog
 
+## Tahap 7: Balancing (7 Desember 2026)
+
+Detail dan tabel lengkap: [BALANCE.md](BALANCE.md). Simulasi: `Tools/balance_sim.py`.
+
+- Biaya harian kini Rp8.000 + 30% omzet pelanggan (bahan) + sewa lokasi + gaji +
+  biaya cabang. Sewa: Warung Rp0 (milik Ibu), Ruko Rp35.000, Restoran Rp80.000.
+  Laporan harian menamainya "Bahan, sewa & gaji".
+- Target harian dan target arc dinaikkan agar sebanding dengan omzet (dulu
+  pemula meraup 2 sampai 3 kali target). Target arc: 850 ribu, 2,6 juta, 4,2 juta.
+- Jumlah pelanggan Arc 2 dan 3 disesuaikan dengan kapasitas, beserta target
+  "layani N pelanggan".
+- Keringanan dosen: tiap gagal laporan arc, syarat omzet turun 10% (minimal 70%)
+  dan syarat kepuasan turun 5 poin (minimal 30%); kembali normal setelah lulus.
+  Briefing dan laporan arc menampilkan syarat yang berlaku.
+- Field baru: `GameConfig.ingredientCostPerServing`, `ArcDef.dailyRent`,
+  `PlayerProgress.arcAttempts`.
+
 ## Tahap 6: Audio (7 Desember 2026)
 
 - Musik jualan naik tempo 12% dengan transisi halus selama jam sibuk, lalu

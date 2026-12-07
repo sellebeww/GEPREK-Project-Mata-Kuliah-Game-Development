@@ -232,7 +232,7 @@ namespace Geprek.UI
                 $"<b>Perkiraan pelanggan:</b> {plan.totalCustomers} orang\n" +
                 $"<b>Uang sekarang:</b> {MathUtil.ToRupiah(game.Progress.money)}\n" +
                 $"<b>Reputasi:</b> {repPercent}%   ·   <b>Level masak:</b> {game.Progress.level}\n\n" +
-                $"<i>Target arc: {MathUtil.ToRupiah(arc.arcRevenueTarget)} " +
+                $"<i>Target arc: {MathUtil.ToRupiah(game.ArcRevenueTarget)} " +
                 $"(terkumpul {MathUtil.ToRupiah(game.Progress.arcStats.revenue)})</i>" + tip;
         }
 
@@ -370,7 +370,7 @@ namespace Geprek.UI
                 $"{status}\n" + ObjectiveLines(s) + "\n" +
                 $"Omzet: <b>{MathUtil.ToRupiah(s.revenue)}</b>  (target {MathUtil.ToRupiah(s.targetRevenue)})\n" +
                 (s.branchIncome > 0 ? $"  (termasuk setoran cabang {MathUtil.ToRupiah(s.branchIncome)})\n" : "") +
-                $"Biaya operasional: -{MathUtil.ToRupiah(s.expenses)}\n" +
+                $"Bahan, sewa & gaji: -{MathUtil.ToRupiah(s.expenses)}\n" +
                 $"Laba bersih: <b>{MathUtil.ToRupiah(s.Profit)}</b>\n" +
                 (Game != null && Game.Progress.money < 0
                     ? $"<color=#B03A2E><b>Uang minus ({MathUtil.ToRupiah(Game.Progress.money)}). Usaha bangkrut, arc akan diulang.</b></color>\n"
@@ -438,11 +438,11 @@ namespace Geprek.UI
             _arcBody.text =
                 $"{verdict}\n\n" +
                 $"Total omzet arc: <b>{MathUtil.ToRupiah(stats.revenue)}</b> " +
-                $"(target {MathUtil.ToRupiah(arc.arcRevenueTarget)})\n" +
+                $"(target {MathUtil.ToRupiah(Game.ArcRevenueTarget)})\n" +
                 $"Pelanggan dilayani: {stats.served}\n" +
                 $"Pelanggan hilang: {stats.lost}\n" +
                 $"Kepuasan rata-rata: {Mathf.RoundToInt(stats.AverageSatisfaction * 100f)}% " +
-                $"(minimal {Mathf.RoundToInt(arc.minSatisfaction * 100f)}%)\n" +
+                $"(minimal {Mathf.RoundToInt(Game.ArcSatisfactionTarget * 100f)}%)\n" +
                 $"Hari dijalani: {stats.daysPlayed}\n\n" +
                 $"<i>{(passed ? arc.outro : "Perbaiki kecepatan pelayanan dan tambah kapasitas tempat duduk.")}</i>";
 

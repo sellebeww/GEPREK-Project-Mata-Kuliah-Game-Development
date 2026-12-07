@@ -30,6 +30,7 @@ MonoBehaviour:
   reputationGainPerPerfect: 0.02
   startingMoney: 50000
   dailyIngredientCost: 8000
+  ingredientCostPerServing: 0.3
   xpForLevel2: 55
   xpGrowth: 1.4
   maxLevel: 12

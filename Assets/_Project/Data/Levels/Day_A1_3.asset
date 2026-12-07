@@ -15,7 +15,7 @@ MonoBehaviour:
   dayInArc: 3
   title: Jam Makan Siang
   briefing: Antrean mulai muncul di jam sibuk. Atur urutan kerjamu.
-  targetRevenue: 110000
+  targetRevenue: 175000
   totalCustomers: 12
   spawnIntervalStart: 9
   spawnIntervalEnd: 6

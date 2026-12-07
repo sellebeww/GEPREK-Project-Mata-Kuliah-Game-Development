@@ -16,7 +16,7 @@ MonoBehaviour:
   title: Hari Pertama
   briefing: 'Buka warung ibu. Kenali dulu alurnya: ambil ayam, goreng, geprek, susun,
     antar.'
-  targetRevenue: 55000
+  targetRevenue: 90000
   totalCustomers: 7
   spawnIntervalStart: 11
   spawnIntervalEnd: 8

@@ -295,7 +295,9 @@ namespace Geprek.Core
                 AddMoney(Today.branchIncome, silent: true);
             }
 
-            Today.expenses = Config.dailyIngredientCost + Progress.TotalSalary() + Progress.BranchCost(Config);
+            int foodCost = Mathf.RoundToInt((Today.revenue - Today.branchIncome) * Config.ingredientCostPerServing / 500f) * 500;
+            Today.expenses = Config.dailyIngredientCost + (CurrentArc != null ? CurrentArc.dailyRent : 0) + foodCost
+                             + Progress.TotalSalary() + Progress.BranchCost(Config);
             AddMoney(-Today.expenses, silent: true);
             Today.stars = EvaluateStars();
 
@@ -312,6 +314,10 @@ namespace Geprek.Core
 
         /// <summary>Dipanggil tombol "Lanjut" di laporan harian.</summary>
         public bool WentBankrupt { get; private set; }
+
+        float Leniency => Mathf.Max(0.7f, 1f - 0.1f * Progress.arcAttempts);
+        public int ArcRevenueTarget => CurrentArc == null ? 0 : Mathf.RoundToInt(CurrentArc.arcRevenueTarget * Leniency / 5000f) * 5000;
+        public float ArcSatisfactionTarget => CurrentArc == null ? 0f : Mathf.Max(0.3f, CurrentArc.minSatisfaction - 0.05f * Progress.arcAttempts);
 
         public void GoHomeForNight()
         {
@@ -347,8 +353,8 @@ namespace Geprek.Core
             if (arc == null) return;
             SetState(GameState.ArcReport);
             GameEvents.RaiseArcEnded(arc, Progress.arcStats,
-                Progress.arcStats.revenue >= arc.arcRevenueTarget &&
-                Progress.arcStats.AverageSatisfaction >= arc.minSatisfaction);
+                Progress.arcStats.revenue >= ArcRevenueTarget &&
+                Progress.arcStats.AverageSatisfaction >= ArcSatisfactionTarget);
         }
 
         /// <summary>Dipanggil tombol di laporan arc.</summary>
@@ -361,6 +367,7 @@ namespace Geprek.Core
                 Progress.arcNumber++;
                 Progress.dayInArc = 1;
                 Progress.arcStats.Reset(Progress.arcNumber);
+                Progress.arcAttempts = 0;
                 Progress.MarkArcStart();
                 SaveNow();
 
@@ -380,8 +387,11 @@ namespace Geprek.Core
             // belum lulus: ulangi arc dengan hari yang direset, uang tetap
             Progress.dayInArc = 1;
             Progress.arcStats.Reset(Progress.arcNumber);
+            Progress.arcAttempts++;
             Progress.MarkArcStart();
-            GameEvents.RaiseToast("Target belum tercapai. Coba lagi arc ini.");
+            GameEvents.RaiseToast(Progress.arcAttempts * 0.1f <= 0.3f
+                ? $"Target belum tercapai. Dosen memberi keringanan: target arc jadi {Utils.MathUtil.ToRupiah(ArcRevenueTarget)}."
+                : "Target belum tercapai. Coba lagi arc ini.");
 
             SaveNow();
             SetState(GameState.DayBriefing);

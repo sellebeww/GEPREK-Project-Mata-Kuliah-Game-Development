@@ -10,6 +10,7 @@ milik ibunya, pindah ke ruko, lalu membuka restoran dengan cabang.
 - **Panduan art:** [ART_GUIDE.md](ART_GUIDE.md)
 - **Riwayat perubahan:** [CHANGELOG.md](CHANGELOG.md)
 - **Asal aset:** [CREDITS.md](CREDITS.md)
+- **Keseimbangan ekonomi 15 hari:** [BALANCE.md](BALANCE.md)
 
 ---
 
@@ -236,6 +237,9 @@ unity command eval_file --file Tools/verify_logic.cs
 ```
 
 ## Menyetel keseimbangan
+
+Simulasi 15 hari untuk empat tipe pemain: `python3 Tools/balance_sim.py`. Hasil dan
+alasan tiap angka ada di [BALANCE.md](BALANCE.md).
 
 - `Assets/_Project/Data/Config/GameConfig.asset` — panjang hari, kesabaran dasar, ambang
   penilaian, jendela goreng PAS, modal awal, kurva XP, medsos (promosi, diskon, vlogger),

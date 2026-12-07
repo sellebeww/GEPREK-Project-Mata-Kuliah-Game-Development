@@ -15,15 +15,15 @@ MonoBehaviour:
   dayInArc: 1
   title: Pindah ke Ruko
   briefing: Tempat baru, pelanggan baru. Menu premium mulai laku.
-  targetRevenue: 180000
-  totalCustomers: 18
+  targetRevenue: 240000
+  totalCustomers: 17
   spawnIntervalStart: 7
   spawnIntervalEnd: 5
   patienceMultiplier: 1.1
   maxRecipeComplexity: 0
   objectives:
   - kind: 0
-    amount: 15
+    amount: 14
     recipe: {fileID: 0}
   hasLunchRush: 1
   rushStart: 0.42

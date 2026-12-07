@@ -15,8 +15,8 @@ MonoBehaviour:
   dayInArc: 4
   title: Cabang Kedua
   briefing: Kamu mulai memantau dua dapur sekaligus.
-  targetRevenue: 520000
-  totalCustomers: 39
+  targetRevenue: 1000000
+  totalCustomers: 34
   spawnIntervalStart: 4
   spawnIntervalEnd: 2.7
   patienceMultiplier: 0.9

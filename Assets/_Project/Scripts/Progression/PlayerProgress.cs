@@ -28,6 +28,7 @@ namespace Geprek.Progression
         public bool dayCompleted;
         public bool storyCompleted;
         public string arcStartSnapshot;
+        public int arcAttempts;
 
         public List<string> unlockedRecipes = new();
         public List<UpgradeEntry> upgrades = new();

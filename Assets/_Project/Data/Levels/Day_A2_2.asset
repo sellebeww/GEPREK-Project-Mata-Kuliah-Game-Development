@@ -15,8 +15,8 @@ MonoBehaviour:
   dayInArc: 2
   title: Karyawan Pertama
   briefing: Rekrut karyawan di toko supaya pengantaran tidak menumpuk.
-  targetRevenue: 210000
-  totalCustomers: 20
+  targetRevenue: 420000
+  totalCustomers: 19
   spawnIntervalStart: 6.5
   spawnIntervalEnd: 4.5
   patienceMultiplier: 1.05

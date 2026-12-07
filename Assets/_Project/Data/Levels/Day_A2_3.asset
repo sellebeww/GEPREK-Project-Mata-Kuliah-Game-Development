@@ -15,8 +15,8 @@ MonoBehaviour:
   dayInArc: 3
   title: Jam Sibuk Ganda
   briefing: Dua gelombang pelanggan dalam sehari.
-  targetRevenue: 245000
-  totalCustomers: 23
+  targetRevenue: 600000
+  totalCustomers: 22
   spawnIntervalStart: 6
   spawnIntervalEnd: 4
   patienceMultiplier: 1

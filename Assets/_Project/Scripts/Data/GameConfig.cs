@@ -44,6 +44,8 @@ namespace Geprek.Data
         public int startingMoney = 50000;
         [Tooltip("Biaya bahan harian yang dipotong otomatis saat tutup.")]
         public int dailyIngredientCost = 8000;
+        [Tooltip("Bagian omzet pelanggan yang habis untuk bahan, 0.3 berarti 30%.")]
+        [Range(0f, 0.8f)] public float ingredientCostPerServing = 0.3f;
 
         [Header("Progresi")]
         [Tooltip("XP yang dibutuhkan untuk naik ke level 2. Level berikutnya dikali growth.")]

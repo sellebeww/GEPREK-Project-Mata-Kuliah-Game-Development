@@ -15,8 +15,8 @@ MonoBehaviour:
   dayInArc: 3
   title: Akhir Pekan
   briefing: Hari terpadat dalam seminggu.
-  targetRevenue: 460000
-  totalCustomers: 36
+  targetRevenue: 920000
+  totalCustomers: 32
   spawnIntervalStart: 4.2
   spawnIntervalEnd: 2.9
   patienceMultiplier: 0.95

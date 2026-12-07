@@ -26,6 +26,9 @@ namespace Geprek.Data
         [Tooltip("Rata-rata kepuasan pelanggan minimal (0..1).")]
         public float minSatisfaction = 0.5f;
 
+        [Tooltip("Sewa tempat per hari, dipotong saat tutup.")]
+        public int dailyRent;
+
         public int DayCount => days.Count;
         public DayPlanDef GetDay(int index) =>
             days.Count == 0 ? null : days[Mathf.Clamp(index, 0, days.Count - 1)];

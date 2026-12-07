@@ -15,7 +15,7 @@ MonoBehaviour:
   dayInArc: 5
   title: Evaluasi Ruko
   briefing: Hari terakhir arc 2. Jaga kepuasan pelanggan.
-  targetRevenue: 320000
+  targetRevenue: 800000
   totalCustomers: 28
   spawnIntervalStart: 5
   spawnIntervalEnd: 3.5
@@ -23,7 +23,7 @@ MonoBehaviour:
   maxRecipeComplexity: 0
   objectives:
   - kind: 0
-    amount: 24
+    amount: 22
     recipe: {fileID: 0}
   - kind: 1
     amount: 72

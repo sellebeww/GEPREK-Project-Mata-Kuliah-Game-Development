@@ -15,7 +15,7 @@ MonoBehaviour:
   dayInArc: 4
   title: Ramai Betul
   briefing: Warung makin padat. Pertimbangkan tambah meja atau penggorengan.
-  targetRevenue: 140000
+  targetRevenue: 205000
   totalCustomers: 14
   spawnIntervalStart: 8
   spawnIntervalEnd: 5

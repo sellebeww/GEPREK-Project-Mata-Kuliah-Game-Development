@@ -15,8 +15,8 @@ MonoBehaviour:
   dayInArc: 2
   title: Ulasan Viral
   briefing: Postingan pelangganmu viral. Bersiaplah.
-  targetRevenue: 410000
-  totalCustomers: 33
+  targetRevenue: 860000
+  totalCustomers: 30
   spawnIntervalStart: 4.6
   spawnIntervalEnd: 3.1
   patienceMultiplier: 0.95

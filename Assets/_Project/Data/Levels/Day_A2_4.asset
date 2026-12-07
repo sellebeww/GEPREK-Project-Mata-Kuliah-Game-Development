@@ -15,7 +15,7 @@ MonoBehaviour:
   dayInArc: 4
   title: Pelanggan Rewel
   briefing: Pengusaha dan dosen mulai mampir. Mereka bayar mahal tapi tidak sabar.
-  targetRevenue: 280000
+  targetRevenue: 720000
   totalCustomers: 25
   spawnIntervalStart: 5.5
   spawnIntervalEnd: 3.8

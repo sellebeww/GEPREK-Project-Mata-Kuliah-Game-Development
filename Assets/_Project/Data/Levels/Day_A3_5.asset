@@ -15,15 +15,15 @@ MonoBehaviour:
   dayInArc: 5
   title: Presentasi Akhir
   briefing: Hari terakhir. Tunjukkan bisnismu benar-benar berjalan.
-  targetRevenue: 600000
-  totalCustomers: 42
+  targetRevenue: 1100000
+  totalCustomers: 36
   spawnIntervalStart: 3.8
   spawnIntervalEnd: 2.5
   patienceMultiplier: 0.9
   maxRecipeComplexity: 0
   objectives:
   - kind: 0
-    amount: 36
+    amount: 30
     recipe: {fileID: 0}
   - kind: 1
     amount: 78

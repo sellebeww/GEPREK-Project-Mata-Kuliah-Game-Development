@@ -15,7 +15,7 @@ MonoBehaviour:
   dayInArc: 5
   title: Ujian Pertama
   briefing: Hari terakhir sebelum lapor ke dosen. Kejar target arc.
-  targetRevenue: 170000
+  targetRevenue: 225000
   totalCustomers: 17
   spawnIntervalStart: 7
   spawnIntervalEnd: 4.5
