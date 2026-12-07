@@ -22,3 +22,4 @@ MonoBehaviour:
   valuePerLevel: 1
   maxLevel: 1
   unlockArc: 1
+  decor: 0

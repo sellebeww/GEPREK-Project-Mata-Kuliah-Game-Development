@@ -21,8 +21,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0e2b353a3e97143b39d2b313d29b9cf7, type: 2}
   - {fileID: 11400000, guid: 1139939b003714d96a6452a3463a9882, type: 2}
   - {fileID: 11400000, guid: 3b156be5ae3494b2a9c15fb7191bad37, type: 2}
-  - {fileID: 11400000, guid: 5f3c1f418687748c5af4c87d46caf567, type: 2}
-  - {fileID: 11400000, guid: 9cb1fe658865f462c806c3cd5040c4da, type: 2}
-  arcRevenueTarget: 4200000
+  arcRevenueTarget: 2750000
   minSatisfaction: 0.55
   dailyRent: 80000

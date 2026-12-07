@@ -30,6 +30,7 @@ namespace Geprek.Player
 
         void Awake()
         {
+            if (!TryGetComponent<World.FloorReflection>(out _)) gameObject.AddComponent<World.FloorReflection>();
             if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
             _restPosition = transform.localPosition;
             _restScale = transform.localScale;

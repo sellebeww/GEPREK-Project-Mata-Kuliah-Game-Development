@@ -13,20 +13,21 @@ MonoBehaviour:
   m_Name: Day_A3_2
   m_EditorClassIdentifier: Assembly-CSharp::Geprek.Data.DayPlanDef
   dayInArc: 2
-  title: Ulasan Viral
-  briefing: Postingan pelangganmu viral. Bersiaplah.
-  targetRevenue: 860000
-  totalCustomers: 30
-  spawnIntervalStart: 4.6
-  spawnIntervalEnd: 3.1
+  title: Akhir Pekan
+  briefing: Hari terpadat dalam seminggu.
+  dayLengthSeconds: 300
+  targetRevenue: 1000000
+  totalCustomers: 42
+  spawnIntervalStart: 6.4
+  spawnIntervalEnd: 4.4
   patienceMultiplier: 0.95
   maxRecipeComplexity: 0
   objectives:
-  - kind: 4
-    amount: 15
+  - kind: 1
+    amount: 75
     recipe: {fileID: 0}
   hasLunchRush: 1
-  rushStart: 0.39499998
-  rushEnd: 0.625
-  rushSpawnScale: 0.5775
-  rushPatienceScale: 0.9275
+  rushStart: 0.37
+  rushEnd: 0.65
+  rushSpawnScale: 0.53499997
+  rushPatienceScale: 0.905

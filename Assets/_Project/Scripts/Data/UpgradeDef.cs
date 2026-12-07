@@ -26,6 +26,8 @@ namespace Geprek.Data
 
         [Header("Syarat")]
         public int unlockArc = 1;
+        [Tooltip("Upgrade dekorasi: benda yang terlihat di tempat usaha.")]
+        public bool decor;
 
         public int CostAt(int currentLevel) =>
             Mathf.RoundToInt(baseCost * Mathf.Pow(costGrowth, Mathf.Max(0, currentLevel)));

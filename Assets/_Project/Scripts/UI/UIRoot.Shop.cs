@@ -13,7 +13,7 @@ namespace Geprek.UI
         RectTransform _shopList, _bookList;
         bool _resumeAfterBook;
         Text _shopMoney, _shopTabTitle;
-        enum ShopTab { Upgrade, Recipe, Staff }
+        enum ShopTab { Upgrade, Decor, Recipe, Staff }
         ShopTab _shopTab = ShopTab.Upgrade;
 
         /// <summary>Area gulir standar untuk daftar panjang.</summary>
@@ -76,17 +76,21 @@ namespace Geprek.UI
             _shopMoney = UIFactory.Label("Money", content, "", UIStyle.FontBody, UIStyle.Ink, TextAnchor.UpperRight, FontStyle.Bold);
             UIFactory.Anchor(_shopMoney.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(0f, -4f), new Vector2(300f, 26f));
 
-            _tabUpgrade = UIFactory.Button("TabUpgrade", content, "Upgrade", UIStyle.Chili, Color.white,
+            _tabUpgrade = UIFactory.Button("TabUpgrade", content, "Peralatan", UIStyle.Chili, Color.white,
                                            () => { _shopTab = ShopTab.Upgrade; RefreshShop(); });
-            UIFactory.Anchor(_tabUpgrade.image.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, -2f), new Vector2(150f, 40f));
+            UIFactory.Anchor(_tabUpgrade.image.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, -2f), new Vector2(128f, 40f));
+
+            _tabDecor = UIFactory.Button("TabDecor", content, "Dekorasi", UIStyle.Wood, UIStyle.Cream,
+                                         () => { _shopTab = ShopTab.Decor; RefreshShop(); });
+            UIFactory.Anchor(_tabDecor.image.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(136f, -2f), new Vector2(128f, 40f));
 
             _tabRecipe = UIFactory.Button("TabRecipe", content, "Resep", UIStyle.Wood, UIStyle.Cream,
                                           () => { _shopTab = ShopTab.Recipe; RefreshShop(); });
-            UIFactory.Anchor(_tabRecipe.image.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(158f, -2f), new Vector2(150f, 40f));
+            UIFactory.Anchor(_tabRecipe.image.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(272f, -2f), new Vector2(118f, 40f));
 
             _tabStaff = UIFactory.Button("TabStaff", content, "Karyawan", UIStyle.Wood, UIStyle.Cream,
                                          () => { _shopTab = ShopTab.Staff; RefreshShop(); });
-            UIFactory.Anchor(_tabStaff.image.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(316f, -2f), new Vector2(160f, 40f));
+            UIFactory.Anchor(_tabStaff.image.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(398f, -2f), new Vector2(128f, 40f));
 
             _shopList = ScrollArea(content, new Vector2(0f, -50f), new Vector2(800f, 368f));
 
@@ -94,7 +98,7 @@ namespace Geprek.UI
             UIFactory.Anchor(close.image.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 4f), new Vector2(240f, 48f));
         }
 
-        Button _tabUpgrade, _tabRecipe, _tabStaff;
+        Button _tabUpgrade, _tabDecor, _tabRecipe, _tabStaff;
 
         void OpenShop()
         {
@@ -112,10 +116,12 @@ namespace Geprek.UI
             {
                 ShopTab.Recipe => "Toko — Resep",
                 ShopTab.Staff => "Toko — Karyawan",
-                _ => "Toko — Upgrade"
+                ShopTab.Decor => "Toko — Dekorasi",
+                _ => "Toko — Peralatan"
             };
 
             if (_tabUpgrade != null) _tabUpgrade.image.color = _shopTab == ShopTab.Upgrade ? UIStyle.Chili : UIStyle.Wood;
+            if (_tabDecor != null) _tabDecor.image.color = _shopTab == ShopTab.Decor ? UIStyle.Chili : UIStyle.Wood;
             if (_tabRecipe != null) _tabRecipe.image.color = _shopTab == ShopTab.Recipe ? UIStyle.Chili : UIStyle.Wood;
             if (_tabStaff != null) _tabStaff.image.color = _shopTab == ShopTab.Staff ? UIStyle.Chili : UIStyle.Wood;
 
@@ -125,24 +131,28 @@ namespace Geprek.UI
             {
                 case ShopTab.Recipe: FillRecipeShop(game); break;
                 case ShopTab.Staff: FillStaffShop(game); break;
-                default: FillUpgradeShop(game); break;
+                case ShopTab.Decor: FillUpgradeShop(game, true); break;
+                default: FillUpgradeShop(game, false); break;
             }
         }
 
-        void FillUpgradeShop(GameManager game)
+        void FillUpgradeShop(GameManager game, bool decorTab)
         {
             bool any = false;
             foreach (var up in game.Database.upgrades)
             {
-                if (up == null || up.unlockArc > game.Progress.arcNumber) continue;
+                if (up == null || up.unlockArc > game.Progress.arcNumber || up.decor != decorTab) continue;
                 any = true;
 
                 int level = game.Progress.UpgradeLevel(up.id);
                 bool maxed = level >= up.maxLevel;
                 int cost = up.CostAt(level);
 
-                string body = $"{up.description}\nTingkat {level}/{up.maxLevel}";
-                Card(_shopList, up.icon != null ? up.icon : icons.upgrade, up.displayName, body, out var slot);
+                string pips = $"<color=#D99A2B>{new string('●', level)}</color><color=#C9BBA4>{new string('○', up.maxLevel - level)}</color>";
+                string tag = up.decor ? "   <color=#3E8E41>Terlihat di tempat usaha</color>" : "";
+                string body = $"{up.description}\n{pips}   Tingkat {level}/{up.maxLevel}{tag}";
+                var card = Card(_shopList, up.icon != null ? up.icon : icons.upgrade, up.displayName, body, out var slot, 96f);
+                if (maxed) card.GetComponent<Image>().color = new Color(0.93f, 0.97f, 0.88f);
 
                 if (maxed)
                 {
@@ -184,6 +194,7 @@ namespace Geprek.UI
             player?.ApplyUpgrades();
             game.ActiveBusiness?.Spawner?.RefreshSeatUnlocks();
             game.ActiveBusiness?.RefreshFryers(game.ExtraFryers);
+            game.ActiveBusiness?.RefreshDecor(game.Progress);
             game.SaveNow();
             RefreshShop();
         }

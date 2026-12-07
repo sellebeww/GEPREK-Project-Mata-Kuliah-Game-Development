@@ -58,19 +58,50 @@ namespace Geprek.EditorTools
         {
             var decor = Go("Decor", root).transform;
 
-            Deco(decor, "FamilyPhoto", Env("family_photo"), new Vector3(-2.2f, 2.85f, 0f), 0.85f, DecorOrder);
-            Deco(decor, "Calendar", Env("calendar"), new Vector3(2.4f, 2.85f, 0f), 0.75f, DecorOrder);
-            Deco(decor, "Mirror", Env("mirror"), new Vector3(4.6f, 2.8f, 0f), 0.8f, DecorOrder);
-
-            Deco(decor, "Rug", Env("rug_teal"), new Vector3(0f, -1.2f, 0f), 1.2f, FloorOrder + 5);
-            Deco(decor, "Sofa", House("sofa_brown"), new Vector3(0f, -0.35f, 0f), 1f);
-            Deco(decor, "CoffeeTable", Env("coffee_table"), new Vector3(0f, -1.85f, 0f), 0.9f);
-            Deco(decor, "Tv", Env("tv"), new Vector3(-2.9f, -2.6f, 0f), 0.95f);
-            Deco(decor, "Bookshelf", House("bookshelf"), new Vector3(3.4f, 2.35f, 0f), 0.95f);
-            Deco(decor, "Plant", House("plant_big"), new Vector3(-5.5f, -2.3f, 0f), 1f);
-            Deco(decor, "Slippers", Env("slippers"), new Vector3(5.2f, -2.6f, 0f), 0.6f);
-            Deco(decor, "Lamp", House("floor_lamp"), new Vector3(5.5f, 0.9f, 0f), 0.95f);
             Deco(decor, "Door", House("door_wood"), new Vector3(-6.0f, 2.5f, 0f), 1f, DecorOrder);
+            foreach (float x in new[] { -2.6f, 1.6f })
+            {
+                Deco(decor, "Jendela", Env("window_slide"), new Vector3(x, 2.75f, 0f), 0.85f, DecorOrder);
+                Deco(decor, "TiraiKiri", Env("curtain"), new Vector3(x - 0.62f, 2.7f, 0f), 0.6f, DecorOrder + 1);
+                Deco(decor, "TiraiKanan", Env("curtain"), new Vector3(x + 0.62f, 2.7f, 0f), 0.6f, DecorOrder + 1);
+            }
+            Deco(decor, "FamilyPhoto", Env("family_photo"), new Vector3(-0.5f, 3.0f, 0f), 0.7f, DecorOrder);
+            Deco(decor, "JamDinding", House("wall_clock"), new Vector3(-4.4f, 3.05f, 0f), 0.5f, DecorOrder);
+            Deco(decor, "Calendar", Env("calendar"), new Vector3(4.9f, 2.95f, 0f), 0.65f, DecorOrder);
+            Deco(decor, "TanamanGantung", Env("hanging_plant"), new Vector3(0.6f, 3.1f, 0f), 0.6f, DecorOrder + 2);
+
+            Deco(decor, "KarpetKamar", Env("rug_teal"), new Vector3(-4.4f, 0.9f, 0f), 1.1f, FloorOrder + 5);
+            Deco(decor, "Nakas", House("nightstand"), new Vector3(-3.15f, 1.95f, 0f), 0.75f);
+            var bedLamp = Deco(decor, "LampuMeja", Env("lamp_table"), new Vector3(-3.15f, 2.4f, 0f), 0.6f);
+            SetField(bedLamp.GetComponent<SortingByY>(), "pivotOffset", -0.45f);
+            SetField(bedLamp.GetComponent<SortingByY>(), "orderBias", 5);
+            Deco(decor, "Slippers", Env("slippers"), new Vector3(-4.0f, 0.7f, 0f), 0.55f);
+
+            Deco(decor, "MejaMakan", House("table_round"), new Vector3(-0.4f, 1.15f, 0f), 0.85f);
+            Deco(decor, "KursiMakanKiri", House("chair_wood_a"), new Vector3(-1.2f, 1.25f, 0f), 0.7f);
+            Deco(decor, "KursiMakanKanan", House("chair_wood_a"), new Vector3(0.4f, 1.25f, 0f), 0.7f);
+
+            Deco(decor, "KarpetTengah", Env("rug_red"), new Vector3(0f, -1.25f, 0f), 1.7f, FloorOrder + 5);
+            Deco(decor, "Sofa", House("sofa_brown"), new Vector3(0f, -0.45f, 0f), 1f);
+            Deco(decor, "CoffeeTable", Env("coffee_table"), new Vector3(0f, -1.6f, 0f), 0.9f);
+            Deco(decor, "Tv", Env("tv"), new Vector3(0f, -2.75f, 0f), 0.95f);
+            Deco(decor, "Plant", House("plant_big"), new Vector3(-5.5f, -2.3f, 0f), 1f);
+            Deco(decor, "PlantKecil", House("plant_small"), new Vector3(-1.6f, -2.6f, 0f), 0.75f);
+
+            Deco(decor, "KarpetKerja", Env("rug_teal"), new Vector3(3.6f, 0.15f, 0f), 1.2f, FloorOrder + 5);
+            Deco(decor, "Bookshelf", House("bookshelf"), new Vector3(3.4f, 2.35f, 0f), 0.95f);
+            Deco(decor, "Lamp", House("floor_lamp"), new Vector3(5.6f, 0.9f, 0f), 0.95f);
+            Deco(decor, "KursiBaca", Env("armchair"), new Vector3(3.2f, -1.7f, 0f), 0.75f);
+            Deco(decor, "PlantKanan", House("plant_small"), new Vector3(5.6f, -2.4f, 0f), 0.8f);
+
+            foreach (var (pos, size, alpha) in new[] { (new Vector3(-3.15f, 2.2f, 0f), 2.2f, 0.28f),
+                                                        (new Vector3(5.6f, 1.2f, 0f), 2.6f, 0.26f),
+                                                        (new Vector3(0f, -0.9f, 0f), 4.2f, 0.14f) })
+            {
+                var glow = Sr("CahayaLampu", decor, Ui("glow"), pos, FloorOrder + 8);
+                glow.color = new Color(1f, 0.78f, 0.42f, alpha);
+                glow.transform.localScale = new Vector3(size, size * 0.72f, 1f);
+            }
         }
 
         static void BuildHomeStations(Transform root, NightManager night)

@@ -12,10 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a6cea3ad814b4454b89c1c6ecf1a218, type: 3}
   m_Name: GameConfig
   m_EditorClassIdentifier: Assembly-CSharp::Geprek.Data.GameConfig
-  dayLengthSeconds: 200
+  dayLengthSeconds: 150
+  dayLengthStep: 30
+  dayLengthMax: 300
   openHour: 9
   closeHour: 17
-  closingGraceSeconds: 40
+  closingGraceSeconds: 30
   baseMoveSpeed: 4.4
   interactRadius: 1.25
   basePatience: 36

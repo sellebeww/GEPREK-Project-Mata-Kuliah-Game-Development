@@ -13,20 +13,24 @@ MonoBehaviour:
   m_Name: Day_A1_3
   m_EditorClassIdentifier: Assembly-CSharp::Geprek.Data.DayPlanDef
   dayInArc: 3
-  title: Jam Makan Siang
-  briefing: Antrean mulai muncul di jam sibuk. Atur urutan kerjamu.
-  targetRevenue: 175000
-  totalCustomers: 12
-  spawnIntervalStart: 9
-  spawnIntervalEnd: 6
-  patienceMultiplier: 1.1
-  maxRecipeComplexity: 3
+  title: Ujian Pertama
+  briefing: Hari terakhir sebelum lapor ke dosen. Kejar target arc.
+  dayLengthSeconds: 210
+  targetRevenue: 200000
+  totalCustomers: 15
+  spawnIntervalStart: 7.2799997
+  spawnIntervalEnd: 4.76
+  patienceMultiplier: 1
+  maxRecipeComplexity: 4
   objectives:
-  - kind: 4
-    amount: 4
+  - kind: 0
+    amount: 10
     recipe: {fileID: 0}
+  - kind: 2
+    amount: 4
+    recipe: {fileID: 11400000, guid: 39c100d6d526448bfb8c161c405b7b20, type: 2}
   hasLunchRush: 1
-  rushStart: 0.37
-  rushEnd: 0.65
-  rushSpawnScale: 0.53499997
-  rushPatienceScale: 0.905
+  rushStart: 0.32
+  rushEnd: 0.7
+  rushSpawnScale: 0.45
+  rushPatienceScale: 0.86

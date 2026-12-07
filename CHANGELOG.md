@@ -1,5 +1,24 @@
 # Changelog
 
+## Tiga hari per arc, dekorasi, rumah, pantulan (7 Desember 2026)
+
+- Tiap arc kini 3 hari (total 9). Hari yang dipertahankan: Hari Pertama, Jam Makan Siang,
+  Ujian Pertama; Pindah ke Ruko, Jam Sibuk Ganda, Evaluasi Ruko; Buka Restoran, Akhir Pekan,
+  Presentasi Akhir. Aset hari ke-4 dan ke-5 dihapus.
+- Durasi hari bertahap: 2:30, naik 30 detik tiap hari, maks 5:00 (`GameConfig.dayLengthStep`,
+  `dayLengthMax`, `DayPlanDef.dayLengthSeconds`). Pelanggan dan interval kedatangan diskalakan
+  dengan durasi. Target disetel ulang lewat simulasi (lihat `BALANCE.md`).
+- Empat upgrade dekorasi yang terlihat di tempat usaha: Tanaman Hias, Lampu Hias (dengan
+  cahaya hangat), Hiasan Dinding, Karpet & Kursi Tunggu (`DecorUpgrade`,
+  `GeprekBuilder.Decor.cs`).
+- Toko: tab Peralatan, Dekorasi, Resep, Karyawan; kartu upgrade dengan indikator tingkat,
+  label "Terlihat di tempat usaha", dan warna hijau saat maksimal.
+- Rumah ditata ulang: dua jendela bertirai, pojok kamar dengan nakas dan lampu meja, meja
+  makan keluarga, ruang tengah dengan karpet besar dan TV, sudut kerja dengan kursi baca,
+  cahaya lampu hangat.
+- Pantulan lantai mengilap: karakter (`FloorReflection`) dan meja memantul di Restoran
+  (kuat), Ruko (tipis), dan rumah (sangat tipis).
+
 ## Polish UI dan visual lanjutan (7 Desember 2026)
 
 - Semua tombol punya kedalaman (bayangan bawah), teks berbayang, membesar saat

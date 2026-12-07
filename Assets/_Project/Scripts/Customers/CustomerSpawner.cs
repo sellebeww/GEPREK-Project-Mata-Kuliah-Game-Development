@@ -80,7 +80,7 @@ namespace Geprek.Customers
             _spawnedCount = 0;
             _specialPending = _game.TodayVlogger ? FindSpecialType() : null;
             _specialAt = _specialPending != null ? Mathf.Max(2, Mathf.RoundToInt(_plannedCount * 0.35f)) : -1;
-            _arrivals = BuildSchedule(_plannedCount, _game.Config.dayLengthSeconds, plan.hasLunchRush,
+            _arrivals = BuildSchedule(_plannedCount, _game.DayLength, plan.hasLunchRush,
                                       plan.rushStart, plan.rushEnd, plan.rushSpawnScale, new System.Random());
             _nextArrival = 0;
             _running = true;

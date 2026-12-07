@@ -105,7 +105,7 @@ namespace Geprek.Core
         {
             if (State != GameState.DayOperating) return;
 
-            float len = Mathf.Max(1f, Config.dayLengthSeconds);
+            float len = Mathf.Max(1f, DayLength);
             DayProgress = Mathf.Clamp01(DayProgress + Time.deltaTime / len);
             GameEvents.RaiseDayProgress(DayProgress);
             UpdateLunchRush();
@@ -249,6 +249,7 @@ namespace Geprek.Core
             Today.Reset(Progress.totalDayCount, Progress.arcNumber, plan.targetRevenue);
 
             ActiveBusiness?.RefreshFryers(ExtraFryers);
+            ActiveBusiness?.RefreshDecor(Progress);
             SetState(GameState.DayOperating);
 
             GameEvents.RaiseDayStarted(plan, Progress.totalDayCount);
@@ -314,6 +315,9 @@ namespace Geprek.Core
 
         /// <summary>Dipanggil tombol "Lanjut" di laporan harian.</summary>
         public bool WentBankrupt { get; private set; }
+
+        public float DayLength => CurrentDay != null && CurrentDay.dayLengthSeconds > 0f
+            ? CurrentDay.dayLengthSeconds : Config.dayLengthSeconds;
 
         float Leniency => Mathf.Max(0.7f, 1f - 0.1f * Progress.arcAttempts);
         public int ArcRevenueTarget => CurrentArc == null ? 0 : Mathf.RoundToInt(CurrentArc.arcRevenueTarget * Leniency / 5000f) * 5000;

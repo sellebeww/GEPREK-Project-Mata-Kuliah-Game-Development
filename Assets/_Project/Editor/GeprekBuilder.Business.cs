@@ -24,6 +24,7 @@ namespace Geprek.EditorTools
 
         public string tiles = "warung";
         public Color lightTint = new(1f, 0.82f, 0.5f, 0.16f);
+        public float reflection;
 
         public int baseFryers = 1;
         public int upgradeFryers = 1;
@@ -105,6 +106,8 @@ namespace Geprek.EditorTools
             var biz = root.gameObject.AddComponent<BusinessLocation>();
             SetField(biz, "id", (int)spec.id);
             SetField(biz, "displayName", spec.displayName);
+            SetField(biz, "reflection", spec.reflection);
+            BuildDecorUpgrades(root, spec, L);
             SetField(biz, "spawner", spawner);
             SetField(biz, "plateStation", plate);
             SetField(biz, "staffDirector", director);

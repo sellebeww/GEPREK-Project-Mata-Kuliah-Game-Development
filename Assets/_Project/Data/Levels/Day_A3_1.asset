@@ -15,15 +15,16 @@ MonoBehaviour:
   dayInArc: 1
   title: Buka Restoran
   briefing: Skala baru, ritme baru.
-  targetRevenue: 800000
-  totalCustomers: 28
-  spawnIntervalStart: 5
-  spawnIntervalEnd: 3.4
+  dayLengthSeconds: 300
+  targetRevenue: 950000
+  totalCustomers: 38
+  spawnIntervalStart: 7.6
+  spawnIntervalEnd: 5
   patienceMultiplier: 1
   maxRecipeComplexity: 0
   objectives:
   - kind: 0
-    amount: 24
+    amount: 18
     recipe: {fileID: 0}
   hasLunchRush: 1
   rushStart: 0.42

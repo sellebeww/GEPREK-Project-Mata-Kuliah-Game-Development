@@ -7,9 +7,9 @@ profil (`pemula`, `rata-rata`, `mahir`, `kesulitan`).
 
 ## Prinsip
 
-1. Target harian naik setiap hari. Pemain rata-rata hampir selalu mencapainya,
+1. Tiga arc berisi tiga hari. Durasi hari dan target naik setiap hari. Pemain rata-rata hampir selalu mencapainya,
    pemula kadang meleset.
-2. Target arc sekitar 80% dari omzet pemula selama lima hari, jadi satu hari
+2. Target arc sekitar 80% dari omzet pemula selama tiga hari, jadi satu hari
    buruk tidak menggagalkan arc.
 3. Pindah lokasi terasa sebagai langkah besar: meja dan alat bertambah, tetapi
    sewa juga muncul.
@@ -22,22 +22,20 @@ profil (`pemula`, `rata-rata`, `mahir`, `kesulitan`).
 
 | Profil | Detik per porsi | Target harian tercapai | Laporan arc | Uang di akhir |
 |---|---:|---:|---|---:|
-| pemula | 20 | 14/15 | Arc 1: lulus, Arc 2: lulus, Arc 3: lulus | 1.874.500 |
-| rata-rata | 15 | 15/15 | Arc 1: lulus, Arc 2: lulus, Arc 3: lulus | 2.448.000 |
-| mahir | 11 | 15/15 | Arc 1: lulus, Arc 2: lulus, Arc 3: lulus | 5.205.000 |
-| kesulitan | 26 | 16/35 | Arc 1: lulus percobaan ke-2, Arc 2: lulus percobaan ke-2, Arc 3: lulus percobaan ke-3 | 4.246.500 |
+| pemula | 20 | 5/9 | Arc 1: lulus, Arc 2: lulus, Arc 3: lulus | 1.490.500 |
+| rata-rata | 15 | 9/9 | Arc 1: lulus, Arc 2: lulus, Arc 3: lulus | 3.074.000 |
+| mahir | 11 | 9/9 | Arc 1: lulus, Arc 2: lulus, Arc 3: lulus | 4.929.500 |
+| kesulitan | 26 | 13/21 | Arc 1: lulus percobaan ke-2, Arc 2: lulus percobaan ke-2, Arc 3: lulus percobaan ke-3 | 1.000.500 |
 
-Pemula lulus syarat kepuasan dengan tipis (Arc 1: 51% dari minimal 45%).
-Profil kesulitan (26 detik per porsi, 40% pesanan telat) awalnya tidak pernah
-lulus karena kepuasannya di bawah syarat; dengan keringanan dosen ia lulus di
-percobaan kedua atau ketiga. Tidak ada profil yang bangkrut dengan pola belanja
-wajar.
+Durasi hari naik 30 detik setiap hari (2:30, 3:00, 3:30, 4:00, 4:30, lalu 5:00 untuk sisa hari), dan jumlah
+pelanggan ikut naik sebanding. Pemula mencapai sebagian target harian tetapi tetap lulus ketiga laporan arc;
+profil kesulitan lulus lewat keringanan dosen. Tidak ada profil yang bangkrut.
 
 ## Model simulasi
 
 | Parameter | Nilai |
 |---|---|
-| Lama hari efektif | 200 detik + separuh waktu tutup 40 detik |
+| Lama hari efektif | 150 detik + 30 detik per hari (maks 300) + separuh waktu tutup 30 detik |
 | Kapasitas pemain | durasi hari / detik per porsi, dipercepat upgrade sepatu, kompor, ulekan, penggorengan kedua |
 | Jam sibuk | kapasitas x 0,9 |
 | Karyawan | juru masak +0,6 porsi per 12 detik, pramusaji +0,3, kasir +6% harga |
@@ -99,25 +97,29 @@ sungguhan.
 Semua angka ini ada di `GameConfig.asset` dan aset data, dan ditulis oleh
 `GeprekBuilder.Data.cs` saat `Build Everything`.
 
-## Contoh 15 hari pemain rata-rata
+## Contoh 9 hari pemain rata-rata
 
 | Arc | Hari | Target | Pelanggan | Dilayani | Omzet | Uang akhir | Bintang | Catatan malam |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| 1 | 1 | 90.000 | 8 | 8 | 132.000 | 104.500 | 2 | modal Ayah, resep telur, sepatu 1 |
-| 1 | 2 | 140.000 | 10 | 10 | 210.000 | 158.500 | 2 | resep lalapan, sepatu 2 |
-| 1 | 3 | 175.000 | 14 | 14 | 315.000 | 301.000 | 2 | resep sambal_ijo (Ibu), sepatu 3 |
-| 1 | 4 | 205.000 | 18 | 14 | 343.000 | 498.000 | 1 | kompor 1 |
-| 1 | 5 | 225.000 | 22 | 15 | 375.000 | 692.500 | 1 | kompor 2 |
-| 1 | lapor | 850.000 |  |  | 1.375.000 | 692.500 |  | LULUS (kepuasan 58%) |
-| 2 | 1 | 240.000 | 21 | 15 | 390.000 | 577.500 | 1 | modal Ayah, resep tahu_tempe, resep keju, rekrut cook, kompor 3 |
-| 2 | 2 | 420.000 | 23 | 23 | 667.000 | 791.500 | 2 | resep komplit (Ibu), rekrut server, kursi 1 |
-| 2 | 3 | 600.000 | 30 | 30 | 945.000 | 1.060.000 | 2 | rekrut cashier, kursi 2 |
-| 2 | 4 | 720.000 | 38 | 31 | 1.054.000 | 1.680.000 | 1 | ulekan 1 |
-| 2 | 5 | 800.000 | 43 | 31 | 1.069.500 | 2.290.500 | 1 | ulekan 2 |
-| 2 | lapor | 2.600.000 |  |  | 4.125.500 | 2.290.500 |  | LULUS (kepuasan 62%) |
-| 3 | 1 | 800.000 | 42 | 31 | 1.085.000 | 2.857.000 | 1 | modal Ayah, ulekan 3 |
-| 3 | 2 | 860.000 | 44 | 31 | 1.085.000 | 3.153.500 | 1 | buka cabang, branding 1 |
-| 3 | 3 | 920.000 | 45 | 31 | 1.198.500 | 3.276.000 | 1 | buka cabang, branding 2 |
-| 3 | 4 | 1.000.000 | 45 | 31 | 1.319.500 | 3.038.000 | 1 | buka cabang, branding 3 |
-| 3 | 5 | 1.100.000 | 45 | 31 | 1.420.000 | 2.448.000 | 1 | buka cabang, kipas 1 |
-| 3 | lapor | 4.200.000 |  |  | 6.108.000 | 2.448.000 |  | LULUS (kepuasan 65%) |
+| 1 | 1 | 60.000 | 5 | 5 | 82.500 | 99.500 | 2 | modal Ayah, sepatu 1 |
+| 1 | 2 | 150.000 | 12 | 12 | 222.000 | 132.000 | 2 | resep telur, resep lalapan, sepatu 2 |
+| 1 | 3 | 200.000 | 18 | 14 | 315.000 | 274.500 | 1 | resep sambal_ijo (Ibu), sepatu 3 |
+| 1 | lapor | 330.000 |  |  | 619.500 | 274.500 |  | LULUS (kepuasan 57%) |
+| 2 | 1 | 260.000 | 25 | 17 | 425.000 | 359.000 | 1 | modal Ayah, resep tahu_tempe, rekrut cook, kompor 1 |
+| 2 | 2 | 560.000 | 33 | 32 | 848.000 | 584.500 | 2 | resep keju, resep komplit (Ibu), rekrut server, kompor 2 |
+| 2 | 3 | 820.000 | 55 | 43 | 1.354.500 | 1.144.500 | 1 | rekrut cashier, kompor 3 |
+| 2 | lapor | 1.350.000 |  |  | 2.627.500 | 1.144.500 |  | LULUS (kepuasan 61%) |
+| 3 | 1 | 950.000 | 51 | 44 | 1.496.000 | 2.028.500 | 1 | modal Ayah, kursi 1 |
+| 3 | 2 | 1.000.000 | 62 | 44 | 1.518.000 | 2.593.000 | 1 | buka cabang, kursi 2 |
+| 3 | 3 | 1.050.000 | 64 | 44 | 1.575.000 | 3.074.000 | 1 | buka cabang, ulekan 1 |
+| 3 | lapor | 2.750.000 |  |  | 4.589.000 | 3.074.000 |  | LULUS (kepuasan 64%) |
+
+## Perubahan 9 hari (Desember 2026)
+
+| Item | Sesudah |
+|---|---|
+| Hari per arc | 3 (total 9) |
+| Durasi hari | 150 s, naik 30 s per hari, maks 300 s |
+| Target harian | Arc 1: 60 / 150 / 200 ribu; Arc 2: 260 / 560 / 820 ribu; Arc 3: 950 ribu / 1 juta / 1,05 juta |
+| Target arc | 330 ribu / 1,35 juta / 2,75 juta |
+| Upgrade dekorasi | Tanaman Hias (+4% sabar, 3 tingkat), Lampu Hias (+3% harga, 2), Hiasan Dinding (+3% harga, 2), Karpet & Kursi Tunggu (+4% sabar, 2) |

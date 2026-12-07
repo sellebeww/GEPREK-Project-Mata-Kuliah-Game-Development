@@ -36,6 +36,15 @@ namespace Geprek.World
             foreach (var worker in GetComponentsInChildren<Progression.StaffWorker>(true)) worker.ResetForDay();
         }
 
+        [SerializeField] float reflection;
+        public float Reflection => reflection;
+
+        public void RefreshDecor(Progression.PlayerProgress progress)
+        {
+            foreach (var d in GetComponentsInChildren<DecorUpgrade>(true))
+                d.gameObject.SetActive(progress != null && progress.UpgradeLevel(d.upgradeId) >= d.minLevel);
+        }
+
         /// <summary>Nyalakan penggorengan tambahan sebanyak yang sudah dibeli.</summary>
         public void RefreshFryers(int extraUnlocked)
         {

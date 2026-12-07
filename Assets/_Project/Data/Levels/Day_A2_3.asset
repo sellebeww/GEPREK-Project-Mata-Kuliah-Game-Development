@@ -13,20 +13,24 @@ MonoBehaviour:
   m_Name: Day_A2_3
   m_EditorClassIdentifier: Assembly-CSharp::Geprek.Data.DayPlanDef
   dayInArc: 3
-  title: Jam Sibuk Ganda
-  briefing: Dua gelombang pelanggan dalam sehari.
-  targetRevenue: 600000
-  totalCustomers: 22
-  spawnIntervalStart: 6
-  spawnIntervalEnd: 4
-  patienceMultiplier: 1
+  title: Evaluasi Ruko
+  briefing: Hari terakhir arc 2. Jaga kepuasan pelanggan.
+  dayLengthSeconds: 300
+  targetRevenue: 820000
+  totalCustomers: 42
+  spawnIntervalStart: 7.6
+  spawnIntervalEnd: 5.2
+  patienceMultiplier: 0.95
   maxRecipeComplexity: 0
   objectives:
+  - kind: 0
+    amount: 16
+    recipe: {fileID: 0}
   - kind: 1
-    amount: 70
+    amount: 72
     recipe: {fileID: 0}
   hasLunchRush: 1
-  rushStart: 0.37
-  rushEnd: 0.65
-  rushSpawnScale: 0.53499997
-  rushPatienceScale: 0.905
+  rushStart: 0.32
+  rushEnd: 0.7
+  rushSpawnScale: 0.45
+  rushPatienceScale: 0.86

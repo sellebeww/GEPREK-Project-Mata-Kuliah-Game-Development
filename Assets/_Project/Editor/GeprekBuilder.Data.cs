@@ -55,9 +55,11 @@ namespace Geprek.EditorTools
         static GameConfig BuildConfig()
         {
             var c = Asset<GameConfig>(DataDir + "/Config", "GameConfig");
-            c.dayLengthSeconds = 200f;
+            c.dayLengthSeconds = 150f;
+            c.dayLengthStep = 30f;
+            c.dayLengthMax = 300f;
             c.openHour = 9; c.closeHour = 17;
-            c.closingGraceSeconds = 40f;
+            c.closingGraceSeconds = 30f;
             c.baseMoveSpeed = 4.4f;
             c.interactRadius = 1.25f;
             c.basePatience = 36f;
@@ -182,12 +184,12 @@ namespace Geprek.EditorTools
         // ---------------------------------------------------------------- upgrade
 
         static UpgradeDef Upgrade(string id, string label, string desc, Sprite icon, UpgradeKind kind,
-                                  int baseCost, float growth, float value, int maxLevel, int arc)
+                                  int baseCost, float growth, float value, int maxLevel, int arc, bool decor = false)
         {
             var u = Asset<UpgradeDef>(DataDir + "/Upgrades", "Upgrade_" + id);
             u.id = id; u.displayName = label; u.description = desc; u.icon = icon;
             u.kind = kind; u.baseCost = baseCost; u.costGrowth = growth;
-            u.valuePerLevel = value; u.maxLevel = maxLevel; u.unlockArc = arc;
+            u.valuePerLevel = value; u.maxLevel = maxLevel; u.unlockArc = arc; u.decor = decor;
             EditorUtility.SetDirty(u);
             return u;
         }
@@ -214,6 +216,18 @@ namespace Geprek.EditorTools
 
             Upgrade("branding", "Branding Warung", "Spanduk dan kemasan rapi menaikkan harga jual. +8% per tingkat.",
                     Env("sign_chicken"), UpgradeKind.PriceBonus, 70000, 1.8f, 0.08f, 3, 1),
+
+            Upgrade("tanaman", "Tanaman Hias", "Pot tanaman, tanaman gantung, lalu bak tanaman. Suasana sejuk, +4% kesabaran per tingkat.",
+                    House("plant_small"), UpgradeKind.PatienceBonus, 20000, 1.7f, 0.04f, 3, 1, true),
+
+            Upgrade("lampu", "Lampu Hias", "Lampu berdiri lalu lampu meja yang hangat. Tempat terasa mewah, +3% harga per tingkat.",
+                    House("floor_lamp"), UpgradeKind.PriceBonus, 30000, 1.9f, 0.03f, 2, 1, true),
+
+            Upgrade("hiasan", "Hiasan Dinding", "Foto, cermin, dan papan kapur di dinding. +3% harga per tingkat.",
+                    Env("family_photo"), UpgradeKind.PriceBonus, 25000, 1.9f, 0.03f, 2, 1, true),
+
+            Upgrade("karpet", "Karpet & Kursi Tunggu", "Karpet dan kursi untuk yang antre. +4% kesabaran per tingkat.",
+                    Env("rug_red"), UpgradeKind.PatienceBonus, 35000, 1.8f, 0.04f, 2, 1, true),
 
         };
 
@@ -286,18 +300,21 @@ namespace Geprek.EditorTools
         {
             var d = Asset<DayPlanDef>(DataDir + "/Levels", $"Day_A{arc}_{index}");
             d.dayInArc = index; d.title = title; d.briefing = brief;
-            d.targetRevenue = target; d.totalCustomers = customers;
-            d.spawnIntervalStart = startInterval; d.spawnIntervalEnd = endInterval;
+            float length = Database.config.DayLengthFor((arc - 1) * 3 + index);
+            float scale = length / Database.config.dayLengthSeconds;
+            d.dayLengthSeconds = length;
+            d.targetRevenue = target; d.totalCustomers = Mathf.RoundToInt(customers * scale);
+            d.spawnIntervalStart = startInterval * scale; d.spawnIntervalEnd = endInterval * scale;
             d.patienceMultiplier = patienceMul; d.maxRecipeComplexity = maxComplexity;
 
             d.objectives = new List<DayObjective>(objectives ?? System.Array.Empty<DayObjective>());
 
             // jam sibuk makin panjang dan makin padat di hari-hari akhir arc
             d.hasLunchRush = index >= 2 || arc > 1;
-            d.rushStart = Mathf.Lerp(0.42f, 0.32f, (index - 1) / 4f);
-            d.rushEnd = Mathf.Lerp(0.60f, 0.70f, (index - 1) / 4f);
-            d.rushSpawnScale = Mathf.Lerp(0.62f, 0.45f, (index - 1) / 4f);
-            d.rushPatienceScale = Mathf.Lerp(0.95f, 0.86f, (index - 1) / 4f);
+            d.rushStart = Mathf.Lerp(0.42f, 0.32f, (index - 1) / 2f);
+            d.rushEnd = Mathf.Lerp(0.60f, 0.70f, (index - 1) / 2f);
+            d.rushSpawnScale = Mathf.Lerp(0.62f, 0.45f, (index - 1) / 2f);
+            d.rushPatienceScale = Mathf.Lerp(0.95f, 0.86f, (index - 1) / 2f);
 
             EditorUtility.SetDirty(d);
             return d;
@@ -317,22 +334,18 @@ namespace Geprek.EditorTools
             arc1.intro = "Warung ibu jadi tempat usaha pertamamu. Semua dikerjakan sendiri.";
             arc1.outro = "Omzetmu sudah cukup untuk menyewa ruko. Saatnya naik kelas.";
             arc1.businessLocation = LocationId.Warung;
-            arc1.arcRevenueTarget = 850000;
+            arc1.arcRevenueTarget = 330000;
             arc1.minSatisfaction = 0.45f;
             arc1.dailyRent = 0;
             arc1.days = new List<DayPlanDef>
             {
-                Day(1, 1, "Hari Pertama", "Buka warung ibu. Kenali dulu alurnya: ambil ayam, goreng, geprek, susun, antar.", 90000, 7, 11f, 8f, 1.3f, 2,
-                    Obj(ObjectiveKind.ServeCustomers, 5)),
-                Day(1, 2, "Mulai Dikenal", "Beberapa tetangga mulai penasaran. Layani tanpa ada yang kabur.", 140000, 9, 10f, 7f, 1.2f, 3,
-                    Obj(ObjectiveKind.MaxAbandon, 1)),
-                Day(1, 3, "Jam Makan Siang", "Antrean mulai muncul di jam sibuk. Atur urutan kerjamu.", 175000, 12, 9f, 6f, 1.1f, 3,
-                    Obj(ObjectiveKind.PerfectOrders, 4)),
-                Day(1, 4, "Ramai Betul", "Warung makin padat. Pertimbangkan tambah meja atau penggorengan.", 205000, 14, 8f, 5f, 1f, 3,
-                    Obj(ObjectiveKind.Satisfaction, 65)),
-                Day(1, 5, "Ujian Pertama", "Hari terakhir sebelum lapor ke dosen. Kejar target arc.", 225000, 17, 7f, 4.5f, 1f, 4,
-                    Obj(ObjectiveKind.ServeCustomers, 14),
-                    Obj(ObjectiveKind.SellRecipe, 5, R("geprek_sambal_merah"))),
+                Day(1, 1, "Hari Pertama", "Buka warung ibu. Kenali dulu alurnya: ambil ayam, goreng, geprek, susun, antar.", 60000, 5, 8.2f, 6.0f, 1.3f, 2,
+                    Obj(ObjectiveKind.ServeCustomers, 4)),
+                Day(1, 2, "Jam Makan Siang", "Antrean mulai muncul di jam sibuk. Atur urutan kerjamu.", 150000, 9, 6.8f, 4.5f, 1.1f, 3,
+                    Obj(ObjectiveKind.PerfectOrders, 3)),
+                Day(1, 3, "Ujian Pertama", "Hari terakhir sebelum lapor ke dosen. Kejar target arc.", 200000, 11, 5.2f, 3.4f, 1f, 4,
+                    Obj(ObjectiveKind.ServeCustomers, 10),
+                    Obj(ObjectiveKind.SellRecipe, 4, R("geprek_sambal_merah"))),
             };
             EditorUtility.SetDirty(arc1);
 
@@ -342,22 +355,17 @@ namespace Geprek.EditorTools
             arc2.intro = "Warung pindah ke ruko. Kapasitas bertambah dan kamu bisa merekrut karyawan.";
             arc2.outro = "Bisnismu stabil. Sudah waktunya memikirkan cabang.";
             arc2.businessLocation = LocationId.Ruko;
-            arc2.arcRevenueTarget = 2600000;
+            arc2.arcRevenueTarget = 1350000;
             arc2.minSatisfaction = 0.5f;
             arc2.dailyRent = 35000;
             arc2.days = new List<DayPlanDef>
             {
-                Day(2, 1, "Pindah ke Ruko", "Tempat baru, pelanggan baru. Menu premium mulai laku.", 240000, 17, 7f, 5f, 1.1f, 0,
-                    Obj(ObjectiveKind.ServeCustomers, 14)),
-                Day(2, 2, "Karyawan Pertama", "Rekrut karyawan di toko supaya pengantaran tidak menumpuk.", 420000, 19, 6.5f, 4.5f, 1.05f, 0,
-                    Obj(ObjectiveKind.SellRecipe, 6, R("geprek_telur"))),
-                Day(2, 3, "Jam Sibuk Ganda", "Dua gelombang pelanggan dalam sehari.", 600000, 22, 6f, 4f, 1f, 0,
+                Day(2, 1, "Pindah ke Ruko", "Tempat baru, pelanggan baru. Menu premium mulai laku.", 260000, 13, 5.2f, 3.8f, 1.1f, 0,
+                    Obj(ObjectiveKind.ServeCustomers, 10)),
+                Day(2, 2, "Jam Sibuk Ganda", "Dua gelombang pelanggan dalam sehari.", 560000, 16, 4.5f, 3.0f, 1f, 0,
                     Obj(ObjectiveKind.Satisfaction, 70)),
-                Day(2, 4, "Pelanggan Rewel", "Pengusaha dan dosen mulai mampir. Mereka bayar mahal tapi tidak sabar.", 720000, 25, 5.5f, 3.8f, 0.95f, 0,
-                    Obj(ObjectiveKind.MaxAbandon, 3),
-                    Obj(ObjectiveKind.PerfectOrders, 10)),
-                Day(2, 5, "Evaluasi Ruko", "Hari terakhir arc 2. Jaga kepuasan pelanggan.", 800000, 28, 5f, 3.5f, 0.95f, 0,
-                    Obj(ObjectiveKind.ServeCustomers, 22),
+                Day(2, 3, "Evaluasi Ruko", "Hari terakhir arc 2. Jaga kepuasan pelanggan.", 820000, 21, 3.8f, 2.6f, 0.95f, 0,
+                    Obj(ObjectiveKind.ServeCustomers, 16),
                     Obj(ObjectiveKind.Satisfaction, 72)),
             };
             EditorUtility.SetDirty(arc2);
@@ -368,22 +376,17 @@ namespace Geprek.EditorTools
             arc3.intro = "Restoran penuh sesak. Fokusmu sekarang menjaga ritme dan mengatur karyawan.";
             arc3.outro = "Tugas kuliahmu selesai dengan bisnis yang benar-benar jalan.";
             arc3.businessLocation = LocationId.Restaurant;
-            arc3.arcRevenueTarget = 4200000;
+            arc3.arcRevenueTarget = 2750000;
             arc3.minSatisfaction = 0.55f;
             arc3.dailyRent = 80000;
             arc3.days = new List<DayPlanDef>
             {
-                Day(3, 1, "Buka Restoran", "Skala baru, ritme baru.", 800000, 28, 5f, 3.4f, 1f, 0,
-                    Obj(ObjectiveKind.ServeCustomers, 24)),
-                Day(3, 2, "Ulasan Viral", "Postingan pelangganmu viral. Bersiaplah.", 860000, 30, 4.6f, 3.1f, 0.95f, 0,
-                    Obj(ObjectiveKind.PerfectOrders, 15)),
-                Day(3, 3, "Akhir Pekan", "Hari terpadat dalam seminggu.", 920000, 32, 4.2f, 2.9f, 0.95f, 0,
+                Day(3, 1, "Buka Restoran", "Skala baru, ritme baru.", 950000, 19, 3.8f, 2.5f, 1f, 0,
+                    Obj(ObjectiveKind.ServeCustomers, 18)),
+                Day(3, 2, "Akhir Pekan", "Hari terpadat dalam seminggu.", 1000000, 21, 3.2f, 2.2f, 0.95f, 0,
                     Obj(ObjectiveKind.Satisfaction, 75)),
-                Day(3, 4, "Cabang Kedua", "Kamu mulai memantau dua dapur sekaligus.", 1000000, 34, 4f, 2.7f, 0.9f, 0,
-                    Obj(ObjectiveKind.MaxAbandon, 3),
-                    Obj(ObjectiveKind.SellRecipe, 8, R("geprek_komplit"))),
-                Day(3, 5, "Presentasi Akhir", "Hari terakhir. Tunjukkan bisnismu benar-benar berjalan.", 1100000, 36, 3.8f, 2.5f, 0.9f, 0,
-                    Obj(ObjectiveKind.ServeCustomers, 30),
+                Day(3, 3, "Presentasi Akhir", "Hari terakhir. Tunjukkan bisnismu benar-benar berjalan.", 1050000, 23, 2.8f, 1.9f, 0.9f, 0,
+                    Obj(ObjectiveKind.ServeCustomers, 22),
                     Obj(ObjectiveKind.Satisfaction, 78)),
             };
             EditorUtility.SetDirty(arc3);

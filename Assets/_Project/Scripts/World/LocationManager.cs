@@ -61,6 +61,8 @@ namespace Geprek.World
                 if (on) target = e;
             }
 
+            FloorReflection.Strength = target != null && target.root.TryGetComponent(out BusinessLocation biz) ? biz.Reflection : 0.06f;
+
             if (target == null)
             {
                 Debug.LogWarning($"[Geprek] Lokasi {id} tidak terdaftar di LocationManager.");

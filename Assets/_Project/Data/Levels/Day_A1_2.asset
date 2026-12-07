@@ -13,20 +13,21 @@ MonoBehaviour:
   m_Name: Day_A1_2
   m_EditorClassIdentifier: Assembly-CSharp::Geprek.Data.DayPlanDef
   dayInArc: 2
-  title: Mulai Dikenal
-  briefing: Beberapa tetangga mulai penasaran. Layani tanpa ada yang kabur.
-  targetRevenue: 140000
-  totalCustomers: 9
-  spawnIntervalStart: 10
-  spawnIntervalEnd: 7
-  patienceMultiplier: 1.2
+  title: Jam Makan Siang
+  briefing: Antrean mulai muncul di jam sibuk. Atur urutan kerjamu.
+  dayLengthSeconds: 180
+  targetRevenue: 150000
+  totalCustomers: 11
+  spawnIntervalStart: 8.160001
+  spawnIntervalEnd: 5.4
+  patienceMultiplier: 1.1
   maxRecipeComplexity: 3
   objectives:
-  - kind: 3
-    amount: 1
+  - kind: 4
+    amount: 3
     recipe: {fileID: 0}
   hasLunchRush: 1
-  rushStart: 0.39499998
-  rushEnd: 0.625
-  rushSpawnScale: 0.5775
-  rushPatienceScale: 0.9275
+  rushStart: 0.37
+  rushEnd: 0.65
+  rushSpawnScale: 0.53499997
+  rushPatienceScale: 0.905

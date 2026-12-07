@@ -3,7 +3,7 @@
 Game 2D top-down **time management + business simulation** bergaya pixel art.
 Dosen kewirausahaan memberi tugas: bangun bisnis yang benar-benar jalan. Kamu
 membuka lagi warung ayam geprek milik Ibu yang sudah lama tutup, pindah ke ruko,
-lalu membuka restoran dengan cabang, dalam tiga arc berisi lima hari.
+lalu membuka restoran dengan cabang, dalam tiga arc berisi tiga hari.
 
 **Tim:** Gading, Naufal, Vassel, Farrell (proyek mata kuliah Game Development).
 
@@ -14,7 +14,7 @@ lalu membuka restoran dengan cabang, dalam tiga arc berisi lima hari.
 - **Panduan art:** [ART_GUIDE.md](ART_GUIDE.md)
 - **Riwayat perubahan:** [CHANGELOG.md](CHANGELOG.md)
 - **Asal aset:** [CREDITS.md](CREDITS.md)
-- **Keseimbangan ekonomi 15 hari:** [BALANCE.md](BALANCE.md)
+- **Keseimbangan ekonomi 9 hari:** [BALANCE.md](BALANCE.md)
 
 ---
 
@@ -93,7 +93,7 @@ Menu → Cutscene pembuka → Briefing hari → Jam operasional → Laporan hari
                         Tidur ← Malam di rumah (Ibu/Ayah/Medsos/Toko/Cabang)
 ```
 
-Tiap **arc berisi 5 hari**. Di akhir arc ada laporan ke dosen; kalau lulus, cutscene
+Tiap **arc berisi 3 hari**; durasi hari naik dari 2:30 sampai maksimal 5:00. Di akhir arc ada laporan ke dosen; kalau lulus, cutscene
 transisi memindahkan usaha ke lokasi berikutnya.
 
 | Arc | Lokasi | Yang berubah |
@@ -110,7 +110,7 @@ Ketiganya adalah peta terpisah yang dibangun dari satu pembangun yang sama
 ## Sistem yang berjalan
 
 **Waktu & suasana**
-- Satu hari operasional = 200 detik nyata, ditampilkan sebagai jam 09:00–17:00.
+- Hari operasional mulai 2 menit 30 detik nyata dan bertambah 30 detik tiap hari (maks 5 menit), ditampilkan sebagai jam 09:00–17:00.
 - Warna layar bergeser pelan dari pagi yang sejuk → siang terang → sore keemasan,
   dan biru temaram saat malam di rumah.
 - **Jam sibuk** di tengah hari: pelanggan datang lebih rapat, kesabaran sedikit turun.
@@ -134,8 +134,8 @@ Ketiganya adalah peta terpisah yang dibangun dari satu pembangun yang sama
 **Ekonomi & progresi**
 - XP dari tiap pesanan menaikkan level memasak → kualitas porsi → harga jual.
 - Reputasi naik dari pelayanan sempurna dan promosi, turun saat pelanggan kabur.
-- 7 upgrade: kecepatan jalan, kompor, ulekan, penggorengan tambahan, meja tambahan,
-  kenyamanan, dan branding.
+- 7 upgrade peralatan (sepatu, kompor, ulekan, penggorengan tambahan, meja, kipas, branding) dan
+  4 upgrade dekorasi yang terlihat di tempat usaha (tanaman, lampu, hiasan dinding, karpet & kursi tunggu).
 - 8 resep: 2 gratis, 4 dibeli di toko, 2 hadiah dari Ibu.
 - Biaya harian: bahan 30% omzet, sewa (Warung gratis, Ruko Rp35.000, Restoran Rp80.000),
   gaji, dan biaya cabang.
@@ -263,7 +263,7 @@ unity command eval_file --file Tools/verify_logic.cs
 
 ## Menyetel keseimbangan
 
-Simulasi 15 hari untuk empat tipe pemain: `python3 Tools/balance_sim.py`. Hasil dan
+Simulasi 9 hari untuk empat tipe pemain: `python3 Tools/balance_sim.py`. Hasil dan
 alasan tiap angka ada di [BALANCE.md](BALANCE.md).
 
 - `Assets/_Project/Data/Config/GameConfig.asset` — panjang hari, kesabaran dasar, ambang

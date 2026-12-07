@@ -263,10 +263,8 @@ namespace Geprek.UI
         static readonly string[] Arc1Tips =
         {
             "Angkat ayam saat bar penggorengan berwarna emas. Hasil PAS dibayar paling mahal.",
-            "Pelanggan yang bar kesabarannya merah layani duluan supaya tidak kabur.",
-            "Menjelang jam sibuk, goreng ayam lebih dulu sebelum pesanan menumpuk.",
-            "Malam hari, beli upgrade di Toko dan ngobrol dengan Ibu untuk resep baru.",
-            "Target arc dihitung dari omzet lima hari. Cek angkanya di bawah.",
+            "Menjelang jam sibuk, goreng ayam lebih dulu. Malamnya beli upgrade dan dekorasi di Toko.",
+            "Hari terakhir arc! Target arc dihitung dari omzet tiga hari. Layani yang bar-nya merah duluan.",
         };
 
         void RefreshBriefing()

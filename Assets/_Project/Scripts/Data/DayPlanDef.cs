@@ -12,6 +12,9 @@ namespace Geprek.Data
         public string title = "Hari 1";
         [TextArea] public string briefing = "Buka warung dan layani pelanggan.";
 
+        [Tooltip("Lama hari ini dalam detik nyata. 0 berarti pakai GameConfig.")]
+        public float dayLengthSeconds;
+
         [Header("Target")]
         [Tooltip("Omzet minimal supaya hari ini dianggap lulus.")]
         public int targetRevenue = 60000;

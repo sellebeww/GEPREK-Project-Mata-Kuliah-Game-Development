@@ -32,7 +32,8 @@ def load():
         d, _ = fields(f)
         a, i = re.search(r"Day_A(\d)_(\d)", f).groups()
         days.append(dict(arc=int(a), day=int(i), target=num(d, "targetRevenue"), customers=num(d, "totalCustomers"),
-                         complexity=int(num(d, "maxRecipeComplexity")), rush=d.get("hasLunchRush") == "1"))
+                         complexity=int(num(d, "maxRecipeComplexity")), rush=d.get("hasLunchRush") == "1",
+                         length=num(d, "dayLengthSeconds")))
     arcs = {}
     for f in glob.glob(os.path.join(ROOT, "Levels", "Arc_*.asset")):
         d, _ = fields(f)
@@ -70,7 +71,7 @@ def scaled(base, growth, steps):
 def simulate(profile, data):
     cfg, recipes, days, arcs, customers, upgrades = data
     p = PROFILES[profile]
-    day_len = num(cfg, "dayLengthSeconds", 200) + num(cfg, "closingGraceSeconds", 40) * 0.5
+    grace = num(cfg, "closingGraceSeconds", 40) * 0.5
     max_level = int(num(cfg, "maxLevel", 12))
 
     def xp_need(lv):
@@ -94,6 +95,7 @@ def simulate(profile, data):
         arc = d["arc"]
         if d["day"] == 1:
             arc_rev, arc_sat, arc_served, snapshot = 0, 0.0, 0, copy(st)
+        day_len = (d["length"] or num(cfg, "dayLengthSeconds", 200)) + grace
         menu = [r for r in recipes if r["id"] in st["unlocked"] and (d["complexity"] == 0 or r["n"] <= d["complexity"])]
         avg_price = sum(r["price"] for r in menu) / len(menu)
         avg_xp = sum(r["xp"] for r in menu) / len(menu)
@@ -170,7 +172,7 @@ def simulate(profile, data):
                 st["money"] -= cost; owned[key] += 1; bought.append(f"{key} {owned[key]}")
                 break
         rows.append((arc, d["day"], d["target"], demand, served, revenue, st["money"], stars, ", ".join(bought)))
-        if d["day"] == 5:
+        if d["day"] == max(x["day"] for x in days if x["arc"] == arc):
             tries = attempts.get(arc, 0)
             need = round(arcs[arc]["target"] * max(0.7, 1 - 0.1 * tries) / 5000) * 5000
             need_sat = max(0.3, arcs[arc]["sat"] - 0.05 * tries)

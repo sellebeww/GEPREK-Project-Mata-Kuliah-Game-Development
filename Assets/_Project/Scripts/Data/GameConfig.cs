@@ -8,7 +8,14 @@ namespace Geprek.Data
     {
         [Header("Waktu")]
         [Tooltip("Lama satu hari operasional dalam detik nyata.")]
-        public float dayLengthSeconds = 210f;
+        public float dayLengthSeconds = 150f;
+        [Tooltip("Tambahan durasi setiap hari berikutnya.")]
+        public float dayLengthStep = 30f;
+        [Tooltip("Batas durasi satu hari.")]
+        public float dayLengthMax = 300f;
+
+        public float DayLengthFor(int dayNumber) =>
+            Mathf.Min(dayLengthMax, dayLengthSeconds + dayLengthStep * Mathf.Max(0, dayNumber - 1));
         public int openHour = 9;
         public int closeHour = 17;
         [Tooltip("Batas waktu setelah tutup untuk menghabiskan pelanggan sisa.")]

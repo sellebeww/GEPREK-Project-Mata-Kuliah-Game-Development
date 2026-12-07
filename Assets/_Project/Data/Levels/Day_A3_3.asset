@@ -13,20 +13,24 @@ MonoBehaviour:
   m_Name: Day_A3_3
   m_EditorClassIdentifier: Assembly-CSharp::Geprek.Data.DayPlanDef
   dayInArc: 3
-  title: Akhir Pekan
-  briefing: Hari terpadat dalam seminggu.
-  targetRevenue: 920000
-  totalCustomers: 32
-  spawnIntervalStart: 4.2
-  spawnIntervalEnd: 2.9
-  patienceMultiplier: 0.95
+  title: Presentasi Akhir
+  briefing: Hari terakhir. Tunjukkan bisnismu benar-benar berjalan.
+  dayLengthSeconds: 300
+  targetRevenue: 1050000
+  totalCustomers: 46
+  spawnIntervalStart: 5.6
+  spawnIntervalEnd: 3.8
+  patienceMultiplier: 0.9
   maxRecipeComplexity: 0
   objectives:
+  - kind: 0
+    amount: 22
+    recipe: {fileID: 0}
   - kind: 1
-    amount: 75
+    amount: 78
     recipe: {fileID: 0}
   hasLunchRush: 1
-  rushStart: 0.37
-  rushEnd: 0.65
-  rushSpawnScale: 0.53499997
-  rushPatienceScale: 0.905
+  rushStart: 0.32
+  rushEnd: 0.7
+  rushSpawnScale: 0.45
+  rushPatienceScale: 0.86

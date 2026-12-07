@@ -8,9 +8,9 @@ var cfg = db.config;
 
 Check("jumlah resep = 8", db.recipes.Count == 8, db.recipes.Count.ToString());
 Check("jumlah item = 11", db.items.Count == 11, db.items.Count.ToString());
-Check("jumlah upgrade = 7", db.upgrades.Count == 7, db.upgrades.Count.ToString());
+Check("jumlah upgrade = 11", db.upgrades.Count == 11, db.upgrades.Count.ToString());
 Check("jumlah tipe pelanggan = 9", db.customerTypes.Count == 9, db.customerTypes.Count.ToString());
-Check("3 arc x 5 hari", db.arcs.Count == 3 && db.arcs.TrueForAll(a => a.days.Count == 5), "");
+Check("3 arc x 3 hari", db.arcs.Count == 3 && db.arcs.TrueForAll(a => a.days.Count == 3), "");
 
 int noIcon = 0, noComp = 0;
 foreach (var r in db.recipes) { if (r.icon == null) noIcon++; if (r.components.Count == 0) noComp++; }

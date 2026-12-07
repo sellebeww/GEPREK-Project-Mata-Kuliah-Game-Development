@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8499d5ae3147d4d5387a77a4805e2e6a, type: 3}
+  m_Name: Upgrade_hiasan
+  m_EditorClassIdentifier: Assembly-CSharp::Geprek.Data.UpgradeDef
+  id: hiasan
+  displayName: Hiasan Dinding
+  description: Foto, cermin, dan papan kapur di dinding. +3% harga per tingkat.
+  icon: {fileID: -1553973836, guid: 54c4587d628694038a7d1c977d3e007b, type: 3}
+  kind: 6
+  baseCost: 25000
+  costGrowth: 1.9
+  valuePerLevel: 0.03
+  maxLevel: 2
+  unlockArc: 1
+  decor: 1

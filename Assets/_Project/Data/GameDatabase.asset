@@ -42,6 +42,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b590ab61370b74e028d00abfd7e16a0f, type: 2}
   - {fileID: 11400000, guid: 5055e2dfa5d8044aeb3f902a8bba8b4d, type: 2}
   - {fileID: 11400000, guid: a6f33c704baaf4e2ba04daa968e46968, type: 2}
+  - {fileID: 11400000, guid: 90960f4bed7ca4d7590040ae2d7196ee, type: 2}
+  - {fileID: 11400000, guid: 8e8603373cac74b4e95f5264075479ee, type: 2}
+  - {fileID: 11400000, guid: b0b483f6878954bc89d1cfbac224d318, type: 2}
+  - {fileID: 11400000, guid: 8cf39c7a8285c4c27b6733dac431e130, type: 2}
   customerTypes:
   - {fileID: 11400000, guid: 723b6879a57494d6d9282a8b0ac29a26, type: 2}
   - {fileID: 11400000, guid: 29ae5249a2ac340f7a94b895db276d61, type: 2}
