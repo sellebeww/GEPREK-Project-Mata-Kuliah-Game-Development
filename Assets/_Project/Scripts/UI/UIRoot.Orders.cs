@@ -49,8 +49,7 @@ namespace Geprek.UI
                 && !IsAnyModalOpen();
             if (_orderCard == null) return;
             _orderCard.gameObject.SetActive(show);
-            if (_carryBox != null) _carryBox.gameObject.SetActive(!show && Game != null &&
-                Game.State is GameState.DayOperating or GameState.DayClosing);
+            if (_carryBox != null) _carryBox.gameObject.SetActive(!show && CarryVisible);
             if (!show) { _orderCustomer = null; return; }
             if (_orderCustomer != customer)
             {

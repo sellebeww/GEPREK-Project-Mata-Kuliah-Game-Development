@@ -7,7 +7,7 @@ namespace Geprek.EditorTools
     {
         void OnPreprocessTexture()
         {
-            if (assetPath != "Assets/_Project/Resources/Art/menu_warung.png") return;
+            if (!assetPath.StartsWith("Assets/_Project/Resources/Art/", System.StringComparison.Ordinal)) return;
             var importer = (TextureImporter)assetImporter;
             importer.textureType = TextureImporterType.Default;
             importer.mipmapEnabled = false;

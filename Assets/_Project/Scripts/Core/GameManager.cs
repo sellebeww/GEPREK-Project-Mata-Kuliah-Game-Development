@@ -72,6 +72,29 @@ namespace Geprek.Core
             Application.targetFrameRate = 60;
         }
 
+        void OnEnable() => GameEvents.CarryChanged += OnCarryHint;
+        void OnDisable() => GameEvents.CarryChanged -= OnCarryHint;
+
+        public void HintOnce(string key, string message)
+        {
+            if (Progress == null || Progress.arcNumber != 1 || Progress.hintsSeen.Contains(key)) return;
+            if (State is not (GameState.DayOperating or GameState.DayClosing)) return;
+            Progress.hintsSeen.Add(key);
+            GameEvents.RaiseToast(message);
+        }
+
+        void OnCarryHint(CarriedItem item)
+        {
+            if (item == null) return;
+            if (item.IsDish) { HintOnce("antar", "Piring siap! Antar ke pelanggan yang gelembungnya bergambar menu ini."); return; }
+            switch (item.def != null ? item.def.id : "")
+            {
+                case "ayam_mentah": HintOnce("goreng", "Masukkan ayam mentah ke PENGGORENGAN."); break;
+                case "ayam_goreng": HintOnce("geprek", "Bawa ke COBEK, lalu TAHAN tombol interaksi untuk menggeprek."); break;
+                case "ayam_geprek": HintOnce("saji", "Taruh di MEJA SAJI, lalu tambahkan nasi dan pelengkap sesuai pesanan."); break;
+            }
+        }
+
         void Start()
         {
             SetState(GameState.MainMenu);

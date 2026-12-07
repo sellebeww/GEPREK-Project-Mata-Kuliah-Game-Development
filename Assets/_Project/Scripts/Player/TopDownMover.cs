@@ -8,6 +8,7 @@ namespace Geprek.Player
     {
         [SerializeField] float speed = 4.2f;
         [SerializeField] float acceleration = 40f;
+        [SerializeField] float deceleration = 70f;
 
         Rigidbody2D _rb;
         Vector2 _input;
@@ -39,7 +40,8 @@ namespace Geprek.Player
         void FixedUpdate()
         {
             Vector2 target = _input * speed;
-            _rb.linearVelocity = Vector2.MoveTowards(_rb.linearVelocity, target, acceleration * Time.fixedDeltaTime);
+            float rate = _input.sqrMagnitude < 0.01f ? deceleration : acceleration;
+            _rb.linearVelocity = Vector2.MoveTowards(_rb.linearVelocity, target, rate * Time.fixedDeltaTime);
         }
     }
 }

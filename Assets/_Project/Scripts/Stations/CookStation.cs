@@ -27,6 +27,7 @@ namespace Geprek.Stations
         [SerializeField] Color burntColor = new(0.45f, 0.35f, 0.3f);
 
         [Header("Penilaian")]
+        bool _warned;
         float PerfectWindow => Game != null ? Game.Config.perfectFryWindow : 0.45f;
         [Tooltip("Pengali kualitas kalau pengambilan sudah lewat jendela sempurna.")]
         [SerializeField] float goodQualityScale = 0.82f;
@@ -85,6 +86,8 @@ namespace Geprek.Stations
                 _timer = 0f;
                 ShowIcon(_input.cookResult != null ? _input.cookResult.icon : _input.icon);
                 Sfx(SfxId.Notify);
+                _warned = false;
+                Game?.HintOnce("goreng_siap", "Ayam matang! Angkat selagi bar berwarna emas supaya hasilnya PAS.");
                 JuiceDirector.DoSparkle(SteamPoint, perfectColor, 4);
                 JuiceDirector.DoPunch(transform, 0.12f);
             }
@@ -97,7 +100,17 @@ namespace Geprek.Stations
             ShowProgress(left);
 
             bool inPerfect = _timer <= grace * PerfectWindow;
-            if (progressBar != null) progressBar.SetColor(inPerfect ? perfectColor : readyColor);
+            bool danger = left < 0.3f;
+            if (danger && !_warned)
+            {
+                _warned = true;
+                Sfx(SfxId.Error);
+                JuiceDirector.DoPunch(transform, 0.10f);
+                Game?.HintOnce("hampir_gosong", "Asap mulai keluar! Angkat sekarang sebelum gosong.");
+            }
+            Color barColor = inPerfect ? perfectColor : readyColor;
+            if (danger && Mathf.Repeat(Time.time * 5f, 1f) < 0.5f) barColor = burntColor;
+            if (progressBar != null) progressBar.SetColor(barColor);
 
             // uap makin jarang saat mendekati gosong, diganti asap tipis
             if (_fxTimer <= 0f)

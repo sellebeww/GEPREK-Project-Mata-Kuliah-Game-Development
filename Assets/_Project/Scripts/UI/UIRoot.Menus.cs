@@ -190,6 +190,15 @@ namespace Geprek.UI
             UIFactory.Anchor(book.image.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(0f, 84f), new Vector2(300f, 48f));
         }
 
+        static readonly string[] Arc1Tips =
+        {
+            "Angkat ayam saat bar penggorengan berwarna emas. Hasil PAS dibayar paling mahal.",
+            "Pelanggan yang bar kesabarannya merah layani duluan supaya tidak kabur.",
+            "Menjelang jam sibuk, goreng ayam lebih dulu sebelum pesanan menumpuk.",
+            "Malam hari, beli upgrade di Toko dan ngobrol dengan Ibu untuk resep baru.",
+            "Target arc dihitung dari omzet lima hari. Cek angkanya di bawah.",
+        };
+
         void RefreshBriefing()
         {
             var game = Game;
@@ -210,6 +219,9 @@ namespace Geprek.UI
                 extra.Append($"• Bersiap saat <color=#C2452F><b>jam sibuk {from}–{to}</b></color>\n");
             }
 
+            string tip = game.Progress.arcNumber == 1 && game.Progress.dayInArc - 1 < Arc1Tips.Length
+                ? $"\n\n<color=#2F6E3A><b>Tips:</b> {Arc1Tips[game.Progress.dayInArc - 1]}</color>"
+                : "";
             string bankrupt = game.WentBankrupt
                 ? $"<color=#B03A2E><b>Bangkrut!</b> Uangmu minus, jadi {arc.title} diulang dari Hari 1 dengan modal awal arc.</color>\n\n"
                 : "";
@@ -221,7 +233,7 @@ namespace Geprek.UI
                 $"<b>Uang sekarang:</b> {MathUtil.ToRupiah(game.Progress.money)}\n" +
                 $"<b>Reputasi:</b> {repPercent}%   ·   <b>Level masak:</b> {game.Progress.level}\n\n" +
                 $"<i>Target arc: {MathUtil.ToRupiah(arc.arcRevenueTarget)} " +
-                $"(terkumpul {MathUtil.ToRupiah(game.Progress.arcStats.revenue)})</i>";
+                $"(terkumpul {MathUtil.ToRupiah(game.Progress.arcStats.revenue)})</i>" + tip;
         }
 
         // ---------------------------------------------------------------- jeda

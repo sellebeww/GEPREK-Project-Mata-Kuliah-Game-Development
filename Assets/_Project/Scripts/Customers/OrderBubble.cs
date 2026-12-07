@@ -59,6 +59,7 @@ namespace Geprek.Customers
             SetPatience(1f);
         }
 
+        Vector3? _rootBase;
         static readonly Color PatienceGreen = new(0.365f, 0.733f, 0.290f);
         static readonly Color PatienceYellow = new(0.949f, 0.761f, 0.188f);
         static readonly Color PatienceRed = new(0.851f, 0.282f, 0.169f);
@@ -67,6 +68,13 @@ namespace Geprek.Customers
         {
             patienceBar?.SetValue(value01);
             patienceBar?.SetColor(value01 > 0.5f ? PatienceGreen : value01 > 0.25f ? PatienceYellow : PatienceRed);
+            if (root != null)
+            {
+                _rootBase ??= root.transform.localPosition;
+                root.transform.localPosition = _rootBase.Value + (value01 < 0.25f
+                    ? new Vector3(Mathf.Sin(Time.time * 38f) * 0.025f, 0f, 0f)
+                    : Vector3.zero);
+            }
             if (moodIcon == null) return;
 
             Sprite mood = value01 > 0.6f ? moodHappy

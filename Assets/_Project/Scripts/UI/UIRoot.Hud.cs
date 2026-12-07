@@ -111,6 +111,7 @@ namespace Geprek.UI
             UIFactory.Anchor(box.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -14f), new Vector2(392f, 62f));
 
             var sun = UIFactory.Icon("Sun", box.transform, icons.sun, new Vector2(30f, 30f));
+            _sunIcon = sun;
             UIFactory.Anchor(sun.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(12f, 0f), new Vector2(30f, 30f));
 
             _dayText = UIFactory.Label("Day", box.transform, "Hari 1", UIStyle.FontSmall, UIStyle.InkSoft, TextAnchor.UpperLeft, FontStyle.Bold);
@@ -162,6 +163,30 @@ namespace Geprek.UI
         }
 
         RectTransform _hintBox;
+        Image _sunIcon;
+        CanvasGroup _touchGroup;
+        bool _touchMode;
+        bool _carrying;
+
+        void TickTouchMode(float dt)
+        {
+            var kb = UnityEngine.InputSystem.Keyboard.current;
+            var ts = UnityEngine.InputSystem.Touchscreen.current;
+            if (kb != null && kb.anyKey.wasPressedThisFrame) _touchMode = false;
+            if (ts != null && ts.primaryTouch.press.wasPressedThisFrame) _touchMode = true;
+            if (_interactButton == null) return;
+            if (_touchGroup == null && !_interactButton.TryGetComponent(out _touchGroup))
+                _touchGroup = _interactButton.gameObject.AddComponent<CanvasGroup>();
+            _touchGroup.alpha = Mathf.MoveTowards(_touchGroup.alpha, _touchMode ? 1f : 0.35f, dt * 3f);
+        }
+
+        static void PopIn(Component target)
+        {
+            if (!target.TryGetComponent(out UIPop pop)) pop = target.gameObject.AddComponent<UIPop>();
+            pop.Play();
+        }
+
+        bool CarryVisible => _carrying && Game != null && Game.State is GameState.DayOperating or GameState.DayClosing;
 
         void BuildJoystick()
         {
@@ -186,7 +211,7 @@ namespace Geprek.UI
             var box = UIFactory.Panel("Toast", _screen, new Color(0.16f, 0.12f, 0.10f, 0.92f));
             box.raycastTarget = false;
             _toastBox = box.rectTransform;
-            UIFactory.Anchor(_toastBox, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -146f), new Vector2(600f, 46f));
+            UIFactory.Anchor(_toastBox, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 148f), new Vector2(600f, 46f));
 
             _toastIcon = UIFactory.Icon("Icon", _toastBox, null, new Vector2(28f, 28f));
             UIFactory.Anchor(_toastIcon.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(12f, 0f), new Vector2(28f, 28f));
@@ -205,7 +230,7 @@ namespace Geprek.UI
         void RefreshHudForState(GameState state)
         {
             bool showDayWidgets = state is GameState.DayOperating or GameState.DayClosing;
-            if (_carryBox != null) _carryBox.gameObject.SetActive(showDayWidgets);
+            if (_carryBox != null) _carryBox.gameObject.SetActive(showDayWidgets && _carrying);
             if (_queueText != null) _queueText.transform.parent.gameObject.SetActive(showDayWidgets);
 
             // jam operasional tidak relevan di rumah: panelnya disembunyikan saja
@@ -246,6 +271,11 @@ namespace Geprek.UI
         void OnDayProgress(float t)
         {
             _dayT = t;
+            if (_sunIcon != null)
+            {
+                _sunIcon.sprite = t > 0.9f && icons.moon != null ? icons.moon : icons.sun;
+                _sunIcon.color = Color.Lerp(Color.white, new Color(1f, 0.62f, 0.38f), Mathf.InverseLerp(0.6f, 0.9f, t));
+            }
             if (_dayFill != null) _dayFill.fillAmount = t;
             if (_clockText != null && Game != null)
                 _clockText.text = MathUtil.ToGameClock(t, Game.Config.openHour, Game.Config.closeHour);
@@ -272,6 +302,14 @@ namespace Geprek.UI
             }
             if (_carryText != null)
                 _carryText.text = item == null ? "Tangan kosong" : item.DisplayName;
+            _carrying = item != null;
+            if (_carryBox != null)
+            {
+                bool show = CarryVisible && (_orderCard == null || !_orderCard.gameObject.activeSelf);
+                if (show && !_carryBox.gameObject.activeSelf)
+                    PopIn(_carryBox);
+                _carryBox.gameObject.SetActive(show);
+            }
         }
 
         void OnInteractTargetChanged(IInteractable target, string hint, bool usable)

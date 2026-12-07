@@ -16,6 +16,7 @@ namespace Geprek.UI
         float _titleElapsed, _titleDuration;
         const float TitleSlideSeconds = 0.28f;
         Text _cinematicCaption;
+        RawImage _cinematicBackdrop;
         string _lineText = "";
         float _lineReveal;
 
@@ -27,6 +28,14 @@ namespace Geprek.UI
         {
             _cutsceneLayer = UIFactory.Rect("Cutscene", _screen);
             UIFactory.Stretch(_cutsceneLayer);
+            var backdropRect = UIFactory.Rect("Backdrop", _cutsceneLayer);
+            UIFactory.Stretch(backdropRect);
+            _cinematicBackdrop = backdropRect.gameObject.AddComponent<RawImage>();
+            _cinematicBackdrop.raycastTarget = false;
+            var fit = backdropRect.gameObject.AddComponent<AspectRatioFitter>();
+            fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+            fit.aspectRatio = 16f / 9f;
+            backdropRect.gameObject.SetActive(false);
 
             // bilah sinematik
             _barTop = UIFactory.Raw("BarTop", _cutsceneLayer, Color.black);
@@ -232,6 +241,13 @@ namespace Geprek.UI
         {
             if (_lineReveal < _lineText.Length) { _lineReveal = _lineText.Length; _cutText.text = _lineText; }
             else cutscene?.Advance();
+        }
+
+        void OnCutsceneBackdrop(Texture2D texture)
+        {
+            if (_cinematicBackdrop == null) return;
+            _cinematicBackdrop.texture = texture;
+            _cinematicBackdrop.gameObject.SetActive(texture != null);
         }
 
         void OnCutsceneCaption(string caption)

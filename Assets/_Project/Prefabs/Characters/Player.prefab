@@ -401,6 +401,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Geprek.Player.TopDownMover
   speed: 4.4
   acceleration: 40
+  deceleration: 70
 --- !u!114 &8328857529548307426
 MonoBehaviour:
   m_ObjectHideFlags: 0

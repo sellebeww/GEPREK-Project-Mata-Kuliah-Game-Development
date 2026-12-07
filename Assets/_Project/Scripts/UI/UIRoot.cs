@@ -40,6 +40,7 @@ namespace Geprek.UI
 
         void Awake()
         {
+            _touchMode = Application.isMobilePlatform || UnityEngine.InputSystem.Touchscreen.current != null;
             BuildCanvas();
             BuildHud();
             BuildMainMenu();
@@ -86,6 +87,7 @@ namespace Geprek.UI
             {
                 cutscene.LineShown += OnCutsceneLine;
                 cutscene.CaptionChanged += OnCutsceneCaption;
+                cutscene.BackdropChanged += OnCutsceneBackdrop;
                 cutscene.TitleShown += OnCutsceneTitle;
                 cutscene.TitleHidden += OnCutsceneTitleHidden;
                 cutscene.FadeRequested += OnCutsceneFade;
@@ -127,6 +129,7 @@ namespace Geprek.UI
             {
                 cutscene.LineShown -= OnCutsceneLine;
                 cutscene.CaptionChanged -= OnCutsceneCaption;
+                cutscene.BackdropChanged -= OnCutsceneBackdrop;
                 cutscene.TitleShown -= OnCutsceneTitle;
                 cutscene.TitleHidden -= OnCutsceneTitleHidden;
                 cutscene.FadeRequested -= OnCutsceneFade;
@@ -157,6 +160,7 @@ namespace Geprek.UI
             TickDayLayer(Time.unscaledDeltaTime);
             TickCutscene(Time.unscaledDeltaTime);
             TickLoading(Time.unscaledDeltaTime);
+            TickTouchMode(Time.unscaledDeltaTime);
 
             var input = GeprekInput.Instance;
             if (input != null && input.PausePressed) OnEscape();
@@ -244,7 +248,10 @@ namespace Geprek.UI
         void SetPanel(RectTransform panel, bool on)
         {
             if (panel == null) return;
+            bool wasOn = panel.gameObject.activeSelf;
             panel.gameObject.SetActive(on);
+            if (on && !wasOn && panel != _loading)
+                PopIn(panel);
             if (panel == _bookPanel && !on && _resumeAfterBook)
             {
                 _resumeAfterBook = false;

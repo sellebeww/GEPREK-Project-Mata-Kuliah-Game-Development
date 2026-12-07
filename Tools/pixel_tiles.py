@@ -340,6 +340,10 @@ FONT = {
     "K": ["10001", "10010", "10100", "11000", "10100", "10010", "10001"],
     "I": ["111", "010", "010", "010", "010", "010", "111"],
     "B": ["11110", "10001", "10001", "11110", "10001", "10001", "11110"],
+    "S": ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
+    "H": ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
+    "Y": ["10001", "10001", "01010", "00100", "00100", "00100", "00100"],
+    "T": ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
     " ": ["000", "000", "000", "000", "000", "000", "000"],
 }
 
@@ -364,6 +368,120 @@ def text_width(s):
 def outline_rect(cv, x0, y0, x1, y1, fill, line):
     cv.rect(x0, y0, x1, y1, line)
     cv.rect(x0 + 1, y0 + 1, x1 - 1, y1 - 1, fill)
+
+
+def save_resource(cv, name):
+    global OUT, SCALE
+    keep, old_scale = OUT, SCALE
+    OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Assets", "_Project", "Resources", "Art")
+    SCALE = 6
+    cv.save(name)
+    OUT, SCALE = keep, old_scale
+
+
+def campus(rng):
+    W, H = 320, 180
+    cv = Canvas(W, H, hexc("#E3D6B8"))
+    ramp_fill(cv, [hexc(c) for c in ("#DCCDAD", "#E0D2B3", "#E3D6B8", "#E7DBBF")], rng, cell=16, grain=0.06, area=(0, 0, W, 112))
+    cv.rect(0, 112, W, 140, hexc("#9DB58C"))
+    ramp_fill(cv, [hexc(c) for c in ("#94AD83", "#9AB289", "#9DB58C")], rng, cell=12, grain=0.05, area=(0, 113, W, 140))
+    cv.rect(0, 111, W, 113, hexc("#7C6447"))
+    cv.rect(0, 0, W, 6, hexc("#C9BA98"))
+    cv.rect(0, 6, W, 7, hexc("#B5A584"))
+    floor = Canvas(16, 16, hexc("#C7BCA8"))
+    for y in range(140, H):
+        for x in range(W):
+            lx, ly = x % 16, (y - 140) % 16
+            dark = ((x // 16) + ((y - 140) // 16)) % 2
+            c = hexc("#BDB29D") if dark else hexc("#CDC3AF")
+            if lx == 0 or ly == 0:
+                c = hexc("#9C927F")
+            cv.set(x, y, c)
+    cv.rect(0, 140, W, 142, hexc("#6E5A42"))
+
+    wx0, wy0, wx1, wy1 = 10, 26, 58, 98
+    outline_rect(cv, wx0, wy0, wx1, wy1, hexc("#F2EEE4"), hexc("#7A6A55"))
+    for y in range(wy0 + 2, wy1 - 2):
+        t = (y - wy0) / (wy1 - wy0)
+        c = hexc("#9CCBE6") if t < 0.45 else hexc("#B7DAEC") if t < 0.75 else hexc("#CFE6D2")
+        cv.rect(wx0 + 2, y, wx1 - 2, y + 1, c)
+    for k in range(3):
+        blob(cv, wx0 + 12 + k * 12, wy0 + 14 + (k % 2) * 6, 5, 3, hexc("#F4F8FA"), rng)
+    cv.rect(wx0 + 2, wy1 - 14, wx1 - 2, wy1 - 2, hexc("#7FA86A"))
+    cv.rect((wx0 + wx1) // 2, wy0 + 1, (wx0 + wx1) // 2 + 1, wy1 - 1, hexc("#7A6A55"))
+    cv.rect(wx0 + 1, (wy0 + wy1) // 2, wx1 - 1, (wy0 + wy1) // 2 + 1, hexc("#7A6A55"))
+    for cx in (wx0 - 3, wx1 - 4):
+        cv.rect(cx, wy0 - 2, cx + 7, wy1 + 4, hexc("#D9B98A"))
+        for yy in range(wy0 - 2, wy1 + 4, 3):
+            cv.set(cx + 2, yy, hexc("#C4A374"))
+            cv.set(cx + 5, yy + 1, hexc("#C4A374"))
+    cv.rect(wx0 - 6, wy0 - 4, wx1 + 6, wy0 - 2, hexc("#6E5A42"))
+
+    bx0, by0, bx1, by1 = 72, 22, 252, 100
+    outline_rect(cv, bx0 - 4, by0 - 4, bx1 + 4, by1 + 4, hexc("#8A6444"), hexc("#3E2B1E"))
+    cv.rect(bx0, by0, bx1, by1, hexc("#2F4A3A"))
+    for _ in range(9):
+        blob(cv, rng.randrange(bx0 + 6, bx1 - 6), rng.randrange(by0 + 6, by1 - 6), rng.randint(5, 12), rng.randint(2, 4),
+             hexc("#36523F"), rng)
+    chalk = hexc("#EEEBDD")
+    title = "KEWIRAUSAHAAN"
+    text(cv, (bx0 + bx1 - text_width(title)) // 2, by0 + 8, title, chalk)
+    cv.rect((bx0 + bx1 - text_width(title)) // 2, by0 + 17, (bx0 + bx1 + text_width(title)) // 2, by0 + 18, hexc("#CFCBBB"))
+    sub = "BANGUN BISNIS NYATA"
+    text(cv, bx0 + 8, by0 + 26, sub, hexc("#F2D58A"))
+    for i, h in enumerate((10, 16, 24)):
+        x = bx0 + 128 + i * 12
+        cv.rect(x, by1 - 10 - h, x + 7, by1 - 10, chalk)
+        cv.rect(x + 1, by1 - 9 - h, x + 6, by1 - 11, hexc("#2F4A3A"))
+    for k in range(34):
+        cv.set(bx0 + 124 + k, by1 - 14 - k * 2 // 3, hexc("#F2D58A"))
+    for k in range(4):
+        cv.set(bx0 + 157 - k, by1 - 36 + k, hexc("#F2D58A"))
+        cv.set(bx0 + 157 - k, by1 - 36 - k + 1, hexc("#F2D58A"))
+    for row, ln in enumerate((52, 40, 46, 30)):
+        y = by0 + 40 + row * 8
+        cv.rect(bx0 + 10, y, bx0 + 10 + ln, y + 1, hexc("#CFCBBB"))
+        cv.set(bx0 + 7, y, chalk)
+    cv.rect(bx0 - 2, by1 + 4, bx1 + 2, by1 + 7, hexc("#6E4E36"))
+    for cx in (bx0 + 20, bx0 + 30, bx1 - 40):
+        cv.rect(cx, by1 + 3, cx + 5, by1 + 4, chalk)
+
+    cx0, cy0 = 290, 30
+    for y in range(-9, 10):
+        for x in range(-9, 10):
+            d = x * x + y * y
+            if d <= 81:
+                cv.set(cx0 + x, cy0 + y, hexc("#3E2B1E") if d > 64 else hexc("#F6F1E6"))
+    cv.rect(cx0, cy0 - 6, cx0 + 1, cy0 + 1, hexc("#2E2620"))
+    cv.rect(cx0, cy0, cx0 + 5, cy0 + 1, hexc("#2E2620"))
+    outline_rect(cv, 266, 50, 312, 96, hexc("#C49A62"), hexc("#6E4E36"))
+    for nx, ny, col in ((270, 54, "#F4F0E2"), (286, 56, "#F2D58A"), (298, 54, "#E9B7A6"), (274, 74, "#BFD9EE"), (292, 72, "#F4F0E2")):
+        cv.rect(nx, ny, nx + 11, ny + 13, hexc(col))
+        cv.set(nx + 5, ny + 1, hexc("#C8382E"))
+        for k in range(3):
+            cv.rect(nx + 2, ny + 4 + k * 3, nx + 9, ny + 5 + k * 3, hexc("#8C8270"))
+
+    dx0, dy0, dx1 = 200, 108, 262
+    outline_rect(cv, dx0, dy0, dx1, dy0 + 5, hexc("#9C7652"), hexc("#3E2B1E"))
+    outline_rect(cv, dx0 + 2, dy0 + 5, dx1 - 2, 140, hexc("#7A5A3E"), hexc("#3E2B1E"))
+    cv.rect(dx0 + 6, dy0 + 10, dx1 - 6, dy0 + 11, hexc("#5E432E"))
+    outline_rect(cv, dx0 + 8, dy0 - 6, dx0 + 22, dy0, hexc("#C8382E"), hexc("#3A1A14"))
+    outline_rect(cv, dx0 + 10, dy0 - 10, dx0 + 24, dy0 - 6, hexc("#3E6E9E"), hexc("#1E2E44"))
+    outline_rect(cv, dx1 - 26, dy0 - 9, dx1 - 8, dy0, hexc("#2E2A28"), hexc("#141210"))
+    cv.rect(dx1 - 24, dy0 - 7, dx1 - 10, dy0 - 2, hexc("#7FB3D9"))
+    cv.rect(dx1 - 28, dy0 - 1, dx1 - 6, dy0, hexc("#4A4644"))
+
+    for i, sx in enumerate(range(18, W, 76)):
+        top = 152
+        cv.rect(sx + 8, top + 9, sx + 10, H, hexc("#6E6A66"))
+        cv.rect(sx + 50, top + 9, sx + 52, H, hexc("#6E6A66"))
+        outline_rect(cv, sx, top, sx + 60, top + 9, hexc("#B98A5C"), hexc("#3E2B1E"))
+        cv.rect(sx + 1, top + 1, sx + 59, top + 2, hexc("#D3A574"))
+        outline_rect(cv, sx + 18, top + 13, sx + 42, H, hexc("#4E6E9A"), hexc("#1E2E44"))
+        cv.rect(sx + 20, top + 15, sx + 40, top + 16, hexc("#6A8CB8"))
+        if i % 2 == 0:
+            outline_rect(cv, sx + 6, top - 4, sx + 20, top, hexc("#F4F0E2"), hexc("#8C8270"))
+    save_resource(cv, "campus")
 
 
 def menu(rng):
@@ -510,4 +628,5 @@ if __name__ == "__main__":
     resto(random.Random(seed + 2))
     home(random.Random(seed + 3))
     menu(random.Random(seed + 4))
+    campus(random.Random(seed + 5))
     print("tiles ->", os.path.normpath(OUT))

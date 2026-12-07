@@ -1,5 +1,39 @@
 # Changelog
 
+## Tahap 5: Game feel dan UI/UX (7 Desember 2026)
+
+### Gerak dan umpan balik
+
+- Pemain berhenti lebih cepat saat tombol dilepas (perlambatan 70, percepatan 40).
+- Penggorengan: saat sisa waktu aman di bawah 30%, bar berkedip merah, ada bunyi
+  peringatan, dan penggorengan bergetar sekali, sebelum ayam gosong.
+- Pelanggan: saat kesabaran di bawah 25%, ada bunyi peringatan, gelembung
+  tersentak lalu bergetar terus sampai dilayani atau pergi.
+- Panel (briefing, laporan, toko, jeda, dialog) muncul dengan animasi pop
+  `UIPop` (0,2 detik, ease-out-back), tetap jalan saat game dijeda.
+
+### Tutorial bertahap Arc 1
+
+- Petunjuk sekali muncul saat pertama kali terjadi: pelanggan memesan, memegang
+  ayam mentah, ayam matang, ayam hampir gosong, memegang ayam goreng, memegang
+  geprek, piring siap antar, pelanggan hampir pergi. Hanya di Arc 1, tersimpan
+  di save (`hintsSeen`) supaya tidak berulang.
+- Briefing Hari 1 sampai 5 di Arc 1 memuat satu tips yang naik bertahap
+  (timing PAS, prioritas pelanggan, persiapan jam sibuk, toko dan resep malam,
+  target arc).
+
+### UI/UX
+
+- Slot "Tangan kosong" disembunyikan; slot bawaan muncul dengan pop hanya saat
+  memegang sesuatu.
+- Notifikasi dipindah dari tengah atas (menutupi dapur) ke bawah tengah, di atas
+  kartu pesanan.
+- Ikon jam berubah jingga saat sore dan menjadi bulan menjelang tutup.
+- Tombol interaksi sentuh meredup saat pemain memakai keyboard, kembali penuh
+  saat layar disentuh.
+- Adegan kampus (pembuka dan penutup) memakai latar kelas pixel art: papan tulis
+  "KEWIRAUSAHAAN / BANGUN BISNIS NYATA", meja dosen, bangku, jendela, jam.
+
 ## Tahap 4: Polish visual (7 Desember 2026)
 
 Sebelum dan sesudah: `Screenshots/Audit20261207/` dan `Screenshots/Tahap4/`.

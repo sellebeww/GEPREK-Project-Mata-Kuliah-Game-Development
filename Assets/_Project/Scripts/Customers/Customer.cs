@@ -24,6 +24,7 @@ namespace Geprek.Customers
         [Header("Komponen")]
         [SerializeField] CharacterAnimator animator;
         [SerializeField] OrderBubble bubble;
+        bool _patienceWarned;
         [SerializeField] SortingByY sorting;
         [Tooltip("Cincin di kaki pelanggan saat pemain cukup dekat untuk mengantar pesanan.")]
         [SerializeField] SpriteRenderer highlightGlow;
@@ -136,6 +137,8 @@ namespace Geprek.Customers
             State = CustomerState.Waiting;
             animator?.SetPose(CharacterPose.Seated);
             bubble?.ShowOrder(Order.icon);
+            _patienceWarned = false;
+            _game?.HintOnce("pesanan", "Pelanggan memesan! Lihat gelembungnya, lalu mulai dari KULKAS AYAM.");
             Audio.AudioManager.Play(SfxId.Notify);
             JuiceDirector.DoPunch(bubble != null ? bubble.transform : transform, 0.25f);
         }
@@ -154,6 +157,13 @@ namespace Geprek.Customers
                 case CustomerState.Waiting:
                     _patience -= Time.deltaTime;
                     bubble?.SetPatience(PatienceLeft);
+                    if (PatienceLeft < 0.25f && !_patienceWarned)
+                    {
+                        _patienceWarned = true;
+                        Audio.AudioManager.Play(SfxId.Notify);
+                        JuiceDirector.DoPunch(bubble != null ? bubble.transform : transform, 0.3f);
+                        _game?.HintOnce("sabar", "Ada pelanggan yang hampir pergi! Dahulukan yang bar-nya merah.");
+                    }
                     IdleLookAround();
                     if (_patience <= 0f) EnterAngry();
                     break;

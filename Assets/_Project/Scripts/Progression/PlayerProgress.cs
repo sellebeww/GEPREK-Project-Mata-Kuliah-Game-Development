@@ -34,6 +34,7 @@ namespace Geprek.Progression
         public List<StaffMember> staff = new();
         public List<BranchInfo> branches = new();
         public List<string> parentTopicsSeen = new();
+        public List<string> hintsSeen = new();
 
         // ---- hasil kegiatan medsos semalam, dipakai untuk hari berikutnya ----
         [Tooltip("Tambahan jumlah pelanggan besok, 0.12 berarti +12%.")]
