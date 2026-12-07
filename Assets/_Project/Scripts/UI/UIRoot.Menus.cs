@@ -158,9 +158,9 @@ namespace Geprek.UI
             var body = UIFactory.Label("Body", content,
                 "<b>GEPREK!</b>\nProyek mata kuliah Game Development\n\n" +
                 "<b>Tim</b>\nGading  ·  Naufal  ·  Vassel  ·  Farrell\n\n" +
-                "<b>Gambar</b>\nSheet karakter, perabot, dan makanan milik tim.\n" +
-                "Lantai, dinding, latar menu, dan kelas digambar lewat kode oleh tim.\n\n" +
-                "<b>Suara</b>\nSemua musik dan efek disintesis sendiri oleh tim.\n\n" +
+                "<b>Gambar</b>\nKarakter, perabot, dan makanan dari sheet sprite.\n" +
+                "Lantai, dinding, latar menu, dan kelas digambar lewat kode.\n\n" +
+                "<b>Suara</b>\nSemua musik dan efek disintesis lewat kode.\n\n" +
                 "Dibuat dengan Unity 6.",
                 UIStyle.FontBody, UIStyle.Ink, TextAnchor.UpperCenter);
             UIFactory.Anchor(body.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -8f), new Vector2(580f, 320f));

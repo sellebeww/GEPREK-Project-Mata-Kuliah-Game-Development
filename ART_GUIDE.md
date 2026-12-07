@@ -23,7 +23,7 @@ ikuti elemen terdekat di tabel bawah.
 
 | Elemen | Sumber |
 |---|---|
-| Stasiun dapur, meja, kursi, dekorasi | `Household.png`, `Environment.png` (sheet tim, pixel art bergaris luar) |
+| Stasiun dapur, meja, kursi, dekorasi | `Household.png`, `Environment.png` (pixel art bergaris luar) |
 | Makanan dan 8 menu | `Foods.png` |
 | Pemain, keluarga, staf, 9 tipe pelanggan | `Character 1.png`, `Character 2.png` (4 arah, animasi jalan) |
 | Lantai, dinding, meja dapur per tingkat, rumah, latar menu | `Tools/pixel_tiles.py`, 32 piksel per unit, dibesarkan 4 kali dengan filter Point |

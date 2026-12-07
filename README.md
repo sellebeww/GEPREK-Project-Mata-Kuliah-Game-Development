@@ -11,7 +11,6 @@ lalu membuka restoran dengan cabang, dalam tiga arc berisi lima hari.
 
 - **Engine:** Unity 6000.5.9f1, URP 2D, Input System baru
 - **Scene utama:** `Assets/_Project/Scenes/Main.unity`
-- **Audit terbaru:** [AUDIT.md](AUDIT.md)
 - **Panduan art:** [ART_GUIDE.md](ART_GUIDE.md)
 - **Riwayat perubahan:** [CHANGELOG.md](CHANGELOG.md)
 - **Asal aset:** [CREDITS.md](CREDITS.md)

@@ -118,7 +118,7 @@ Sebelum dan sesudah: `Screenshots/Audit20261207/` dan `Screenshots/Tahap4/`.
   Warung (semen retak, plester berpita hijau, kayu tua), Ruko (papan kayu madu,
   keramik krem), Restoran (marmer krem, marmer hitam berlis emas), dan rumah
   (tegel dua warna, dinding hijau pupus).
-- Perabot render Blender diganti sprite pixel tim: meja dan kursi berbeda per
+- Perabot render Blender diganti sprite pixel: meja dan kursi berbeda per
   tingkat.
 - Pita zona berwarna dan teks zona samar di lantai dapur dihapus.
 - Jam dinding dipindah ke dinding (sebelumnya menimpa kulkas), piala dan alat
@@ -130,7 +130,7 @@ Sebelum dan sesudah: `Screenshots/Audit20261207/` dan `Screenshots/Tahap4/`.
 
 ### Karakter
 
-- Kembali ke sheet pixel tim dengan animasi jalan 4 arah. Sembilan tipe
+- Kembali ke sheet pixel dengan animasi jalan 4 arah. Sembilan tipe
   pelanggan kini sembilan sosok berbeda (sebelumnya tiga skin dipakai
   bergantian).
 - Pelanggan duduk di belakang meja menghadap kamera; kaki tertutup meja.
@@ -249,8 +249,7 @@ Screenshot lama (`Screenshots/`), diganti `Screenshots/Audit20261207/`:
 
 Cadangan dan sumber yang sudah diganti:
 - `ArtSource/Backups/Main-before-reference-20261001-091719.unity`
-- `ArtSource/ReferenceWorld_AI_original/` (`geprek_menu_warung.png`,
-  `restaurant.png`, `ruko.png`, `warung.png`)
+- Gambar sumber lama untuk lukisan lokasi dan menu (4 berkas)
 
 Salinan ganda mockup di akar repo (aslinya tetap di `ArtSource/Aset/CustomerTiers/`):
 - `Aset Kaya (1).png`, `Aset Menengah (1).png`, `Aset Miskin (1).png`,
@@ -308,4 +307,4 @@ jadi tidak bisa lagi berbeda dengan efek sebenarnya.
 
 ## Tahap 1: Audit (7 Desember 2026)
 
-- `AUDIT.md`, `ART_GUIDE.md`, `Screenshots/Audit20261207/`.
+- `ART_GUIDE.md`, `Screenshots/Audit20261207/`.
