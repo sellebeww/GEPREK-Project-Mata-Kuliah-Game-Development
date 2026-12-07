@@ -19,7 +19,8 @@ Gading, Naufal, Vassel, Farrell. Proyek mata kuliah Game Development.
 ## Audio
 
 Seluruh musik, ambience, dan efek suara disintesis sederhana oleh tim
-(`Assets/_Project/Audio/`). Tidak ada rekaman pihak ketiga.
+(`Assets/_Project/Audio/`). Tidak ada rekaman pihak ketiga. Bel pesanan, denting
+bintang, suara gosong, dan bip peringatan dibuat oleh `Tools/synth_sfx.py`.
 
 ## Font
 

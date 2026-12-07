@@ -104,7 +104,7 @@ namespace Geprek.Stations
             if (danger && !_warned)
             {
                 _warned = true;
-                Sfx(SfxId.Error);
+                Sfx(SfxId.Warning);
                 JuiceDirector.DoPunch(transform, 0.10f);
                 Game?.HintOnce("hampir_gosong", "Asap mulai keluar! Angkat sekarang sebelum gosong.");
             }
@@ -131,7 +131,7 @@ namespace Geprek.Stations
             if (progressBar != null) progressBar.SetColor(burntColor);
             ShowProgress(1f);
             SetEffect(false);
-            Sfx(SfxId.Error);
+            Sfx(SfxId.Burnt);
 
             if (!_burnAnnounced)
             {

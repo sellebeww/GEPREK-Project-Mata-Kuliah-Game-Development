@@ -139,7 +139,7 @@ namespace Geprek.Customers
             bubble?.ShowOrder(Order.icon);
             _patienceWarned = false;
             _game?.HintOnce("pesanan", "Pelanggan memesan! Lihat gelembungnya, lalu mulai dari KULKAS AYAM.");
-            Audio.AudioManager.Play(SfxId.Notify);
+            Audio.AudioManager.Play(SfxId.Bell);
             JuiceDirector.DoPunch(bubble != null ? bubble.transform : transform, 0.25f);
         }
 
@@ -160,7 +160,7 @@ namespace Geprek.Customers
                     if (PatienceLeft < 0.25f && !_patienceWarned)
                     {
                         _patienceWarned = true;
-                        Audio.AudioManager.Play(SfxId.Notify);
+                        Audio.AudioManager.Play(SfxId.Warning);
                         JuiceDirector.DoPunch(bubble != null ? bubble.transform : transform, 0.3f);
                         _game?.HintOnce("sabar", "Ada pelanggan yang hampir pergi! Dahulukan yang bar-nya merah.");
                     }

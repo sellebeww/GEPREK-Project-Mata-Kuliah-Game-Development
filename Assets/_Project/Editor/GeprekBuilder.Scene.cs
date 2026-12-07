@@ -161,6 +161,10 @@ namespace Geprek.EditorTools
                 (SfxId.CustomerAngry, "sfx_customer_angry", 0.55f),
                 (SfxId.DayEnd, "sfx_day_end", 0.70f),
                 (SfxId.Sleep, "sfx_sleep", 0.60f),
+                (SfxId.Bell, "sfx_bell", 0.55f),
+                (SfxId.Star, "sfx_star", 0.60f),
+                (SfxId.Burnt, "sfx_burnt", 0.65f),
+                (SfxId.Warning, "sfx_warning", 0.45f),
             };
 
             var so = new SerializedObject(manager);

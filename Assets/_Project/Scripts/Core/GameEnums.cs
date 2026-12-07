@@ -84,6 +84,7 @@ namespace Geprek.Core
     public enum SfxId
     {
         Click, Pickup, Drop, Sizzle, Geprek, Plate, Serve, Coin,
-        Error, Levelup, Upgrade, Notify, CustomerAngry, DayEnd, Sleep
+        Error, Levelup, Upgrade, Notify, CustomerAngry, DayEnd, Sleep,
+        Bell, Star, Burnt, Warning
     }
 }

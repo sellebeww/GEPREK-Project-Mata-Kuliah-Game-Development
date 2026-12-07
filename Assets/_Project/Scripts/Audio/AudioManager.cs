@@ -55,13 +55,14 @@ namespace Geprek.Audio
                 musicVolume = Mathf.Clamp01(value);
                 if (musicSource != null) musicSource.volume = musicVolume;
                 PlayerPrefs.SetFloat(MusicKey, musicVolume);
+                PlayerPrefs.Save();
             }
         }
 
         public float SfxVolume
         {
             get => sfxVolume;
-            set { sfxVolume = Mathf.Clamp01(value); PlayerPrefs.SetFloat(SfxKey, sfxVolume); }
+            set { sfxVolume = Mathf.Clamp01(value); PlayerPrefs.SetFloat(SfxKey, sfxVolume); PlayerPrefs.Save(); }
         }
 
         const string MusicKey = "geprek.vol.music";
@@ -121,12 +122,19 @@ namespace Geprek.Audio
         {
             GameEvents.StateChanged += OnStateChanged;
             GameEvents.QueueChanged += OnQueueChanged;
+            GameEvents.LunchRushChanged += OnRush;
         }
+
+        const float RushTempo = 1.12f;
+        float _musicPitch = 1f;
+
+        void OnRush(bool active) => _musicPitch = active ? RushTempo : 1f;
 
         void OnDisable()
         {
             GameEvents.StateChanged -= OnStateChanged;
             GameEvents.QueueChanged -= OnQueueChanged;
+            GameEvents.LunchRushChanged -= OnRush;
         }
 
         /// <summary>Keramaian terdengar lebih penuh saat ruangan memang ramai.</summary>
@@ -139,6 +147,8 @@ namespace Geprek.Audio
 
         void Update()
         {
+            if (musicSource != null)
+                musicSource.pitch = Mathf.MoveTowards(musicSource.pitch, _musicPitch, Time.unscaledDeltaTime * 0.25f);
             if (crowdSource == null) return;
             _crowdCurrent = Mathf.MoveTowards(_crowdCurrent, _crowdTarget, Time.unscaledDeltaTime * 0.6f);
             crowdSource.volume = _crowdCurrent * ambienceVolume * 0.9f;
@@ -147,6 +157,7 @@ namespace Geprek.Audio
 
         void OnStateChanged(GameState from, GameState to)
         {
+            if (to is not (GameState.DayOperating or GameState.DayClosing or GameState.Paused)) _musicPitch = 1f;
             switch (to)
             {
                 case GameState.MainMenu:
@@ -179,9 +190,9 @@ namespace Geprek.Audio
             musicSource.Play();
         }
 
-        public static void Play(SfxId id) => Instance?.PlaySfx(id);
+        public static void Play(SfxId id, float pitch = 1f) => Instance?.PlaySfx(id, pitch);
 
-        public void PlaySfx(SfxId id)
+        public void PlaySfx(SfxId id, float pitch = 1f)
         {
             if (!_map.TryGetValue(id, out var entry) || entry.clip == null || _voices == null) return;
 
@@ -190,7 +201,7 @@ namespace Geprek.Audio
 
             src.clip = entry.clip;
             src.volume = entry.volume * sfxVolume;
-            src.pitch = 1f + UnityEngine.Random.Range(-entry.pitchJitter, entry.pitchJitter);
+            src.pitch = pitch + UnityEngine.Random.Range(-entry.pitchJitter, entry.pitchJitter);
             src.Play();
         }
     }

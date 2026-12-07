@@ -214,7 +214,8 @@ Assets/_Project/
 
 Tekstur lantai, dinding, meja dapur, dan latar menu digambar oleh
 `python3 Tools/pixel_tiles.py` (Python 3 tanpa pustaka tambahan). Jalankan ulang
-hanya kalau ingin mengubah gambarnya.
+hanya kalau ingin mengubah gambarnya. Empat efek suara tambahan (bel, bintang,
+gosong, peringatan) dibuat dengan cara yang sama oleh `python3 Tools/synth_sfx.py`.
 
 Lalu dua menu di menubar Unity, dijalankan berurutan **saat tidak sedang Play**:
 

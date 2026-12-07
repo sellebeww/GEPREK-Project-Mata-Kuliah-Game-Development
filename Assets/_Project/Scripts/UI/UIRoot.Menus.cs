@@ -340,10 +340,21 @@ namespace Geprek.UI
             UIFactory.Anchor(next.image.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 14f), new Vector2(320f, 58f));
         }
 
+        System.Collections.IEnumerator PlayStars(int count)
+        {
+            yield return new WaitForSecondsRealtime(0.6f);
+            for (int i = 0; i < count; i++)
+            {
+                Audio.AudioManager.Play(SfxId.Star, 1f + i * 0.12f);
+                yield return new WaitForSecondsRealtime(0.28f);
+            }
+        }
+
         void OnDayEnded(DayStats s)
         {
             if (_reportTitle == null) return;
             Audio.AudioManager.Play(SfxId.DayEnd);
+            StartCoroutine(PlayStars(s.stars));
             _reportTitle.text = $"Laporan Hari {s.dayNumber}";
             _reportGrade.text = s.Grade;
             _reportGradeBg.color = s.TargetMet ? UIStyle.Gold : new Color(0.80f, 0.55f, 0.50f);

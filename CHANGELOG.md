@@ -1,5 +1,21 @@
 # Changelog
 
+## Tahap 6: Audio (7 Desember 2026)
+
+- Musik jualan naik tempo 12% dengan transisi halus selama jam sibuk, lalu
+  kembali normal; reset saat keluar dari jam operasional.
+- Empat SFX baru dari `Tools/synth_sfx.py`: bel meja saat pelanggan memesan
+  (sebelumnya bunyi notifikasi umum), denting bintang di laporan harian (satu
+  per bintang, nadanya naik), suara gosong (sebelumnya bunyi error), dan bip
+  peringatan sebelum gosong serta sebelum pelanggan pergi.
+- `AudioManager.Play` menerima nada opsional.
+- Volume musik dan SFX sudah terpisah dan tersimpan di PlayerPrefs sejak
+  sebelumnya (catatan di `AUDIT.md` keliru); kini ditulis ke disk setiap kali
+  diubah.
+- Daftar SFX lengkap: klik, ambil, taruh, desis goreng, geprek, piring, saji,
+  koin, error, naik level, upgrade, notifikasi, pelanggan marah, tutup hari,
+  tidur, bel, bintang, gosong, peringatan.
+
 ## Tahap 5: Game feel dan UI/UX (7 Desember 2026)
 
 ### Gerak dan umpan balik
