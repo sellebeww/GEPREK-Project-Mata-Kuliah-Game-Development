@@ -65,17 +65,8 @@ namespace Geprek.EditorTools
         public static Sprite Ui(string fileName) =>
             AssetDatabase.LoadAssetAtPath<Sprite>($"{UiDir}/{fileName}.png");
 
-        /// <summary>
-        /// Sprite hasil render Blender (BlenderSource/ -> Art/Blender/), atau null bila belum ada.
-        /// </summary>
-        public static Sprite Bl(string fileName) =>
-            AssetDatabase.LoadAssetAtPath<Sprite>($"{Root}/Art/Blender/{fileName}.png");
-
-        /// <summary>Perabot: pakai versi Blender kalau ada, kalau tidak sprite Household.</summary>
-        public static Sprite Furn(string n) => Bl(n) != null ? Bl(n) : House(n);
-
-        /// <summary>Lantai/dinding: versi Blender kalau ada, kalau tidak tekstur prosedural di Art/UI.</summary>
-        public static Sprite Surface(string n) => Bl(n) != null ? Bl(n) : Ui(n);
+        public static Sprite Tile(string fileName) =>
+            AssetDatabase.LoadAssetAtPath<Sprite>($"{TileArtImporter.Folder}{fileName}.png");
 
         public static AudioClip Sfx(string n) =>
             AssetDatabase.LoadAssetAtPath<AudioClip>($"{Root}/Audio/SFX/{n}.wav");

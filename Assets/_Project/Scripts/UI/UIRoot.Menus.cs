@@ -40,7 +40,7 @@ namespace Geprek.UI
             var bg = UIFactory.Raw("Bg", _menuPanel, new Color(0.12f, 0.07f, 0.04f));
             UIFactory.Stretch(bg.rectTransform);
 
-            var artwork = Resources.Load<Texture2D>("Art/geprek_menu_warung");
+            var artwork = Resources.Load<Texture2D>("Art/menu_warung");
             if (artwork != null)
             {
                 var artRect = UIFactory.Rect("WarungIllustration", bg.transform);
@@ -480,19 +480,9 @@ namespace Geprek.UI
 
         // ---------------------------------------------------------------- dialog
 
-        Image _nightConversationArt;
-
         void BuildDialogue()
         {
             _dialoguePanel = NewPanel("Dialogue");
-            _nightConversationArt = UIFactory.Raw("FamilyEvening", _dialoguePanel, Color.white);
-            UIFactory.Stretch(_nightConversationArt.rectTransform);
-            _nightConversationArt.sprite = Resources.Load<Sprite>("Art/ReferenceWorld/home");
-            _nightConversationArt.raycastTarget = false;
-            var artFit = _nightConversationArt.gameObject.AddComponent<AspectRatioFitter>();
-            artFit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
-            artFit.aspectRatio = 16f / 9f;
-            _nightConversationArt.gameObject.SetActive(false);
 
             var box = UIFactory.Panel("Box", _dialoguePanel, UIStyle.Panel);
             UIFactory.Anchor(box.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 120f), new Vector2(820f, 220f));
@@ -513,7 +503,6 @@ namespace Geprek.UI
         void ShowDialogue(string speaker, string body, Sprite icon)
         {
             if (_dialoguePanel == null) return;
-            _nightConversationArt.gameObject.SetActive((speaker == "Ibu" || speaker == "Ayah") && _nightConversationArt.sprite != null);
             _dialogueSpeaker.text = speaker;
             _dialogueBody.text = body;
             if (_dialogueIcon != null)

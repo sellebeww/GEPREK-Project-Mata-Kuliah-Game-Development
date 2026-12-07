@@ -35,4 +35,28 @@ MonoBehaviour:
   maxLevel: 12
   promoCost: 12000
   promoReputationGain: 0.12
+  vloggerCost: 40000
+  postReputationGain: 0.03
+  promoCustomerBonus: 0.12
+  discountCustomerBonus: 0.25
+  discountPriceScale: 0.82
   reputationToCustomerBonus: 0.55
+  perfectFryWindow: 0.45
+  fatherGift: 25000
+  staffSalary: 15000
+  staffMaxCount: 4
+  staffMaxLevel: 5
+  staffHireBase: 90000
+  staffHireGrowth: 1.55
+  staffUpgradeBase: 45000
+  staffUpgradeGrowth: 1.7
+  branchOpenBase: 260000
+  branchOpenGrowth: 1.75
+  branchBaseIncome: 32000
+  branchMaxLevel: 4
+  branchMaxStaff: 4
+  branchUpgradeBase: 120000
+  branchUpgradeGrowth: 1.8
+  branchStaffCostBase: 25000
+  branchCostPerLevel: 8000
+  branchCostPerStaff: 6000

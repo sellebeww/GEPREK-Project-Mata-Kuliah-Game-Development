@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Geprek.Data.CustomerTypeDef
   id: remaja
   displayName: Remaja
-  skin: {fileID: 11400000, guid: 03617e00fa40949d8b2e15dfd55b821d, type: 2}
+  skin: {fileID: 11400000, guid: a3d33b4cb29a94600b05c2ebf630188d, type: 2}
   patienceMultiplier: 0.95
   payMultiplier: 0.95
   spawnWeight: 1.2

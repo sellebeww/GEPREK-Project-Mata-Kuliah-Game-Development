@@ -19,6 +19,26 @@ ikuti elemen terdekat di tabel bawah.
 | `Assets/_Project/Art/Sprites/Character 1.png`, `Character 2.png` | Sheet karakter 8 arah per baris | Pemain, pelanggan, keluarga, staf |
 | `ArtSource/Aset/WarungPhase2/*` | Balon pesanan, wajah mood, bingkai kesabaran, papan menu | UI dunia |
 
+## Aset yang dipakai di game
+
+| Elemen | Sumber |
+|---|---|
+| Stasiun dapur, meja, kursi, dekorasi | `Household.png`, `Environment.png` (sheet tim, pixel art bergaris luar) |
+| Makanan dan 8 menu | `Foods.png` |
+| Pemain, keluarga, staf, 9 tipe pelanggan | `Character 1.png`, `Character 2.png` (4 arah, animasi jalan) |
+| Lantai, dinding, meja dapur per tingkat, rumah, latar menu | `Tools/pixel_tiles.py`, 32 piksel per unit, dibesarkan 4 kali dengan filter Point |
+
+| Tingkat | Lantai makan | Dapur | Dinding | Meja dapur | Meja dan kursi |
+|---|---|---|---|---|---|
+| Warung | semen bernoda, retak | keramik kusam | plester + pita hijau | kayu tua | `table_wood`/`table_round` + `stool_red` |
+| Ruko | papan kayu madu | keramik krem | krem + lis kayu | kayu madu | `table_modern`/`table_round_modern` + `chair_wood_a` |
+| Restoran | marmer krem | marmer krem kecil | marmer krem + lis emas | marmer hitam + lis emas | `table_marble` + `chair_cream` |
+
+Tipe pelanggan dan sosoknya: anak sekolah (kemeja putih), remaja (kaus oranye),
+ibu muda (hijab hijau), driver ojol (helm hijau), karyawan (cardigan ungu),
+kakek (kacamata, kemeja zaitun), nenek (sanggul, jaket merah muda), dosen (batik
+biru, kacamata), food vlogger (blazer teal).
+
 ## Gaya dasar
 
 - **Pixel art painterly, tampak atas 3/4.** Benda terlihat dari depan-atas, sisi

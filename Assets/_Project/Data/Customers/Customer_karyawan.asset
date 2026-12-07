@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Geprek.Data.CustomerTypeDef
   id: karyawan
   displayName: Karyawan
-  skin: {fileID: 11400000, guid: 03617e00fa40949d8b2e15dfd55b821d, type: 2}
+  skin: {fileID: 11400000, guid: 403dc21da3f364cf89a1863000796ebc, type: 2}
   patienceMultiplier: 0.85
   payMultiplier: 1.25
   spawnWeight: 1

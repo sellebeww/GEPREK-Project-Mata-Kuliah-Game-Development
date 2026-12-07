@@ -22,7 +22,6 @@ namespace Geprek.Data
         public Sprite seatedRight;
         public Sprite orderingRight;
         public Sprite portrait;
-        public bool illustrated;
 
         public bool IsValid => frames != null && frames.Length >= framesPerDirection * 4;
 

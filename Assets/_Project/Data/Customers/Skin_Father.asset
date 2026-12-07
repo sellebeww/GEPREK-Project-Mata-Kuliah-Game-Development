@@ -30,4 +30,3 @@ MonoBehaviour:
   seatedRight: {fileID: 0}
   orderingRight: {fileID: 0}
   portrait: {fileID: -1123365994, guid: 966e51b23d94e4f7596335f61a8c792b, type: 3}
-  illustrated: 0

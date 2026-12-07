@@ -15,10 +15,9 @@ namespace Geprek.UI
         CanvasGroup _titleGroup;
         float _titleElapsed, _titleDuration;
         const float TitleSlideSeconds = 0.28f;
-        Image _cinematicArt;
         Text _cinematicCaption;
         string _lineText = "";
-        float _lineReveal, _shotTime;
+        float _lineReveal;
 
         /// <summary>
         /// Lapisan adegan cerita: dua bilah hitam di atas-bawah, kotak dialog besar,
@@ -28,13 +27,6 @@ namespace Geprek.UI
         {
             _cutsceneLayer = UIFactory.Rect("Cutscene", _screen);
             UIFactory.Stretch(_cutsceneLayer);
-            _cinematicArt = UIFactory.Raw("IllustratedShot", _cutsceneLayer, Color.white);
-            UIFactory.Stretch(_cinematicArt.rectTransform);
-            _cinematicArt.raycastTarget = false;
-            var fit = _cinematicArt.gameObject.AddComponent<AspectRatioFitter>();
-            fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
-            fit.aspectRatio = 16f / 9f;
-            _cinematicArt.gameObject.SetActive(false);
 
             // bilah sinematik
             _barTop = UIFactory.Raw("BarTop", _cutsceneLayer, Color.black);
@@ -216,12 +208,6 @@ namespace Geprek.UI
 
         void TickCutscene(float dt)
         {
-            _shotTime += dt;
-            if (_cinematicArt != null && _cinematicArt.gameObject.activeSelf)
-            {
-                _cinematicArt.rectTransform.localScale = Vector3.one * (1.025f + .02f * Mathf.Sin(_shotTime * .12f));
-                _cinematicArt.rectTransform.anchoredPosition = new Vector2(Mathf.Sin(_shotTime * .1f) * 9f, 0);
-            }
             if (_cutsceneBox != null && _cutsceneBox.gameObject.activeInHierarchy)
             {
                 _lineReveal = Mathf.Min(_lineText.Length, _lineReveal + dt * 42f);
@@ -248,14 +234,9 @@ namespace Geprek.UI
             else cutscene?.Advance();
         }
 
-        void OnCutsceneIllustration(Sprite art, string caption)
+        void OnCutsceneCaption(string caption)
         {
-            if (_cinematicArt == null) return;
-            _cinematicArt.sprite = art;
-            _cinematicArt.gameObject.SetActive(art != null);
-            if (art != null) _cinematicArt.GetComponent<AspectRatioFitter>().aspectRatio = art.rect.width / art.rect.height;
-            _cinematicCaption.text = caption;
-            _shotTime = 0f;
+            if (_cinematicCaption != null) _cinematicCaption.text = caption;
         }
     }
 }

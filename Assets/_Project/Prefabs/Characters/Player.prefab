@@ -76,7 +76,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0.06, z: 0}
-  m_LocalScale: {x: 0.65, y: 0.5, z: 1}
+  m_LocalScale: {x: 0.9, y: 0.9, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3215475406552908721}
@@ -223,7 +223,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -522244212, guid: 9745990edea894dcd8bcec18308dc046, type: 3}
+  m_Sprite: {fileID: -143049039, guid: 95f61246d96044e4094f1c5d6016ceb5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -247,7 +247,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Geprek.Player.CharacterAnimator
   spriteRenderer: {fileID: 2181618231838390114}
-  skin: {fileID: 11400000, guid: 6afb3ddb15f774443b24d605fb81484b, type: 2}
+  skin: {fileID: 11400000, guid: 7adf4597aa6a94b499bf1b7b9b077ad8, type: 2}
   framesPerSecond: 7
 --- !u!1 &8762343753895332676
 GameObject:

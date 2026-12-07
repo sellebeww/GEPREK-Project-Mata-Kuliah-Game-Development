@@ -38,11 +38,11 @@ namespace Geprek.EditorTools
 
             const float homeWallY = 2.55f;
 
-            Tiled("FloorTerrazzo", floors, Ui("floor_terrazzo"),
+            Tiled("FloorHome", floors, Tile("home_floor"),
                   new Vector3(0f, (HomeMin.y - overscanY + homeWallY) * 0.5f, 0f),
                   new Vector2(w, homeWallY - HomeMin.y + overscanY), FloorOrder);
 
-            Tiled("WallBack", floors, Ui("wall_plaster"),
+            Tiled("WallBack", floors, Tile("home_wall"),
                   new Vector3(0f, (homeWallY + HomeMax.y + overscanY) * 0.5f, 0f),
                   new Vector2(w, HomeMax.y - homeWallY + overscanY), WallOrder);
 
@@ -70,7 +70,7 @@ namespace Geprek.EditorTools
             Deco(decor, "Plant", House("plant_big"), new Vector3(-5.5f, -2.3f, 0f), 1f);
             Deco(decor, "Slippers", Env("slippers"), new Vector3(5.2f, -2.6f, 0f), 0.6f);
             Deco(decor, "Lamp", House("floor_lamp"), new Vector3(5.5f, 0.9f, 0f), 0.95f);
-            Deco(decor, "Door", House("door_wood"), new Vector3(-6.0f, 0.2f, 0f), 1f, DecorOrder);
+            Deco(decor, "Door", House("door_wood"), new Vector3(-6.0f, 2.5f, 0f), 1f, DecorOrder);
         }
 
         static void BuildHomeStations(Transform root, NightManager night)
@@ -94,10 +94,13 @@ namespace Geprek.EditorTools
                   Env("desk_study"), new Vector3(2.6f, 0.4f, 0f), 1f);
 
             Night(stations, night, NightAction.SocialMedia, "Handphone", "Pasang promosi medsos",
-                  Env("laptop_chart"), new Vector3(-3.2f, 0.3f, 0f), 0.9f);
+                  House("desk_laptop"), new Vector3(-3.2f, 0.3f, 0f), 0.95f);
 
-            Night(stations, night, NightAction.Branches, "MonitorCabang", "Pantau cabang",
-                  Env("monitor_branch"), new Vector3(4.6f, 0.4f, 0f), 0.9f);
+            var branches = Night(stations, night, NightAction.Branches, "MonitorCabang", "Pantau cabang",
+                  House("nightstand"), new Vector3(4.6f, 0.4f, 0f), 0.95f);
+            var monitor = Deco(branches.transform, "Monitor", Env("monitor_branch"), new Vector3(0f, 0.55f, 0f), 0.7f);
+            SetField(monitor.GetComponent<SortingByY>(), "pivotOffset", -0.56f);
+            SetField(monitor.GetComponent<SortingByY>(), "orderBias", 5);
         }
 
         static NightStation Night(Transform parent, NightManager manager, NightAction action,

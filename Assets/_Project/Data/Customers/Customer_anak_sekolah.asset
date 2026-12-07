@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Geprek.Data.CustomerTypeDef
   id: anak_sekolah
   displayName: Anak Sekolah
-  skin: {fileID: 11400000, guid: a16f3037d14d74d418020e248a4a0c37, type: 2}
+  skin: {fileID: 11400000, guid: b63fa26562f7e4158a05599d4ef0ce82, type: 2}
   patienceMultiplier: 1.15
   payMultiplier: 0.85
   spawnWeight: 1.3

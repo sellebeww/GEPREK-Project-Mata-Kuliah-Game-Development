@@ -245,6 +245,7 @@ namespace Geprek.UI
 
         void OnDayProgress(float t)
         {
+            _dayT = t;
             if (_dayFill != null) _dayFill.fillAmount = t;
             if (_clockText != null && Game != null)
                 _clockText.text = MathUtil.ToGameClock(t, Game.Config.openHour, Game.Config.closeHour);

@@ -31,7 +31,7 @@ namespace Geprek.Core
     public class BeatFade : Beat { public bool toBlack; public float duration = 0.45f; }
     public class BeatLocation : Beat { public LocationId location; }
     public class BeatFocus : Beat { public Vector3? point; }
-    public class BeatIllustration : Beat { public string asset, caption; }
+    public class BeatCaption : Beat { public string caption; }
 
     /// <summary>
     /// Pemutar adegan cerita. Menjalankan daftar perintah satu per satu dan
@@ -49,7 +49,7 @@ namespace Geprek.Core
         public event Action TitleHidden;
         public event Action<bool, float> FadeRequested;          // ke hitam?, durasi
         public event Action<bool> CutsceneActiveChanged;
-        public event Action<Sprite, string> IllustrationChanged;
+        public event Action<string> CaptionChanged;
 
         public bool IsPlaying { get; private set; }
 
@@ -73,9 +73,8 @@ namespace Geprek.Core
             {
                 switch (beat)
                 {
-                    case BeatIllustration art:
-                        IllustrationChanged?.Invoke(string.IsNullOrEmpty(art.asset) ? null :
-                            Resources.Load<Sprite>("Art/ReferenceWorld/" + art.asset), art.caption);
+                    case BeatCaption c:
+                        CaptionChanged?.Invoke(c.caption);
                         break;
                     case BeatFade f:
                         FadeRequested?.Invoke(f.toBlack, f.duration);
@@ -111,7 +110,7 @@ namespace Geprek.Core
             }
 
             cameraFollow?.FocusOn(null);
-            IllustrationChanged?.Invoke(null, "");
+            CaptionChanged?.Invoke("");
             IsPlaying = false;
             CutsceneActiveChanged?.Invoke(false);
             onComplete?.Invoke();
@@ -131,7 +130,7 @@ namespace Geprek.Core
         static Beat Wait(float s) => new BeatWait { seconds = s };
         static Beat Go(LocationId l) => new BeatLocation { location = l };
         static Beat Focus(Vector3? p) => new BeatFocus { point = p };
-        static Beat Art(string asset, string caption = "") => new BeatIllustration { asset = asset, caption = caption };
+        static Beat Caption(string text) => new BeatCaption { caption = text };
 
         IEnumerable<Beat> Script(CutsceneId id) => id switch
         {
@@ -197,8 +196,7 @@ namespace Geprek.Core
             var aku = Face(database != null ? database.playerSkin : null);
 
             yield return Fade(true, 0.01f);
-            yield return Art("campus", "KAMPUS  /  Senin, 08.10");
-            yield return Fade(false, .7f);
+            yield return Caption("KAMPUS  /  Senin, 08.10");
             yield return Title("KAMPUS", "Mata kuliah kewirausahaan", 2.4f);
 
             yield return Line("Dosen", "Tugas semester ini sederhana. Bangun bisnis yang benar-benar jalan.\nBukan proposal, bukan presentasi.", dosen);
@@ -209,7 +207,7 @@ namespace Geprek.Core
 
             yield return Fade(true, .5f);
             yield return Go(LocationId.Home);
-            yield return Art("home", "RUMAH  /  Senin, 18.30");
+            yield return Caption("RUMAH  /  Senin, 18.30");
             yield return Fade(false, 0.6f);
             yield return Wait(0.5f);
 
@@ -223,7 +221,7 @@ namespace Geprek.Core
 
             yield return Fade(true, 0.5f);
             yield return Go(LocationId.Warung);
-            yield return Art(null);
+            yield return Caption("");
             yield return Focus(new Vector3(0f, 0.4f, 0f));
             yield return Fade(false, 0.7f);
             yield return Wait(1.2f);
@@ -249,7 +247,7 @@ namespace Geprek.Core
 
             yield return Fade(true, 0.5f);
             yield return Go(LocationId.Ruko);
-            yield return Art("ruko", "RUKO GEPREK  /  Babak baru");
+            yield return Caption("RUKO GEPREK  /  Babak baru");
             yield return Fade(false, .7f);
             yield return Title("LOKASI BARU TERBUKA", "RUKO", 2.6f);
             yield return Line("Ibu", "Lantainya baru, dapurnya lebih rapi. Sekarang waktunya membangun tim yang bisa kamu percaya.", ibu);
@@ -264,7 +262,7 @@ namespace Geprek.Core
 
             yield return Fade(true, 0.45f);
             yield return Go(LocationId.Home);
-            yield return Art("home", "RUMAH  /  Rencana ekspansi");
+            yield return Caption("RUMAH  /  Rencana ekspansi");
             yield return Fade(false, 0.55f);
             yield return Wait(0.6f);
 
@@ -275,7 +273,7 @@ namespace Geprek.Core
 
             yield return Fade(true, 0.5f);
             yield return Go(LocationId.Restaurant);
-            yield return Art("restaurant", "RESTORAN GEPREK  /  Mimpi yang tumbuh");
+            yield return Caption("RESTORAN GEPREK  /  Mimpi yang tumbuh");
             yield return Fade(false, .7f);
             yield return Title("KESEMPATAN BARU", "RESTORAN", 2.6f);
             yield return Title("ARC 3", "Restoran", 2.2f);
@@ -288,13 +286,13 @@ namespace Geprek.Core
 
             yield return Fade(true, 0.45f);
             yield return Go(LocationId.Warung);
-            yield return Art("campus", "KAMPUS  /  Presentasi akhir semester");
-            yield return Fade(false, 0.6f);
+            yield return Caption("KAMPUS  /  Presentasi akhir semester");
             yield return Wait(0.8f);
 
             yield return Line("Dosen", "Laporanmu paling tebal di kelas. Dan isinya bukan karangan.", dosen);
             yield return Fade(true, .4f);
-            yield return Art("home", "RUMAH  /  Untuk keluarga");
+            yield return Go(LocationId.Restaurant);
+            yield return Caption("RESTORAN GEPREK  /  Untuk keluarga");
             yield return Fade(false, .5f);
             yield return Line("Ibu", "Warung ini dulu cuma punya dua meja. Sekarang lihat...", ibu);
 

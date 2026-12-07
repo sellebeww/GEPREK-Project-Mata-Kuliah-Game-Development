@@ -21,10 +21,50 @@ namespace Geprek.UI
 
         const int MaxObjectiveRows = 2;
 
+        Image _ambient;
+        float _dayT;
+
+        static readonly (float t, Color c)[] AmbientKeys =
+        {
+            (0f,    new Color(0.62f, 0.78f, 1f,    0.10f)),
+            (0.35f, new Color(1f,    1f,    1f,    0f)),
+            (0.65f, new Color(1f,    0.86f, 0.60f, 0.05f)),
+            (0.85f, new Color(1f,    0.62f, 0.32f, 0.14f)),
+            (1f,    new Color(0.92f, 0.45f, 0.30f, 0.20f)),
+        };
+        static readonly Color NightAmbient = new(0.18f, 0.22f, 0.48f, 0.22f);
+
         void BuildDayLayer()
         {
+            _ambient = UIFactory.Raw("Ambient", _screen, new Color(1f, 1f, 1f, 0f));
+            UIFactory.Stretch(_ambient.rectTransform);
+            _ambient.raycastTarget = false;
+            _ambient.rectTransform.SetAsFirstSibling();
             BuildObjectiveBox();
             BuildRushBanner();
+        }
+
+        static Color AmbientAt(float t)
+        {
+            for (int i = 1; i < AmbientKeys.Length; i++)
+                if (t <= AmbientKeys[i].t)
+                    return Color.Lerp(AmbientKeys[i - 1].c, AmbientKeys[i].c,
+                        Mathf.InverseLerp(AmbientKeys[i - 1].t, AmbientKeys[i].t, t));
+            return AmbientKeys[^1].c;
+        }
+
+        void TickAmbient(float dt)
+        {
+            if (_ambient == null || Game == null) return;
+            var target = new Color(1f, 1f, 1f, 0f);
+            if (Game.State is GameState.DayOperating or GameState.DayClosing or GameState.Paused)
+            {
+                target = AmbientAt(_dayT);
+                if (_rushActive) target = Color.Lerp(target, new Color(1f, 0.5f, 0.2f, target.a + 0.06f),
+                                                     0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 3f));
+            }
+            else if (Game.State == GameState.NightHome) target = NightAmbient;
+            _ambient.color = Color.Lerp(_ambient.color, target, Mathf.Clamp01(dt * 2.5f));
         }
 
         /// <summary>Kotak target harian, tepat di bawah jam. Sengaja ringkas supaya tidak menutupi dapur.</summary>
@@ -146,6 +186,7 @@ namespace Geprek.UI
 
         void TickDayLayer(float dt)
         {
+            TickAmbient(dt);
             // spanduk jam sibuk turun, menahan sebentar, lalu naik lagi
             if (_rushBanner != null && _rushBanner.gameObject.activeSelf)
             {

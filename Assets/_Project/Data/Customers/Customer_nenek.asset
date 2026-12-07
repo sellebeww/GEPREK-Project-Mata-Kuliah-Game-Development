@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Geprek.Data.CustomerTypeDef
   id: nenek
   displayName: Nenek
-  skin: {fileID: 11400000, guid: a16f3037d14d74d418020e248a4a0c37, type: 2}
+  skin: {fileID: 11400000, guid: bdfdc1eda5908432f8a16ce4d7be8d5e, type: 2}
   patienceMultiplier: 1.45
   payMultiplier: 0.95
   spawnWeight: 0.6

@@ -1,5 +1,71 @@
 # Changelog
 
+## Tahap 4: Polish visual (7 Desember 2026)
+
+Sebelum dan sesudah: `Screenshots/Audit20261207/` dan `Screenshots/Tahap4/`.
+
+### Tata letak kembali ke konsep
+
+- Lukisan latar satu gambar (`GeprekReferenceDesigns`) dilepas. Ketiga lokasi
+  kini dibangun dari `BusinessSpec`: **Warung 5 meja, Ruko 8 meja, Restoran 12
+  meja** (2 meja terakhir di tiap lokasi dibuka lewat upgrade kursi).
+- Alat tiap tingkat aktif kembali: Ruko 2+1 penggorengan dan 2 cobek, Restoran
+  3+1 penggorengan, 2 cobek, 2 meja saji. Ruko dan Restoran lebih lebar dari
+  layar dan kamera mengikuti pemain.
+
+### Lingkungan digambar ulang
+
+- `Tools/pixel_tiles.py` menggambar lantai, dinding, dan meja dapur untuk
+  Warung (semen retak, plester berpita hijau, kayu tua), Ruko (papan kayu madu,
+  keramik krem), Restoran (marmer krem, marmer hitam berlis emas), dan rumah
+  (tegel dua warna, dinding hijau pupus).
+- Perabot render Blender diganti sprite pixel tim: meja dan kursi berbeda per
+  tingkat.
+- Pita zona berwarna dan teks zona samar di lantai dapur dihapus.
+- Jam dinding dipindah ke dinding (sebelumnya menimpa kulkas), piala dan alat
+  makan yang melayang dihapus, loker dan papan gabus di ruang makan diganti
+  tanaman.
+- Rumah dirapikan: pintu menempel di dinding, laptop di atas meja, monitor
+  cabang di atas lemari kecil.
+- Ruang dinding di bawah HUD: batas kamera atas dilebihkan 1,2 unit.
+
+### Karakter
+
+- Kembali ke sheet pixel tim dengan animasi jalan 4 arah. Sembilan tipe
+  pelanggan kini sembilan sosok berbeda (sebelumnya tiga skin dipakai
+  bergantian).
+- Pelanggan duduk di belakang meja menghadap kamera; kaki tertutup meja.
+- Gerak tambahan (napas saat diam, mengangguk saat memesan, menunduk saat makan,
+  bergoyang saat bekerja) berlaku untuk semua karakter, tanpa rotasi sprite.
+- Label staf hanya nama, lebih besar, tidak lagi bertumpuk.
+
+### UI dan efek
+
+- Latar menu utama dan layar muat: pemandangan depan warung saat senja,
+  digambar pixel art (sebelumnya render 3D).
+- Plakat stasiun: teks tidak lagi gepeng atau melebar, lebar plakat mengikuti
+  teks.
+- Bar kesabaran pelanggan berubah hijau, kuning, merah.
+- Cahaya mengikuti jam: pagi sejuk, siang bersih, sore keemasan, berdenyut
+  hangat saat jam sibuk, biru temaram saat malam di rumah. (README lama menyebut
+  fitur ini, tetapi kodenya belum ada.)
+- Cutscene memakai lokasi game asli dan keterangan tempat; adegan kampus tampil
+  di layar gelap dengan potret dosen.
+
+### Berkas dihapus
+
+- `Editor/GeprekReferenceDesigns.cs`, `Scripts/World/ReferenceCounterOcclusion.cs`
+- `Resources/Art/ReferenceWorld/` (lukisan lokasi, sheet karakter ilustrasi, potret)
+- `Data/Skins/` (8 skin ilustrasi)
+- `Art/Blender/` (14 tekstur), `BlenderSource/`, `Docs/POLISH_BLENDER.md`,
+  `Editor/BlenderArtImporter.cs` (diganti `TileArtImporter.cs`)
+- `Resources/Art/geprek_menu_warung.png`, `Resources/Art/loading_geprek.png`,
+  `Editor/LoadingArtworkImporter.cs`
+- `Art/UI/floor_tile.png`, `floor_wood.png`, `counter_top.png`,
+  `floor_terrazzo.png`, `wall_plaster.png`
+- Kode: sistem ilustrasi cutscene (`BeatIllustration`, `IllustrationChanged`),
+  `CharacterSkin.illustrated`, pita zona dapur.
+
 ## Tahap 3: Stabilitas (7 Desember 2026)
 
 ### Bug diperbaiki

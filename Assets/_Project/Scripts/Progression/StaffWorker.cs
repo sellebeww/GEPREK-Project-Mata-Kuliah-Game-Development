@@ -49,7 +49,7 @@ namespace Geprek.Progression
         float _unclaimedSince;
         static readonly System.Collections.Generic.Dictionary<Component, StaffWorker> Claims = new();
         TextMesh _nameplate;
-        string _displayedStatus, _displayedName;
+        string _displayedName;
         readonly System.Collections.Generic.Queue<Vector3> _route = new();
         Vector3 _routeDestination = Vector3.positiveInfinity;
         public string WorkStatus => Role == StaffRole.Cashier ? "Kasir" : _job switch {
@@ -110,7 +110,7 @@ namespace Geprek.Progression
             plate = plateStation;
             idleSpot = idle;
             if (_nameplate == null)
-                _nameplate = WorldLabel.Create(transform, member.displayName, new(0,1.35f,0), .025f,
+                _nameplate = WorldLabel.Create(transform, member.displayName, new(0,1.42f,0), .034f,
                     new Color(1,.91f,.66f), 1100).GetComponent<TextMesh>();
         }
 
@@ -118,11 +118,10 @@ namespace Geprek.Progression
         {
             var game = Game;
             bool working = game != null && (game.IsOperating || game.State == GameState.DayClosing);
-            if (_nameplate != null && _member != null && (_displayedStatus != WorkStatus || _displayedName != _member.displayName))
+            if (_nameplate != null && _member != null && _displayedName != _member.displayName)
             {
-                _displayedStatus = WorkStatus;
                 _displayedName = _member.displayName;
-                _nameplate.text = _displayedName + " · " + _displayedStatus;
+                _nameplate.text = _displayedName;
             }
 
             if (!working || Role == StaffRole.Cashier)

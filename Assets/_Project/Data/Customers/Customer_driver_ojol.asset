@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Geprek.Data.CustomerTypeDef
   id: driver_ojol
   displayName: Driver Ojol
-  skin: {fileID: 11400000, guid: a16f3037d14d74d418020e248a4a0c37, type: 2}
+  skin: {fileID: 11400000, guid: b65446778dd3d40c08741d8daf988667, type: 2}
   patienceMultiplier: 0.65
   payMultiplier: 1.2
   spawnWeight: 1.1

@@ -83,8 +83,6 @@ namespace Geprek.EditorTools
 
             BuildUi(player.GetComponent<PlayerController>(), nightManager, cutscene);
 
-            GeprekReferenceDesigns.ApplyToOpenScene(false);
-
             EditorSceneManager.MarkSceneDirty(scene);
             EnsureFolder(Root + "/Scenes");
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -182,6 +180,8 @@ namespace Geprek.EditorTools
 
         // ---------------------------------------------------------------- lokasi
 
+        const float HudTopPadding = 1.2f;
+
         static void ConfigureLocations(LocationManager manager, GameObject[] roots,
                                        Transform player, CameraFollow follow)
         {
@@ -198,7 +198,7 @@ namespace Geprek.EditorTools
                 var spec = SpecOf(root.name);
 
                 Vector2 min = spec != null ? spec.min : HomeMin;
-                Vector2 max = spec != null ? spec.max : HomeMax;
+                Vector2 max = spec != null ? spec.max + new Vector2(0f, HudTopPadding) : HomeMax;
                 float size = spec != null ? spec.cameraSize : HomeCameraSize;
                 LocationId id = spec != null ? spec.id : LocationId.Home;
 
@@ -243,11 +243,11 @@ namespace Geprek.EditorTools
         {
             id = LocationId.Warung, displayName = "Warung Ibu",
             min = new Vector2(-7.9f, -4.2f), max = new Vector2(7.9f, 3.9f), cameraSize = 4.4f,
-            diningFloor = "floor_wood", kitchenFloor = "floor_tile",
+            tiles = "warung",
             baseFryers = 1, upgradeFryers = 1, cobeks = 1, plates = 1,
             tablesPerRow = new[] { 5 }, upgradeSeats = 2,
             tableA = "table_wood", tableB = "table_round",
-            stoolA = "stool_red", stoolB = "stool_teal",
+            stoolA = "stool_red", stoolB = "stool_red",
             furnitureScale = 0.9f, stationScale = 0.85f, modernDecor = false
         };
 
@@ -256,12 +256,11 @@ namespace Geprek.EditorTools
         {
             id = LocationId.Ruko, displayName = "Ruko Geprek",
             min = new Vector2(-10.6f, -5.0f), max = new Vector2(10.6f, 4.3f), cameraSize = 5.35f,
-            diningFloor = "floor_ruko_tegel", kitchenFloor = "floor_ruko_kitchen",
-            wallTexture = "wall_ruko_brick", zoneLabels = false, zoneTint = 0.5f,
+            tiles = "ruko",
             baseFryers = 2, upgradeFryers = 1, cobeks = 2, plates = 1,
             tablesPerRow = new[] { 4, 4 }, upgradeSeats = 2,
-            tableA = "table_ruko_square", tableB = "table_ruko_round",
-            stoolA = "chair_ruko_L", stoolB = "chair_ruko_R",
+            tableA = "table_modern", tableB = "table_round_modern",
+            stoolA = "chair_wood_a", stoolB = "chair_wood_a",
             furnitureScale = 0.95f, stationScale = 0.88f, modernDecor = true
         };
 
@@ -270,12 +269,11 @@ namespace Geprek.EditorTools
         {
             id = LocationId.Restaurant, displayName = "Restoran Geprek",
             min = new Vector2(-13.2f, -5.8f), max = new Vector2(13.2f, 4.6f), cameraSize = 6.3f,
-            diningFloor = "floor_resto_parquet", kitchenFloor = "floor_resto_kitchen",
-            wallTexture = "wall_resto_panel", zoneLabels = false, zoneTint = 0.5f,
+            tiles = "resto",
             baseFryers = 3, upgradeFryers = 1, cobeks = 2, plates = 2,
             tablesPerRow = new[] { 6, 6 }, upgradeSeats = 2,
-            tableA = "table_resto_square", tableB = "table_resto_round",
-            stoolA = "chair_resto_L", stoolB = "booth_resto_R",
+            tableA = "table_marble", tableB = "table_marble",
+            stoolA = "chair_cream", stoolB = "chair_cream",
             furnitureScale = 1f, stationScale = 0.9f, modernDecor = true
         };
 

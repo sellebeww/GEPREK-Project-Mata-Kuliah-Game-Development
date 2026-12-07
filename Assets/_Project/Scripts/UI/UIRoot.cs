@@ -85,7 +85,7 @@ namespace Geprek.UI
             if (cutscene != null)
             {
                 cutscene.LineShown += OnCutsceneLine;
-                cutscene.IllustrationChanged += OnCutsceneIllustration;
+                cutscene.CaptionChanged += OnCutsceneCaption;
                 cutscene.TitleShown += OnCutsceneTitle;
                 cutscene.TitleHidden += OnCutsceneTitleHidden;
                 cutscene.FadeRequested += OnCutsceneFade;
@@ -126,7 +126,7 @@ namespace Geprek.UI
             if (cutscene != null)
             {
                 cutscene.LineShown -= OnCutsceneLine;
-                cutscene.IllustrationChanged -= OnCutsceneIllustration;
+                cutscene.CaptionChanged -= OnCutsceneCaption;
                 cutscene.TitleShown -= OnCutsceneTitle;
                 cutscene.TitleHidden -= OnCutsceneTitleHidden;
                 cutscene.FadeRequested -= OnCutsceneFade;

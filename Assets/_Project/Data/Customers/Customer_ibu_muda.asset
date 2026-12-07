@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Geprek.Data.CustomerTypeDef
   id: ibu_muda
   displayName: Ibu Muda
-  skin: {fileID: 11400000, guid: 49912b9bfce1942bab3d812a63d7c193, type: 2}
+  skin: {fileID: 11400000, guid: 6cbc56ce7f7a34fd5b4ebe6d3c5f97eb, type: 2}
   patienceMultiplier: 1.1
   payMultiplier: 1.05
   spawnWeight: 1

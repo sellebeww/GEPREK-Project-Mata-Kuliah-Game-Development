@@ -59,9 +59,14 @@ namespace Geprek.Customers
             SetPatience(1f);
         }
 
+        static readonly Color PatienceGreen = new(0.365f, 0.733f, 0.290f);
+        static readonly Color PatienceYellow = new(0.949f, 0.761f, 0.188f);
+        static readonly Color PatienceRed = new(0.851f, 0.282f, 0.169f);
+
         public void SetPatience(float value01)
         {
             patienceBar?.SetValue(value01);
+            patienceBar?.SetColor(value01 > 0.5f ? PatienceGreen : value01 > 0.25f ? PatienceYellow : PatienceRed);
             if (moodIcon == null) return;
 
             Sprite mood = value01 > 0.6f ? moodHappy

@@ -36,7 +36,7 @@ namespace Geprek.UI
             var bg = UIFactory.Raw("Bg", _loading, new Color(0.10f, 0.06f, 0.035f));
             UIFactory.Stretch(bg.rectTransform);
 
-            var artwork = Resources.Load<Texture2D>("Art/loading_geprek");
+            var artwork = Resources.Load<Texture2D>("Art/menu_warung");
             if (artwork != null)
             {
                 var artRect = UIFactory.Rect("Illustration", bg.transform);

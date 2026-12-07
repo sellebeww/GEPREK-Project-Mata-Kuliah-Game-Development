@@ -77,17 +77,15 @@ namespace Geprek.Player
         void Update()
         {
             _poseBlend = Mathf.MoveTowards(_poseBlend, 1f, Time.deltaTime * 5f);
-            if (skin != null && skin.illustrated)
+            if (skin != null)
             {
                 float time = Time.time + _phase;
                 bool seated = _pose is CharacterPose.Seated or CharacterPose.Ordering or CharacterPose.Eating;
                 float bounce = _moving ? Mathf.Abs(Mathf.Sin(time * 12f)) * 0.035f : Mathf.Sin(time * 2.5f) * 0.009f;
-                float tilt = _moving ? Mathf.Sin(time * 12f) * 2f : 0f;
-                if (_pose == CharacterPose.Ordering) tilt = Mathf.Sin(time * 7f) * 3f;
-                if (_pose == CharacterPose.Eating) tilt = (1f + Mathf.Sin(time * 5f)) * -3f;
-                if (_pose == CharacterPose.Working) { tilt = Mathf.Sin(time * 10f) * 5f; bounce += Mathf.Abs(Mathf.Sin(time * 10f)) * .035f; }
+                if (_pose == CharacterPose.Ordering) bounce += Mathf.Abs(Mathf.Sin(time * 7f)) * .02f;
+                if (_pose == CharacterPose.Eating) bounce -= (1f + Mathf.Sin(time * 5f)) * .015f;
+                if (_pose == CharacterPose.Working) bounce += Mathf.Abs(Mathf.Sin(time * 10f)) * .035f;
                 transform.localPosition = _restPosition + Vector3.up * (bounce + (seated ? (1f - _poseBlend) * .12f : 0f));
-                transform.localRotation = Quaternion.Euler(0f, 0f, tilt);
                 transform.localScale = new Vector3(_restScale.x, _restScale.y * (1f - (seated ? .025f * Mathf.Sin(time * 3f) : 0f)), _restScale.z);
             }
             if (!_moving || skin == null || skin.framesPerDirection <= 1) return;

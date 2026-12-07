@@ -22,14 +22,7 @@ namespace Geprek.EditorTools
         public Vector2 max = new(7.9f, 3.9f);
         public float cameraSize = 4.4f;
 
-        public string diningFloor = "floor_wood";
-        public string kitchenFloor = "floor_tile";
-        public string wallTexture = "wall_plaster";
-
-        // Teks zona di lantai (BAHAN/MASAK/SAMBAL) bertabrakan dengan papan nama stasiun di
-        // tempat usaha yang lebih besar, jadi hanya dipakai bila diminta.
-        public bool zoneLabels = true;
-        public float zoneTint = 1f;
+        public string tiles = "warung";
 
         public int baseFryers = 1;
         public int upgradeFryers = 1;
@@ -84,13 +77,6 @@ namespace Geprek.EditorTools
             }
         }
 
-        static readonly (string name, Color tint)[] ZoneStyle =
-        {
-            ("BAHAN",  new Color(0.98f, 0.74f, 0.30f, 0.26f)),
-            ("MASAK",  new Color(0.95f, 0.42f, 0.28f, 0.24f)),
-            ("SAMBAL", new Color(0.38f, 0.76f, 0.44f, 0.24f)),
-        };
-
         /// <summary>Bangun satu tempat usaha lengkap dan kembalikan akarnya.</summary>
         static GameObject BuildBusiness(Transform parent, BusinessSpec spec)
         {
@@ -135,7 +121,7 @@ namespace Geprek.EditorTools
 
         // ---------------------------------------------------------------- lantai & dinding
 
-        /// <summary>Gambar lantai, dinding, pita zona, dan meja kerja. Mengembalikan batas x tiap zona.</summary>
+        /// <summary>Gambar lantai, dinding, dan meja kerja. Mengembalikan batas x tiap zona.</summary>
         static float[] BuildBusinessFloor(Transform root, BusinessSpec spec, Layout L)
         {
             var floors = Go("Floor", root).transform;
@@ -143,47 +129,26 @@ namespace Geprek.EditorTools
             const float overscan = 2.2f;
             float w = spec.max.x - spec.min.x + overscan * 2f;
 
-            Tiled("FloorDining", floors, Surface(spec.diningFloor),
+            Tiled("FloorDining", floors, Tile(spec.tiles + "_floor"),
                   new Vector3(0f, (spec.min.y - overscan + L.kitchenFloorBottom) * 0.5f, 0f),
                   new Vector2(w, L.kitchenFloorBottom - spec.min.y + overscan), FloorOrder);
 
-            Tiled("FloorKitchen", floors, Surface(spec.kitchenFloor),
+            Tiled("FloorKitchen", floors, Tile(spec.tiles + "_kitchen"),
                   new Vector3(0f, (L.kitchenFloorBottom + L.wallBandY) * 0.5f, 0f),
                   new Vector2(w, L.wallBandY - L.kitchenFloorBottom), FloorOrder + 1);
 
-            Tiled("WallBack", floors, Surface(spec.wallTexture),
+            Tiled("WallBack", floors, Tile(spec.tiles + "_wall"),
                   new Vector3(0f, (L.wallBandY + spec.max.y + overscan) * 0.5f, 0f),
                   new Vector2(w, spec.max.y - L.wallBandY + overscan), WallOrder);
 
             var edges = ZoneEdges(spec);
-            for (int z = 0; z < 3; z++)
-            {
-                float x0 = edges[z], x1 = edges[z + 1];
-                float top = L.counterStripY - 0.46f;
-
-                var band = Sr($"Zona_{ZoneStyle[z].name}", floors, Ui("bar_fill"),
-                              new Vector3((x0 + x1) * 0.5f, (L.kitchenFloorBottom + top) * 0.5f, 0f), FloorOrder + 2);
-                band.transform.localScale = new Vector3(x1 - x0, top - L.kitchenFloorBottom, 1f);
-                var tint = ZoneStyle[z].tint;
-                tint.a *= spec.zoneTint;
-                band.color = tint;
-
-                // y=+0.12 (bukan +0.30) supaya tidak bertabrakan dengan papan nama
-                // stasiun di lantai pulau (meja saji/kasir/sampah), yang duduk di
-                // islandY-0.40 = kitchenFloorBottom+0.30 persis.
-                if (spec.zoneLabels)
-                    WorldLabel.Create(floors, ZoneStyle[z].name,
-                                      new Vector3(x0 + 0.35f, L.kitchenFloorBottom + 0.12f, 0f),
-                                      0.042f, new Color(0.30f, 0.21f, 0.14f, 0.95f),
-                                      FloorOrder + 3, TextAnchor.MiddleLeft);
-            }
 
             var divider = Sr("ZoneLine", floors, Ui("bar_bg"), new Vector3(0f, L.kitchenFloorBottom, 0f), FloorOrder + 4);
             divider.transform.localScale = new Vector3(w / 1.06f, 0.15f, 1f);
             divider.color = new Color(0.42f, 0.30f, 0.21f, 0.55f);
 
-            Tiled("CounterTop", floors, Ui("counter_top"),
-                  new Vector3(0f, L.counterStripY, 0f), new Vector2(w, 0.92f), FloorOrder + 5);
+            Tiled("CounterTop", floors, Tile(spec.tiles + "_counter"),
+                  new Vector3(0f, L.counterStripY, 0f), new Vector2(w, 0.9375f), FloorOrder + 5);
 
             return edges;
         }

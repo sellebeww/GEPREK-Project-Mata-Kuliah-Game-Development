@@ -9,7 +9,7 @@ milik ibunya, pindah ke ruko, lalu membuka restoran dengan cabang.
 - **Audit terbaru:** [AUDIT.md](AUDIT.md)
 - **Panduan art:** [ART_GUIDE.md](ART_GUIDE.md)
 - **Riwayat perubahan:** [CHANGELOG.md](CHANGELOG.md)
-- **Polish visual lewat Blender (latar 3D, layar muat):** [apa yang berubah, alur ekspor, batasan](Docs/POLISH_BLENDER.md)
+- **Asal aset:** [CREDITS.md](CREDITS.md)
 
 ---
 
@@ -172,7 +172,12 @@ Ketiganya adalah peta terpisah yang dibangun dari satu pembangun yang sama
 
 ## Tangkapan layar
 
-Ada di folder `Screenshots/Audit20261207/` (kondisi sebelum polish).
+| Warung | Ruko | Restoran |
+|---|---|---|
+| ![Warung](Screenshots/Tahap4/arc1.png) | ![Ruko](Screenshots/Tahap4/arc2.png) | ![Restoran](Screenshots/Tahap4/arc3.png) |
+
+Menu utama dan rumah ada di `Screenshots/Tahap4/`. Kondisi sebelum polish ada di
+`Screenshots/Audit20261207/`.
 
 ---
 
@@ -207,7 +212,11 @@ Assets/_Project/
 
 ## Membangun ulang isi game
 
-Dua menu di menubar Unity, dijalankan berurutan **saat tidak sedang Play**:
+Tekstur lantai, dinding, meja dapur, dan latar menu digambar oleh
+`python3 Tools/pixel_tiles.py` (Python 3 tanpa pustaka tambahan). Jalankan ulang
+hanya kalau ingin mengubah gambarnya.
+
+Lalu dua menu di menubar Unity, dijalankan berurutan **saat tidak sedang Play**:
 
 1. **`Geprek/1. Setup Sprite Sheets`** — mengatur import setting (Point filter, PPU 128,
    tanpa kompresi) dan memotong keenam sheet memakai daftar kotak di `Tools/slices.json`.

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Geprek.Core;
 using Geprek.Customers;
 using Geprek.Stations;
 using Geprek.World;
@@ -49,12 +50,13 @@ namespace Geprek.EditorTools
         /// <summary>Papan nama di bibir meja kerja, lebarnya mengikuti panjang teks.</summary>
         static void StationPlaque(Transform station, string text, float yOffset = -0.57f)
         {
-            float width = Mathf.Max(0.52f, text.Length * 0.115f + 0.18f);
+            float width = Mathf.Max(0.62f, text.Length * 0.15f + 0.26f);
             var strip = Sr("NamePlate", station, Ui("label_strip"), new Vector3(0f, yOffset, 0f), DecorOrder + 60);
             strip.transform.localScale = new Vector3(width / 1.25f, 1.05f, 1f);
 
-            WorldLabel.Create(strip.transform, text, new Vector3(0f, 0.004f, 0f), 0.040f,
-                              new Color(0.99f, 0.95f, 0.88f), DecorOrder + 61);
+            var label = WorldLabel.Create(strip.transform, text, new Vector3(0f, 0.004f, 0f), 0.040f,
+                                          new Color(0.99f, 0.95f, 0.88f), DecorOrder + 61);
+            label.transform.localScale = new Vector3(strip.transform.localScale.y / strip.transform.localScale.x, 1f, 1f);
         }
 
         static IngredientSource Source(Transform parent, BusinessSpec spec, string name, string label, Sprite body,
@@ -186,14 +188,6 @@ namespace Geprek.EditorTools
             SetField(sortWash, "renderers", new[] { sink, dirty, clean });
             StationPlaque(wash, "CUCI PIRING", -0.42f);
 
-            var cutlery = Go("AlatMakan", kitchen, new Vector3(lastPlateX + lateGap * 0.80f, L.islandY, 0f)).transform;
-            var plate = Sr("PiringKosong", cutlery, Food("plate_empty"), new Vector3(-0.18f, 0f, 0f));
-            plate.transform.localScale = new Vector3(0.40f, 0.40f, 1f);
-            var spoon = Sr("Sendok", cutlery, Food("cutlery"), new Vector3(0.26f, 0.05f, 0f));
-            spoon.transform.localScale = new Vector3(0.30f, 0.30f, 1f);
-            var sortCutlery = cutlery.gameObject.AddComponent<SortingByY>();
-            SetField(sortCutlery, "renderers", new[] { plate, spoon });
-
             var kasirDeco = Go("DetailKasir", kitchen, new Vector3(kasirX + 0.85f, L.islandY, 0f)).transform;
             var clipboard = Sr("Nota", kasirDeco, Food("clipboard"), new Vector3(0f, 0.15f, 0f));
             clipboard.transform.localScale = new Vector3(0.26f, 0.26f, 1f);
@@ -251,7 +245,7 @@ namespace Geprek.EditorTools
 
             // identitas warung ditempel di sisi kiri dan kanan yang selalu terlihat
             Deco(decor, "BannerAyam", Env("sign_chicken"), new Vector3(left + 0.55f, L.islandY + 0.2f, 0f), 0.85f, DecorOrder + 10);
-            Deco(decor, "JamDinding", House("wall_clock"), new Vector3(left + 0.6f, L.islandY + 1.4f, 0f), 0.55f, DecorOrder + 10);
+            Deco(decor, "JamDinding", House("wall_clock"), new Vector3(left + 1.7f, wallY + 0.15f, 0f), 0.42f, DecorOrder);
             Deco(decor, "MenuBoard", Env("menu_board"), new Vector3(right - 0.75f, L.kitchenFloorBottom + 0.15f, 0f), 0.82f, DecorOrder + 10);
             Deco(decor, "Kalender", Env("calendar"), new Vector3(right - 0.65f, L.counterY + 0.55f, 0f), 0.48f, DecorOrder + 10);
 
@@ -263,8 +257,6 @@ namespace Geprek.EditorTools
                  new Vector3(left + 0.6f, wallY + 0.05f, 0f),
                  spec.modernDecor ? 0.62f : 0.42f, DecorOrder);
 
-            if (spec.modernDecor)
-                Deco(decor, "Trofi", Env("trophy"), new Vector3(left + 2.2f, L.islandY + 0.1f, 0f), 0.6f);
         }
 
         static void BuildSpicePoster(Transform parent, Vector3 pos)
@@ -318,8 +310,8 @@ namespace Geprek.EditorTools
 
             if (spec.modernDecor)
             {
-                Deco(decor, "Locker", Env("locker"), new Vector3(left + 3.0f, bottom + 0.4f, 0f), 0.75f);
-                Deco(decor, "Corkboard", Env("corkboard"), new Vector3(left + 4.4f, bottom + 0.4f, 0f), 0.7f);
+                Deco(decor, "TanamanTengah", House("plant_small"), new Vector3(left + 3.0f, bottom + 0.3f, 0f), 0.8f);
+                Deco(decor, "TanamanTengah2", House("plant_small"), new Vector3(right - 2.6f, bottom + 0.3f, 0f), 0.8f);
             }
         }
 
@@ -367,11 +359,11 @@ namespace Geprek.EditorTools
         {
             var group = Go($"Meja{number}", dining, new Vector3(x, L.tableY[row], 0f)).transform;
 
-            var table = Sr("Table", group, Furn(number % 2 == 1 ? spec.tableA : spec.tableB), Vector3.zero);
+            var table = Sr("Table", group, House(number % 2 == 1 ? spec.tableA : spec.tableB), Vector3.zero);
             table.transform.localScale = new Vector3(spec.furnitureScale, spec.furnitureScale, 1f);
 
-            var stoolL = Sr("StoolL", group, Furn(spec.stoolA), new Vector3(-0.66f, 0.12f, 0f));
-            var stoolR = Sr("StoolR", group, Furn(spec.stoolB), new Vector3(0.66f, 0.12f, 0f));
+            var stoolL = Sr("StoolL", group, House(spec.stoolA), new Vector3(-0.66f, 0.12f, 0f));
+            var stoolR = Sr("StoolR", group, House(spec.stoolB), new Vector3(0.66f, 0.12f, 0f));
             stoolL.transform.localScale = stoolR.transform.localScale =
                 new Vector3(spec.furnitureScale * 0.8f, spec.furnitureScale * 0.8f, 1f);
 
@@ -397,6 +389,7 @@ namespace Geprek.EditorTools
 
             SetField(seat, "sitPoint", sit);
             SetField(seat, "approachPoint", approach);
+            SetField(seat, "seatedFacing", (int)Facing.Down);
 
             var so = new SerializedObject(seat);
             var visuals = so.FindProperty("visuals");

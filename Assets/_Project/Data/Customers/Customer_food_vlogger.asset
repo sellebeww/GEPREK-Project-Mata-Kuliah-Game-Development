@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Geprek.Data.CustomerTypeDef
   id: food_vlogger
   displayName: Food Vlogger
-  skin: {fileID: 11400000, guid: 49912b9bfce1942bab3d812a63d7c193, type: 2}
+  skin: {fileID: 11400000, guid: e5126e495d2654e09888b55ab7e02ec5, type: 2}
   patienceMultiplier: 0.75
   payMultiplier: 1.8
   spawnWeight: 0

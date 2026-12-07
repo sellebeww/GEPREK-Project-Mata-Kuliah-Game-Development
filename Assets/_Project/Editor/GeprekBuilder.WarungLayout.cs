@@ -70,27 +70,12 @@ namespace Geprek.EditorTools
             Place(root, "Floor/CounterTop", 0f, WarungCounterY - 0.25f);
             Place(root, "Walls/CounterBlock", 0f, WarungCounterY + 0.01f);
 
-            // Zone boundaries now fall halfway between slots on the same grid.
-            float[] edges = { -7.6875f, -4.9375f, -0.8125f, 7.4375f };
-            var floor = At(root, "Floor");
-            for (int i = 0; i < ZoneStyle.Length; i++)
-            {
-                var band = At(floor, "Zona_" + ZoneStyle[i].name);
-                band.localPosition = new Vector3((edges[i] + edges[i + 1]) * 0.5f,
-                                                band.localPosition.y, 0f);
-                band.localScale = new Vector3(edges[i + 1] - edges[i], band.localScale.y, 1f);
-                foreach (var label in floor.GetComponentsInChildren<TextMesh>(true))
-                    if (label.text == ZoneStyle[i].name)
-                        label.transform.localPosition = new Vector3(edges[i] + 0.35f, -0.23f, 0f);
-            }
-
             string[] island = { "TempatSampah", "MejaPrep", "MejaPenyajian", "AreaCuci", "Kasir" };
             for (int i = 0; i < island.Length; i++)
                 Place(root, "Kitchen/" + island[i], (i - 2) * WarungIslandStep, WarungIslandY);
 
             // Loose props were floating between work surfaces. Keep the cashier details
             // on its counter; unused cutlery/rail decorations can stay hidden in Hierarchy.
-            Hide(root, "Kitchen/AlatMakan");
             Hide(root, "Kitchen/MejaPenyajian/OrderRail");
             Place(root, "Kitchen/DetailKasir", 5.5f, WarungIslandY);
             Place(root, "Kitchen/DetailKasir/Nota", 0.38f, 0.75f);
@@ -138,7 +123,7 @@ namespace Geprek.EditorTools
             Hide(root, "CustomerSpawner/PembatasAwal");
             Hide(root, "CustomerSpawner/PembatasAkhir");
             Hide(root, "Entrance/PapanMasuk");
-            Place(root, "CustomerSpawner/PapanAntre", -4.875f, -1.625f);
+            Place(root, "CustomerSpawner/PapanAntre", -3.3f, -1.15f);
             foreach (Transform child in At(root, "CustomerSpawner"))
             {
                 if (!child.name.StartsWith("QueueMark", StringComparison.Ordinal)) continue;
