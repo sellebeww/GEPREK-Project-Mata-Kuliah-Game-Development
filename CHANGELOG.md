@@ -1,5 +1,49 @@
 # Changelog
 
+## Tahap 3: Stabilitas (7 Desember 2026)
+
+### Bug diperbaiki
+
+- **Game tidak bisa tamat.** `GameDatabase.GetArc` mengembalikan Arc 1 untuk
+  nomor arc yang tidak ada, sehingga lulus Arc 3 membawa pemain ke "Arc 4"
+  (data Arc 1 di Warung) dan cutscene tamat tidak pernah diputar. Sekarang
+  mengembalikan `null`. Save yang terlanjur berisi arc di atas 3 dibuka sebagai
+  tamat.
+- **Alat preview menulis ke `GameConfig.asset`.** `GeprekPreview` mengubah
+  panjang hari menjadi 600 detik di aset; kalau Editor crash, nilai itu ikut
+  tersimpan. Penulisan ke aset dihapus.
+- **Rupiah negatif** tampil `Rp-15.000`, sekarang `-Rp15.000`.
+
+### Aturan baru: bangkrut
+
+- Uang boleh minus karena biaya harian (bahan, gaji, cabang). Pembelian tetap
+  ditolak kalau uang tidak cukup.
+- Laporan harian memberi peringatan merah saat uang minus.
+- Saat pulang dengan uang minus, usaha bangkrut: progres dikembalikan ke kondisi
+  awal arc (uang, resep, upgrade, karyawan, level) dan arc diulang dari Hari 1.
+  Briefing menampilkan keterangan bangkrut.
+- Kondisi awal arc disimpan di save (`arcStartSnapshot`) saat game baru, saat
+  lulus arc, dan saat mengulang arc karena gagal laporan. Save lama tanpa data
+  ini memakai modal awal dari `GameConfig`.
+
+### Diuji di Play Mode
+
+| Skenario | Hasil |
+|---|---|
+| Ayam gosong: diambil, ditolak cobek dan meja saji, dibuang, tercatat sebagai bahan terbuang | Lulus |
+| Jeda saat jualan: waktu berhenti, pemain terkunci, lanjut normal | Lulus |
+| 25 pelanggan datang sekaligus: antrean maks 3, sisanya ditolak tanpa error | Lulus |
+| Pelanggan pergi saat piringnya dipegang: piring tidak diterima, bisa diantar ke pelanggan lain dengan menu sama | Lulus |
+| Simpan saat jualan lalu lanjutkan: kembali ke checkpoint awal shift | Lulus |
+| Uang minus lalu pulang: bangkrut, arc diulang dengan modal awal arc | Lulus |
+| Lulus Arc 1 ke 2, 2 ke 3, 3 ke tamat lewat cutscene | Lulus (setelah perbaikan) |
+| Keyboard WASD/panah menggerakkan pemain | Lulus |
+| Tombol sentuh interaksi mengambil ayam | Lulus |
+| Joystick sentuh: geser menggerakkan, lepas berhenti, digabung keyboard tetap dibatasi kecepatan maks | Lulus |
+
+Tes EditMode bertambah dua (snapshot arc + format rupiah negatif, arc tak
+dikenal), total 20 lulus. `verify_logic.cs` 55 lulus.
+
 ## Tahap 2: Pembersihan (7 Desember 2026)
 
 Tidak ada perubahan perilaku game. Semua tes EditMode (18) dan pemeriksaan

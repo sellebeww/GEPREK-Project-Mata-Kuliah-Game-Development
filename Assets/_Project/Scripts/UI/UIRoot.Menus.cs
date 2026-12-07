@@ -210,7 +210,10 @@ namespace Geprek.UI
                 extra.Append($"• Bersiap saat <color=#C2452F><b>jam sibuk {from}–{to}</b></color>\n");
             }
 
-            _briefBody.text =
+            string bankrupt = game.WentBankrupt
+                ? $"<color=#B03A2E><b>Bangkrut!</b> Uangmu minus, jadi {arc.title} diulang dari Hari 1 dengan modal awal arc.</color>\n\n"
+                : "";
+            _briefBody.text = bankrupt +
                 $"<b>{plan.title}</b>\n{plan.briefing}\n\n" +
                 $"<b>Target omzet hari ini:</b> {MathUtil.ToRupiah(plan.targetRevenue)}\n" +
                 (extra.Length > 0 ? $"<b>Target tambahan:</b>\n{extra}" : "") +
@@ -345,7 +348,10 @@ namespace Geprek.UI
                 $"Omzet: <b>{MathUtil.ToRupiah(s.revenue)}</b>  (target {MathUtil.ToRupiah(s.targetRevenue)})\n" +
                 (s.branchIncome > 0 ? $"  (termasuk setoran cabang {MathUtil.ToRupiah(s.branchIncome)})\n" : "") +
                 $"Biaya operasional: -{MathUtil.ToRupiah(s.expenses)}\n" +
-                $"Laba bersih: <b>{MathUtil.ToRupiah(s.Profit)}</b>\n\n" +
+                $"Laba bersih: <b>{MathUtil.ToRupiah(s.Profit)}</b>\n" +
+                (Game != null && Game.Progress.money < 0
+                    ? $"<color=#B03A2E><b>Uang minus ({MathUtil.ToRupiah(Game.Progress.money)}). Usaha bangkrut, arc akan diulang.</b></color>\n"
+                    : "") + "\n" +
                 $"Pelanggan dilayani: {s.served} dari {s.TotalCustomers}\n" +
                 $"Pelayanan sempurna: {s.perfect}   ·   Telat: {s.late}\n" +
                 $"Kabur / tak kebagian tempat: {s.abandoned} / {s.turnedAway}\n" +

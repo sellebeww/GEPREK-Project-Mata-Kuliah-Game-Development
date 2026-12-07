@@ -25,8 +25,6 @@ namespace Geprek.EditorTools
         static readonly HashSet<string> States = new(), Poses = new(), Jobs = new();
         static bool observing;
         static int tier;
-        static Geprek.Data.GameConfig config;
-        static float originalDayLength;
 
         static GeprekPreview()
         {
@@ -36,7 +34,6 @@ namespace Geprek.EditorTools
                 if (state == PlayModeStateChange.ExitingPlayMode)
                 {
                     if (observing) WriteReport();
-                    if (config != null) config.dayLengthSeconds = originalDayLength;
                     Time.timeScale = 1;
                 }
                 if (state == PlayModeStateChange.EnteredEditMode)
@@ -81,8 +78,6 @@ namespace Geprek.EditorTools
                 p.staff.Add(new StaffMember { id = "preview-server", displayName = "Sari", role = StaffRole.Server, level = 3 });
                 p.staff.Add(new StaffMember { id = "preview-cashier", displayName = "Dimas", role = StaffRole.Cashier, level = 2 });
             }
-            if (config == null) { config = game.Config; originalDayLength = config.dayLengthSeconds; }
-            config.dayLengthSeconds = 600;
             game.BeginDay();
             GameEvents.RaiseMoney(p.money, 0);
         }

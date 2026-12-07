@@ -27,6 +27,7 @@ namespace Geprek.Progression
         public bool tutorialSeen;
         public bool dayCompleted;
         public bool storyCompleted;
+        public string arcStartSnapshot;
 
         public List<string> unlockedRecipes = new();
         public List<UpgradeEntry> upgrades = new();
@@ -51,6 +52,20 @@ namespace Geprek.Progression
         }
 
         public ArcStats arcStats = new();
+
+        public void MarkArcStart()
+        {
+            arcStartSnapshot = null;
+            arcStartSnapshot = JsonUtility.ToJson(this);
+        }
+
+        public PlayerProgress RestoreArcStart()
+        {
+            if (string.IsNullOrEmpty(arcStartSnapshot)) return null;
+            var restored = JsonUtility.FromJson<PlayerProgress>(arcStartSnapshot);
+            restored.arcStartSnapshot = arcStartSnapshot;
+            return restored;
+        }
 
         // ---------- resep ----------
 

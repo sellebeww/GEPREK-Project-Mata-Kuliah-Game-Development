@@ -52,7 +52,7 @@ namespace Geprek.Data
         {
             for (int i = 0; i < arcs.Count; i++)
                 if (arcs[i] != null && arcs[i].arcNumber == arcNumber) return arcs[i];
-            return arcs.Count > 0 ? arcs[0] : null;
+            return null;
         }
 
         static Dictionary<string, T> Build<T>(List<T> list, System.Func<T, string> key) where T : Object

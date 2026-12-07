@@ -41,6 +41,30 @@ namespace Geprek.EditorTools
             Assert.That(restored.dayCompleted, Is.True);
             Assert.That(File.ReadAllText(_path), Is.EqualTo("broken json"));
         }
+        [Test] public void ArcStartSnapshotSurvivesSaveAndRestoresArcState()
+        {
+            var p = new PlayerProgress { money = 40000, arcNumber = 2, dayInArc = 1 };
+            p.unlockedRecipes.Add("geprek_original");
+            p.MarkArcStart();
+            p.money = -15000; p.dayInArc = 4;
+            p.unlockedRecipes.Add("geprek_keju");
+            p.staff.Add(new StaffMember { role = StaffRole.Cook });
+            SaveSystem.Save(p);
+            var restored = SaveSystem.Load().RestoreArcStart();
+            Assert.That(restored.money, Is.EqualTo(40000));
+            Assert.That(restored.dayInArc, Is.EqualTo(1));
+            Assert.That(restored.arcNumber, Is.EqualTo(2));
+            Assert.That(restored.unlockedRecipes, Is.EquivalentTo(new[] { "geprek_original" }));
+            Assert.That(restored.staff, Is.Empty);
+            Assert.That(restored.RestoreArcStart().money, Is.EqualTo(40000));
+            Assert.That(Geprek.Utils.MathUtil.ToRupiah(-15000), Is.EqualTo("-Rp15.000"));
+        }
+        [Test] public void UnknownArcHasNoFallbackSoTheStoryCanEnd()
+        {
+            var db = UnityEditor.AssetDatabase.LoadAssetAtPath<Geprek.Data.GameDatabase>("Assets/_Project/Data/GameDatabase.asset");
+            Assert.That(db.GetArc(db.arcs.Count), Is.Not.Null);
+            Assert.That(db.GetArc(db.arcs.Count + 1), Is.Null);
+        }
         [Test] public void InvalidProgressDoesNotLoad()
         {
             File.WriteAllText(_path, "{\"version\":1,\"progress\":null}");

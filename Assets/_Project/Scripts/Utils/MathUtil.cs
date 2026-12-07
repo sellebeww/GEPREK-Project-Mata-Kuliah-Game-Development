@@ -9,7 +9,8 @@ namespace Geprek.Utils
         static readonly CultureInfo Id = CultureInfo.GetCultureInfo("id-ID");
 
         /// <summary>Format rupiah singkat: 12500 -> "Rp12.500".</summary>
-        public static string ToRupiah(int amount) => "Rp" + amount.ToString("N0", Id);
+        public static string ToRupiah(int amount) =>
+            (amount < 0 ? "-Rp" : "Rp") + System.Math.Abs((long)amount).ToString("N0", Id);
 
         /// <summary>Progres hari (0..1) menjadi jam dinding "HH:MM".</summary>
         public static string ToGameClock(float t01, int openHour, int closeHour)

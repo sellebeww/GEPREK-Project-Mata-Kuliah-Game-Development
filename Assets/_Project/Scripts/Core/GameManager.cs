@@ -132,6 +132,7 @@ namespace Geprek.Core
                 if (r != null && r.unlockArc <= 1 && r.unlockCost <= 0 && !r.fromParents && r.unlockLevel <= 1)
                     Progress.unlockedRecipes.Add(r.id);
 
+            Progress.MarkArcStart();
             GameEvents.RaiseMoney(Progress.money, 0);
             GameEvents.RaiseXp(Progress.xp, Progress.XpToNext(Config), Progress.level);
             GameEvents.RaiseReputation(Progress.reputation);
@@ -151,6 +152,11 @@ namespace Geprek.Core
         public void ContinueGame()
         {
             var loaded = SaveSystem.Load();
+            if (loaded != null && loaded.arcNumber > database.arcs.Count && database.GetArc(database.arcs.Count) != null)
+            {
+                loaded.arcNumber = database.arcs.Count;
+                loaded.storyCompleted = true;
+            }
             if (loaded == null || database.GetArc(loaded.arcNumber) == null)
             {
                 GameEvents.RaiseToast("Save tidak dapat dibaca. Data asli tetap disimpan.");
@@ -184,6 +190,7 @@ namespace Geprek.Core
 
         public void BeginDay()
         {
+            WentBankrupt = false;
             var plan = CurrentDay;
             if (plan == null) { Debug.LogError("[Geprek] Rencana hari tidak ditemukan."); return; }
 
@@ -281,8 +288,11 @@ namespace Geprek.Core
         }
 
         /// <summary>Dipanggil tombol "Lanjut" di laporan harian.</summary>
+        public bool WentBankrupt { get; private set; }
+
         public void GoHomeForNight()
         {
+            if (Progress.money < 0) { DeclareBankrupt(); return; }
             spawner?.ClearAll();
             locations?.Show(LocationId.Home, snapPlayer: true);
             SetState(GameState.NightHome);
@@ -328,6 +338,7 @@ namespace Geprek.Core
                 Progress.arcNumber++;
                 Progress.dayInArc = 1;
                 Progress.arcStats.Reset(Progress.arcNumber);
+                Progress.MarkArcStart();
                 SaveNow();
 
                 var scene = Progress.arcNumber == 2 ? CutsceneId.ToArc2 : CutsceneId.ToArc3;
@@ -346,6 +357,7 @@ namespace Geprek.Core
             // belum lulus: ulangi arc dengan hari yang direset, uang tetap
             Progress.dayInArc = 1;
             Progress.arcStats.Reset(Progress.arcNumber);
+            Progress.MarkArcStart();
             GameEvents.RaiseToast("Target belum tercapai. Coba lagi arc ini.");
 
             SaveNow();
@@ -357,8 +369,31 @@ namespace Geprek.Core
         public void AddMoney(int delta, bool silent = false)
         {
             int previous = Progress.money;
-            Progress.money = (int)System.Math.Clamp((long)previous + delta, 0L, int.MaxValue);
+            Progress.money = (int)System.Math.Clamp((long)previous + delta, int.MinValue, int.MaxValue);
             GameEvents.RaiseMoney(Progress.money, silent ? 0 : Progress.money - previous);
+        }
+
+        void DeclareBankrupt()
+        {
+            spawner?.ClearAll();
+            var restored = Progress.RestoreArcStart();
+            if (restored == null)
+            {
+                restored = Progress;
+                restored.money = Config.startingMoney;
+                restored.MarkArcStart();
+            }
+            restored.dayInArc = 1;
+            restored.dayCompleted = false;
+            restored.arcStats.Reset(restored.arcNumber);
+            Progress = restored;
+            WentBankrupt = true;
+            GameEvents.RaiseMoney(Progress.money, 0);
+            GameEvents.RaiseXp(Progress.xp, Progress.XpToNext(Config), Progress.level);
+            GameEvents.RaiseReputation(Progress.reputation);
+            GameEvents.RaiseStaffChanged();
+            SaveNow();
+            SetState(GameState.DayBriefing);
         }
 
         public bool TrySpend(int amount)
