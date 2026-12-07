@@ -199,7 +199,11 @@ Ketiganya adalah peta terpisah yang dibangun dari satu pembangun yang sama
 |---|---|---|
 | ![Warung](Screenshots/Tahap4/arc1.png) | ![Ruko](Screenshots/Tahap4/arc2.png) | ![Restoran](Screenshots/Tahap4/arc3.png) |
 
-Menu utama dan rumah ada di `Screenshots/Tahap4/`. Kondisi sebelum polish ada di
+| Menu utama | Briefing hari | Menu dalam game |
+|---|---|---|
+| ![Menu utama](Screenshots/Tahap4/menu.png) | ![Briefing](Screenshots/Tahap4/briefing.png) | ![Menu dalam game](Screenshots/Tahap4/menu_dalam_game.png) |
+
+Tampilan rumah ada di `Screenshots/Tahap4/rumah.png`. Kondisi sebelum polish ada di
 `Screenshots/Audit20261207/`.
 
 ---
